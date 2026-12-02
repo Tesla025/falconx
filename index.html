@@ -58,7 +58,28 @@ function openNet(net,btn){currentNet=net;selected=null;showPage('net',btn);docum
 function selectBundle(i,el){selected=prices[currentNet][i];document.querySelectorAll('.bundle').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
 function buyNow(){if(!selected) return alert('Select bundle');let num=document.getElementById('recipient').value.trim();if(num.length<10) return alert('Enter number');let u=DB.users[currentUser];if(u.balance<selected.p){alert('Balance low');showPage('deposit');return;}u.balance-=selected.p;let order={id:Date.now(),user:currentUser,text:`${selected.s} ${currentNet} to ${num} - GH₵${selected.p}`,price:selected.p,status:'PROCESSING'};u.orders.unshift(order);DB.orders.unshift(order);checkAbnormal(currentUser,selected.p,'','order');logActivity('📦 Order: '+currentUser+' bought '+selected.s+' '+currentNet+' for '+num);saveDB();updateUI();document.getElementById('successText').innerText=order.text;document.getElementById('successModal').classList.add('show');}
 function closeModal(){document.getElementById('successModal').classList.remove('show');showPage('home');}
-function submitDeposit(){let amt=parseFloat(document.getElementById('depAmt').value);let tx=document.getElementById('depTx').value.trim();if(!amt||amt<1) return alert('Enter amount');if(!tx) return alert('Enter Tx ID');checkAbnormal(currentUser,amt,tx,'deposit');let dep={user:currentUser,amt:amt,tx:tx,status:'PENDING',ts:Date.now(),time:new Date().toLocaleString()};DB.deposits.unshift(dep);DB.users[currentUser].deposits.unshift(dep);logActivity('💰 Deposit proof: '+currentUser+' - GH₵'+amt+' Tx '+tx+' - PENDING');saveDB();updateUI();document.getElementById('depStatus').innerHTML='⏳ <b>PENDING</b> - Sent to Admin Dashboard. Admin will credit you.';aiSpeak('Proof sent! Admin now sees it in Deposits tab.');}
+function submitDeposit(){
+  alert('Button clicked - testing...');
+  let amtEl=document.getElementById('depAmt');
+  let txEl=document.getElementById('depTx');
+  let amt=parseFloat(amtEl.value);
+  let tx=txEl.value.trim();
+  console.log('Amt:',amt,'Tx:',tx);
+  if(!amt || amt<1){ alert('Please enter amount e.g. 50'); return; }
+  if(!tx){ alert('Please enter Transaction ID e.g. 1234567890'); return; }
+  checkAbnormal(currentUser,amt,tx,'deposit');
+  let dep={user:currentUser,amt:amt,tx:tx,status:'PENDING',ts:Date.now(),time:new Date().toLocaleString()};
+  if(!DB.deposits) DB.deposits=[];
+  if(!DB.users[currentUser].deposits) DB.users[currentUser].deposits=[];
+  DB.deposits.unshift(dep);
+  DB.users[currentUser].deposits.unshift(dep);
+  logActivity('💰 Deposit proof: '+currentUser+' - GH₵'+amt+' Tx '+tx+' - PENDING');
+  saveDB();
+  updateUI();
+  document.getElementById('depStatus').innerHTML='⏳ <b style="color:#00ff9d">SUCCESS! PENDING - Sent to Admin Dashboard.</b><br>Admin will credit you. Also send proof on WhatsApp.';
+  alert('✅ SUCCESS! Proof sent to Admin. Status PENDING.');
+  aiSpeak('Proof sent! Admin now sees it.');
+}
 function adminLogin(){let p=document.getElementById('adminPass').value;if(p!=='1234') return alert('Wrong code');loadCloud().then(()=>{document.getElementById('adminAuth').classList.add('hidden');document.getElementById('adminMain').classList.remove('hidden');renderAdmin();});}
 function adminTab(tab,btn){['customers','deposits','orders','activity','alerts','prices'].forEach(t=>document.getElementById('tab-'+t).classList.add('hidden'));document.getElementById('tab-'+tab).classList.remove('hidden');document.querySelectorAll('.tabBtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
 function renderAdmin(){document.getElementById('totalCust').innerText=Object.keys(DB.users).length;document.getElementById('totalOrd').innerText=DB.orders.length;document.getElementById('totalPend').innerText=DB.deposits.filter(d=>d.status==='PENDING').length;
