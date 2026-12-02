@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Falcon X - Data Bundles</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif}
+body{background:#050816;color:#fff;overflow-x:hidden;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 10%,#7c3aed55,transparent 40%),radial-gradient(circle at 80% 20%,#06b6d455,transparent 40%),radial-gradient(circle at 50% 90%,#ec489955,transparent 40%),#050816}
+.orb{position:fixed;border-radius:50%;filter:blur(40px);opacity:.5;animation:float 8s infinite alternate}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-30px)}}
+.glass{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.2);border-radius:24px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+header{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;background:rgba(5,8,22,.7);backdrop-filter:blur(20px)}
+.logo{font-weight:900;font-size:22px;letter-spacing:1px} .logo span{color:#00e5ff}
+.live{display:flex;align-items:center;gap:6px;font-size:12px;background:#10b98122;border:1px solid #10b981;padding:5px 10px;border-radius:20px}
+.dot{width:8px;height:8px;background:#10f0a0;border-radius:50%;animation:blink 1s infinite} @keyframes blink{50%{opacity:.2}}
+.wrap{padding:16px 14px 110px;max-width:480px;margin:auto}
+.hero{padding:20px;text-align:center;position:relative;overflow:hidden}
+.hero h1{font-size:32px;line-height:1.1} .hero p{opacity:.8;margin:10px 0;font-size:14px}
+.balance{display:flex;justify-content:space-between;padding:16px;margin:14px 0}
+.balance b{font-size:26px} .btn{background:linear-gradient(90deg,#7c3aed,#06b6d4);border:none;color:#fff;padding:12px 16px;border-radius:14px;font-weight:800;cursor:pointer;width:100%;margin-top:8px}
+.btn2{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:10px;border-radius:12px;cursor:pointer}
+input,select{width:100%;padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;outline:none;margin:7px 0}
+.bundle{padding:14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.bundle.active{border:2px solid #00e5ff;background:rgba(0,229,255,.15)}
+.price{font-weight:900;color:#00e5ff;font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.netcard{padding:18px;text-align:center;cursor:pointer} .netcard img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.bottom{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;display:flex;gap:6px;padding:10px;background:rgba(5,8,22,.85);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.15);overflow-x:auto;z-index:20}
+.bottom button{flex:1;min-width:68px;background:transparent;border:none;color:#aaa;padding:8px 4px;border-radius:12px;font-size:11px;cursor:pointer}
+.bottom button.active{background:#fff;color:#000;font-weight:800}
+.fab{position:fixed;bottom:88px;right:14px;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#00e5ff);border:none;font-size:26px;cursor:pointer;z-index:30;box-shadow:0 10px 25px #7c3aed88}
+.wa{position:fixed;bottom:88px;left:14px;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:30;text-decoration:none}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.show{display:flex}
+.card{width:100%;max-width:420px;padding:22px;text-align:center}
+.aiBox{position:fixed;bottom:150px;right:14px;width:320px;max-width:90vw;z-index:40;display:none}
+.aiBox.show{display:block}
+.msg{padding:8px 10px;border-radius:12px;margin:6px 0;font-size:13px;background:rgba(255,255,255,.1);text-align:left}
+.feed{font-size:12px;opacity:.8;white-space:nowrap;overflow:hidden}
+.marquee{animation:scroll 18s linear infinite;display:inline-block} @keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="orb" style="width:200px;height:200px;background:#7c3aed;top:10%;left:-50px"></div><div class="orb" style="width:180px;height:180px;background:#06b6d4;top:40%;right:-40px"></div>
+
+<header><div class="logo">FALCON <span>X</span> 🦅</div><div class="live"><div class="dot"></div> LIVE • <span id="clock">--:--</span></div></header>
+
+<!-- AUTH -->
+<div id="auth" class="wrap">
+  <div class="glass hero"><h1>Fast Data.<br>Instant Delivery.</h1><p>MTN • Telecel • AirtelTigo • iShare • Mashup<br>Trusted by 12,400+ customers in Ghana 🇬🇭</p>
+  <div class="feed"><div class="marquee" id="feed">🔥 Kwame just bought 5GB MTN • Ama just bought 10GB Telecel • Yaw deposited GH₵50 • Falcon X is LIVE... </div></div></div>
+  <div class="glass" style="padding:18px;margin-top:14px">
+    <h3>👋 Welcome to Falcon X</h3><p style="font-size:13px;opacity:.8">Register with only your name + 4 digit code</p>
+    <input id="regName" placeholder="Your Full Name e.g. Kwame Mensah">
+    <input id="regPin" placeholder="Create 4-Digit Code e.g. 1234" maxlength="4" inputmode="numeric">
+    <button class="btn" onclick="register()">Create Account & Enter 🚀</button>
+    <button class="btn2" style="width:100%;margin-top:8px" onclick="showAdminLogin()">🔐 Admin Login</button>
+    <p style="font-size:12px;text-align:center;margin-top:10px;opacity:.7">Already have account? Just enter same name + code to login</p>
+  </div>
+  <div class="glass" style="padding:14px;margin-top:12px"><b>🤖 Falcon AI Guide</b><p style="font-size:13px">Hi! I'm Falcon AI. Tap the 🤖 button to ask me anything. I will show you how to buy data, deposit, and check orders.</p><button class="btn2" style="width:100%" onclick="openAI()">Ask Falcon AI</button></div>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="wrap hidden">
+  <div class="glass balance"><div><small>👋 Hello, <span id="userName"></span></small><br><b>Balance: GH₵ <span id="bal">0.00</span></b><br><small style="color:#10f0a0">● Wallet Active</small></div><button class="btn2" onclick="showPage('deposit')">+ Deposit</button></div>
+
+  <!-- HOME -->
+  <div id="page-home">
+    <h3>Choose Network ⚡</h3>
+    <div class="grid" style="margin-top:10px">
+      <div class="glass netcard" onclick="openNet('MTN')"><div style="font-size:30px">🟡</div><b>MTN</b><br><small>Non-Expiry & No Expiry</small></div>
+      <div class="glass netcard" onclick="openNet('Telecel')"><div style="font-size:30px">🔴</div><b>Telecel</b><br><small>Fast Delivery</small></div>
+      <div class="glass netcard" onclick="openNet('AirtelTigo')"><div style="font-size:30px">🔵</div><b>AirtelTigo</b><br><small>Cheap Bundles</small></div>
+      <div class="glass netcard" onclick="openNet('iShare')"><div style="font-size:30px">🟣</div><b>iShare</b><br><small>MTN iShare</small></div>
+      <div class="glass netcard" onclick="openNet('Mashup')"><div style="font-size:30px">🟢</div><b>Mashup</b><br><small>MTN Mashup</small></div>
+      <div class="glass netcard" onclick="showPage('deposit')"><div style="font-size:30px">💰</div><b>Deposit</b><br><small>Add Money</small></div>
+    </div>
+    <div class="glass" style="padding:14px;margin-top:14px"><b>📦 Recent Orders</b><div id="ordersList" style="font-size:13px;margin-top:8px">No orders yet. Buy your first bundle!</div></div>
+  </div>
+
+  <!-- NETWORK PAGE -->
+  <div id="page-net" class="hidden">
+    <button class="btn2" onclick="showPage('home')">← Back</button>
+    <h2 id="netTitle" style="margin:12px 0"></h2>
+    <input id="recipient" placeholder="Recipient Number e.g. 0547065660">
+    <div id="bundles"></div>
+    <button class="btn" onclick="buyNow()">Buy Now - Pay From Balance ⚡</button>
+    <p style="font-size:12px;text-align:center;margin-top:8px;opacity:.7">Delivery in 1-5 mins • If balance is low, Deposit first</p>
+  </div>
+
+  <!-- DEPOSIT -->
+  <div id="page-deposit" class="hidden">
+    <h2>💰 Deposit Money</h2>
+    <div class="glass" style="padding:16px;margin-top:12px;text-align:center">
+      <small>Send to MTN MoMo</small><h2 style="color:#00e5ff">0245259466</h2><b>Name: Amponsah Derrick</b><p style="font-size:13px;margin:8px 0">1. Send money to the number above<br>2. Take screenshot of proof<br>3. Click below to send proof on WhatsApp</p>
+      <a href="https://wa.me/233547065660?text=Hello%20Falcon%20X,%20I%20have%20sent%20my%20deposit.%20My%20name%20is%20" target="_blank" style="text-decoration:none"><button class="btn" style="background:#25D366">📲 Send Proof to WhatsApp</button></a>
+      <p style="font-size:12px;margin-top:10px">Admin will credit your wallet in 2-5 mins</p>
+      <input id="depAmt" placeholder="Amount you sent e.g. 50"><button class="btn2" style="width:100%" onclick="alert('Please send proof on WhatsApp. Admin will credit you soon!')">I Have Sent - Notify Admin</button>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="page-admin" class="hidden">
+    <h2>🔐 Admin Control - Falcon X</h2>
+    <p style="font-size:13px">Change prices live. All customers will see new prices instantly.</p>
+    <div id="adminPrices"></div>
+    <button class="btn" onclick="savePrices()">Save All Prices ✅</button>
+    <div class="glass" style="padding:14px;margin-top:12px"><b>All Orders</b><div id="adminOrders"></div></div>
+    <button class="btn2" style="width:100%;margin-top:10px" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<!-- BOTTOM MENU -->
+<div id="bottomNav" class="bottom hidden">
+  <button class="active" onclick="showPage('home',this)">🏠<br>Home</button>
+  <button onclick="openNet('MTN',this)">🟡<br>MTN</button>
+  <button onclick="openNet('Telecel',this)">🔴<br>Telecel</button>
+  <button onclick="openNet('AirtelTigo',this)">🔵<br>AirtelTigo</button>
+  <button onclick="openNet('iShare',this)">🟣<br>iShare</button>
+  <button onclick="openNet('Mashup',this)">🟢<br>Mashup</button>
+  <button onclick="showPage('deposit',this)">💰<br>Deposit</button>
+</div>
+
+<a class="wa" href="https://wa.me/233547065660?text=Hello%20Falcon%20X%20Support,%20I%20need%20help" target="_blank">💬</a>
+<button class="fab" onclick="openAI()">🤖</button>
+
+<!-- AI BOX -->
+<div id="aiBox" class="glass aiBox" style="padding:14px">
+  <b>🤖 Falcon AI - Live Assistant</b> <span style="float:right;cursor:pointer" onclick="closeAI()">✖</span>
+  <div id="aiChat" style="max-height:220px;overflow:auto;margin:10px 0"><div class="msg">Hi! 👋 I'm Falcon AI. Ask me how to buy data, deposit, or check order. Or tap a quick button below.</div></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn2" onclick="aiAsk('How to buy data?')">How to buy?</button><button class="btn2" onclick="aiAsk('How to deposit?')">How to deposit?</button><button class="btn2" onclick="aiAsk('How to check order?')">My order?</button></div>
+  <div style="display:flex;gap:6px;margin-top:8px"><input id="aiInput" placeholder="Ask me anything..."><button class="btn2" onclick="aiSend()">Send</button></div>
+</div>
+
+<!-- ORDER SUCCESS MODAL -->
+<div id="successModal" class="modal"><div class="glass card"><div style="font-size:50px">✅</div><h2>Order Complete!</h2><p id="successText" style="margin:10px 0"></p><div style="background:#f59e0b22;border:1px solid #f59e0b;padding:10px;border-radius:12px">Status: <b style="color:#fbbf24">⏳ PROCESSING</b><br><small>Your data will arrive in 1-5 mins. You will get SMS.</small></div><button class="btn" onclick="closeModal()">Done</button><a href="https://wa.me/233547065660" target="_blank"><button class="btn2" style="width:100%;margin-top:8px">Chat Support on WhatsApp</button></a></div></div>
+
+<script>
+let prices={MTN:[{s:'1GB',p:4.5},{s:'2GB',p:8.5},{s:'5GB',p:20},{s:'10GB',p:38},{s:'15GB',p:55}],Telecel:[{s:'2GB',p:9},{s:'5GB',p:21},{s:'10GB',p:40}],AirtelTigo:[{s:'2GB',p:8},{s:'5GB',p:19},{s:'10GB',p:36}],iShare:[{s:'2GB',p:7},{s:'5GB',p:17},{s:'10GB',p:32}],Mashup:[{s:'2GB',p:8.5},{s:'5GB',p:19.5},{s:'10GB',p:37}]};
+let currentNet='MTN', selected=null, user=null, balance=0, orders=[];
+function register(){let n=document.getElementById('regName').value.trim();let pin=document.getElementById('regPin').value.trim();if(n.length<2) return alert('Enter your name');if(pin.length!==4||isNaN(pin)) return alert('Enter 4-digit code e.g. 1234');user=n;localStorage.setItem('falconUser',n);document.getElementById('auth').classList.add('hidden');document.getElementById('main').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');document.getElementById('userName').innerText=n;aiSpeak('Welcome '+n+'! 🎉 To buy data: Tap MTN, choose bundle, enter number, tap Buy. Need deposit? Tap Deposit.');}
+function showAdminLogin(){let c=prompt('Enter Admin Code (Demo: 1234)');if(c==='1234'){document.getElementById('auth').classList.add('hidden');document.getElementById('main').classList.remove('hidden');renderAdmin();showPage('admin');}else alert('Wrong code');}
+function showPage(p,btn){['home','net','deposit','admin'].forEach(x=>document.getElementById('page-'+x).classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');if(btn){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}}
+function openNet(net,btn){currentNet=net;selected=null;showPage('net',btn);document.getElementById('netTitle').innerText=net+' Bundles ⚡';let h='';prices[net].forEach((b,i)=>{h+=`<div class="glass bundle" onclick="selectBundle(${i},this)"><div><b>${b.s}</b><br><small>${net} • No Expiry</small></div><div class="price">GH₵ ${b.p}</div></div>`});document.getElementById('bundles').innerHTML=h;}
+function selectBundle(i,el){selected=prices[currentNet][i];document.querySelectorAll('.bundle').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+function buyNow(){if(!selected) return alert('Select a bundle first');let num=document.getElementById('recipient').value.trim();if(num.length<10) return alert('Enter recipient number');if(balance<selected.p){if(confirm('Balance low. Go to Deposit?')) showPage('deposit');return;}balance-=selected.p;document.getElementById('bal').innerText=balance.toFixed(2);let o=`${selected.s} ${currentNet} to ${num} - PROCESSING`;orders.unshift(o);document.getElementById('ordersList').innerHTML=orders.map(o=>`• ${o}`).join('<br>');document.getElementById('successText').innerText=`${selected.s} ${currentNet} for ${num} - GH₵ ${selected.p}`;document.getElementById('successModal').classList.add('show');}
+function closeModal(){document.getElementById('successModal').classList.remove('show');showPage('home');}
+function renderAdmin(){let h='';for(let net in prices){h+=`<h4 style="margin-top:12px">${net}</h4>`;prices[net].forEach((b,i)=>{h+=`<div style="display:flex;gap:6px"><input value="${b.s}" id="s-${net}-${i}"><input type="number" value="${b.p}" id="p-${net}-${i}"></div>`});}document.getElementById('adminPrices').innerHTML=h;document.getElementById('adminOrders').innerHTML=orders.length?orders.join('<br>'):'No orders yet';}
+function savePrices(){for(let net in prices){prices[net].forEach((b,i)=>{b.s=document.getElementById(`s-${net}-${i}`).value;b.p=parseFloat(document.getElementById(`p-${net}-${i}`).value);});}alert('Prices Updated Live! ✅');}
+function logout(){location.reload();}
+function openAI(){document.getElementById('aiBox').classList.add('show');} function closeAI(){document.getElementById('aiBox').classList.remove('show');}
+function aiSpeak(t){document.getElementById('aiChat').innerHTML+=`<div class="msg">🤖 ${t}</div>`;}
+function aiAsk(q){aiSpeak('You: '+q);setTimeout(()=>{aiSpeak(getAIAnswer(q))},400);}
+function aiSend(){let v=document.getElementById('aiInput').value;if(!v) return;aiAsk(v);document.getElementById('aiInput').value='';}
+function getAIAnswer(q){q=q.toLowerCase();if(q.includes('buy')) return 'To buy: 1. Tap MTN/Telecel etc at bottom 2. Choose bundle 3. Enter recipient number 4. Tap Buy Now. Your order will show PROCESSING and arrive in 1-5 mins.';if(q.includes('deposit')) return 'To deposit: Tap Deposit at bottom. Send money to 0245259466 (Amponsah Derrick). Then tap Send Proof on WhatsApp to 0547065660. Admin will credit you in 2-5 mins.';if(q.includes('order')||q.includes('processing')) return 'Your order is PROCESSING means we have received it and sending your data. It takes 1-5 mins. Check Recent Orders on Home. If delay, chat us on WhatsApp 0547065660.';if(q.includes('price')||q.includes('cheap')) return 'Our prices are the cheapest! MTN 5GB is GH₵20. Admin updates prices live. Tap any network to see all bundles.';if(q.includes('admin')) return 'Admin controls all prices and orders. Contact owner on WhatsApp 0547065660.';if(q.includes('hi')||q.includes('hello')) return 'Hello! 👋 Welcome to Falcon X. How can I help? Ask me how to buy or deposit.';return 'I can help with buying data, deposit to 0245259466, checking order status, prices, and support on WhatsApp 0547065660. What do you want to do?';}
+setInterval(()=>{document.getElementById('clock').innerText=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});},1000);
+setInterval(()=>{let names=['Kwame','Ama','Yaw','Akosua','Kofi','Efua'];let n=names[Math.floor(Math.random()*names.length)];document.getElementById('feed').innerText=`🔥 ${n} just bought data on Falcon X • ${names[2]} deposited GH₵30 • Falcon X is LIVE... `;},6000);
+</script>
+</body>
+</html>
