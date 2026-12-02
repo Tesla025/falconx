@@ -15,7 +15,7 @@
 <div id="page-home"><h3 style="margin:14px 0 8px">Choose Network ⚡</h3><div class="grid"><div class="glass netcard" onclick="openNet('MTN')">🟡<br><b>MTN</b><br><small>1-50GB</small></div><div class="glass netcard" onclick="openNet('Telecel')">🔴<br><b>Telecel</b><br><small>5-50GB</small></div><div class="glass netcard" onclick="openNet('AirtelTigo')">🔵<br><b>AirtelTigo</b><br><small>1-50GB</small></div><div class="glass netcard" onclick="openNet('iShare')">🟣<br><b>iShare</b></div><div class="glass netcard" onclick="openNet('Mashup')">🟢<br><b>Mashup</b></div><div class="glass netcard" onclick="showPage('deposit')">💰<br><b>Deposit</b></div></div>
 <div class="glass" style="padding:14px;margin-top:14px"><b>📦 My Orders</b><div id="ordersList">No orders</div></div><div class="glass" style="padding:14px;margin-top:10px"><b>💰 My Deposits</b><div id="myDeposits">No deposits</div></div></div>
 <div id="page-net" class="hidden"><button class="btn2" onclick="showPage('home')">← Back</button><h2 id="netTitle"></h2><input id="recipient" placeholder="Recipient Number"><div id="bundles"></div><button class="btn" onclick="buyNow()">Buy Now ⚡</button></div>
-<div id="page-deposit" class="hidden"><h2>💰 Deposit - Admin Credit</h2><div class="glass" style="padding:16px;margin-top:12px;text-align:center"><small>Send to MTN MoMo</small><h2 style="color:#00e5ff">0245259466</h2><b>Amponsah Derrick</b><p style="font-size:13px;margin:10px 0">Send money, enter amount + Tx ID. Admin will see it instantly and credit you.</p><input id="depAmt" type="number" placeholder="Amount e.g. 50"><input id="depTx" placeholder="MoMo Transaction ID"><input type="file" id="proofFile" accept="image/*"><button class="btn" onclick="submitDeposit()">✅ Submit Proof to Admin</button><a href="https://wa.me/233547065660?text=Hello%20Falcon%20X,%20I%20sent%20deposit" target="_blank"><button class="btn2" style="margin-top:8px;background:#25D366">📲 Also Send Proof on WhatsApp</button></a><div id="depStatus"></div></div></div>
+<div id="page-deposit" class="hidden"><h2>💰 Deposit - Admin Credit</h2><div class="glass" style="padding:16px;margin-top:12px;text-align:center"><small>Send to MTN MoMo</small><h2 style="color:#00e5ff">0245259466</h2><b>Amponsah Derrick</b><p style="font-size:13px;margin:10px 0">Send money, enter amount + Tx ID. Admin will see it instantly and credit you.</p><input id="depAmt" type="number" placeholder="Amount e.g. 50"><input id="depTx" placeholder="MoMo Transaction ID"><input type="file" id="proofFile" accept="image/*"><button class="btn" onclick="submitDeposit(); return false;" type="button">✅ Submit Proof to Admin</button><a href="https://wa.me/233547065660?text=Hello%20Falcon%20X,%20I%20sent%20deposit" target="_blank"><button class="btn2" style="margin-top:8px;background:#25D366">📲 Also Send Proof on WhatsApp</button></a><div id="depStatus"></div></div></div>
 </div>
 
 <div id="adminMain" class="wrap hidden">
@@ -41,16 +41,18 @@
 const FIREBASE_URL = "https://falconx-adcc2-default-rtdb.firebaseio.com";
 let prices={MTN:[{s:'1GB',p:4.5},{s:'2GB',p:8.5},{s:'3GB',p:12.5},{s:'4GB',p:16},{s:'5GB',p:20},{s:'6GB',p:24},{s:'7GB',p:28},{s:'8GB',p:32},{s:'10GB',p:38},{s:'15GB',p:55},{s:'20GB',p:72},{s:'25GB',p:88},{s:'30GB',p:105},{s:'40GB',p:138},{s:'50GB',p:170}],Telecel:[{s:'5GB',p:21},{s:'10GB',p:40},{s:'15GB',p:58},{s:'20GB',p:75},{s:'25GB',p:92},{s:'30GB',p:110},{s:'40GB',p:145},{s:'50GB',p:178}],AirtelTigo:[{s:'1GB',p:4.2},{s:'2GB',p:8},{s:'3GB',p:11.5},{s:'4GB',p:15},{s:'5GB',p:19},{s:'6GB',p:23},{s:'7GB',p:27},{s:'8GB',p:31},{s:'10GB',p:36},{s:'15GB',p:53},{s:'20GB',p:70},{s:'25GB',p:86},{s:'30GB',p:102},{s:'40GB',p:135},{s:'50GB',p:165}],iShare:[{s:'1GB',p:4},{s:'2GB',p:7.5},{s:'3GB',p:11},{s:'4GB',p:14.5},{s:'5GB',p:17},{s:'6GB',p:21},{s:'7GB',p:25},{s:'8GB',p:29},{s:'10GB',p:32},{s:'15GB',p:48},{s:'20GB',p:63},{s:'25GB',p:78},{s:'30GB',p:95},{s:'40GB',p:125},{s:'50GB',p:155}],Mashup:[{s:'1GB',p:4.3},{s:'2GB',p:8.2},{s:'3GB',p:12},{s:'4GB',p:15.5},{s:'5GB',p:19.5},{s:'6GB',p:23.5},{s:'7GB',p:27.5},{s:'8GB',p:31.5},{s:'10GB',p:37},{s:'15GB',p:54},{s:'20GB',p:71},{s:'25GB',p:87},{s:'30GB',p:104},{s:'40GB',p:137},{s:'50GB',p:168}]};
 let DB=JSON.parse(localStorage.getItem('falconDB')||'{"users":{},"deposits":[],"orders":[],"activity":[],"alerts":[]}');
-function saveDB(){localStorage.setItem('falconDB',JSON.stringify(DB)); if(FIREBASE_URL){fetch(FIREBASE_URL+'/falcon.json',{method:'PUT',body:JSON.stringify(DB)}).catch(()=>{});} }
-async function loadCloud(){if(!FIREBASE_URL) return; try{let r=await fetch(FIREBASE_URL+'/falcon.json'); let d=await r.json(); if(d){DB=d; localStorage.setItem('falconDB',JSON.stringify(DB)); document.getElementById('cloudStatus').innerHTML='✅ Cloud Connected - Admin sees everything live'; document.getElementById('cloudStatus').style.color='#00ff9d';}}catch(e){} }
-function logActivity(text){DB.activity.unshift({text:text,time:new Date().toLocaleString()}); if(DB.activity.length>100) DB.activity.pop(); saveDB();}
-function addAlert(text){DB.alerts.unshift({text:text,time:new Date().toLocaleString()}); logActivity('🚨 AI ALERT: '+text); saveDB();}
-function checkAbnormal(user,amt,tx,type){ if(tx && DB.deposits.some(d=>d.tx===tx)) addAlert('Duplicate Tx ID '+tx+' used by '+user+' - Possible fraud!'); if(amt>150) addAlert('Large deposit/order GH₵'+amt+' by '+user+' - Verify manually'); let recent=DB.deposits.filter(d=>d.user===user && Date.now()-d.ts<300000); if(recent.length>=2) addAlert(user+' made 3 deposits in 5 mins - Possible abuse'); }
+function ensureDB(){if(!DB.users)DB.users={};if(!DB.deposits)DB.deposits=[];if(!DB.orders)DB.orders=[];if(!DB.activity)DB.activity=[];if(!DB.alerts)DB.alerts=[];}
+ensureDB();
+function saveDB(){ensureDB();localStorage.setItem('falconDB',JSON.stringify(DB)); if(FIREBASE_URL){fetch(FIREBASE_URL+'/falcon.json',{method:'PUT',body:JSON.stringify(DB)}).catch(()=>{});} }
+async function loadCloud(){if(!FIREBASE_URL) return; try{let r=await fetch(FIREBASE_URL+'/falcon.json'); let d=await r.json(); if(d && d.users){DB=d; ensureDB(); localStorage.setItem('falconDB',JSON.stringify(DB)); let cs=document.getElementById('cloudStatus'); if(cs){cs.innerHTML='✅ Cloud Connected - Admin sees everything live'; cs.style.color='#00ff9d';} if(currentUser) updateUI();}}catch(e){} }
+function logActivity(text){ensureDB(); DB.activity.unshift({text:text,time:new Date().toLocaleString()}); if(DB.activity.length>100) DB.activity.pop();}
+function addAlert(text){ensureDB(); DB.alerts.unshift({text:text,time:new Date().toLocaleString()}); DB.activity.unshift({text:'🚨 AI ALERT: '+text,time:new Date().toLocaleString()});}
+function checkAbnormal(user,amt,tx,type){ensureDB(); if(tx && DB.deposits.some(d=>d.tx===tx)) addAlert('Duplicate Tx ID '+tx+' used by '+user); if(amt>150) addAlert('Large amount GH₵'+amt+' by '+user); let recent=DB.deposits.filter(d=>d.user===user && Date.now()-d.ts<300000); if(recent.length>=2) addAlert(user+' made 3 deposits in 5 mins'); }
 let currentUser=null, currentNet='MTN', selected=null, wrongAttempts=0;
 loadCloud();
 if(location.search.includes('admin=1')){document.getElementById('auth').classList.add('hidden');document.getElementById('adminAuth').classList.remove('hidden');}
 else if(localStorage.getItem('falconSession')){let s=JSON.parse(localStorage.getItem('falconSession'));loginUser(s.name,s.pin,true);}
-function loginUser(n,p,auto){if(!auto){n=document.getElementById('regName').value.trim();p=document.getElementById('regPin').value.trim();if(n.length<2) return alert('Enter name');if(p.length!==4) return alert('Enter 4-digit code');}if(!DB.users[n]){DB.users[n]={pin:p,balance:0,orders:[],deposits:[],joined:new Date().toLocaleString()}; logActivity('👤 New customer joined: '+n);}else if(DB.users[n].pin!==p){wrongAttempts++; if(wrongAttempts>=3) addAlert('3 wrong login attempts for '+n); return alert('Wrong code');}currentUser=n;localStorage.setItem('falconSession',JSON.stringify({name:n,pin:p}));logActivity('🔑 '+n+' logged in');saveDB();showMain();aiSpeak('Welcome '+n+'! Balance GH₵'+DB.users[n].balance);}
+function loginUser(n,p,auto){if(!auto){n=document.getElementById('regName').value.trim();p=document.getElementById('regPin').value.trim();if(n.length<2) return alert('Enter name');if(p.length!==4) return alert('Enter 4-digit code');}ensureDB();if(!DB.users[n]){DB.users[n]={pin:p,balance:0,orders:[],deposits:[],joined:new Date().toLocaleString()}; logActivity('👤 New customer joined: '+n);}else if(DB.users[n].pin!==p){wrongAttempts++; if(wrongAttempts>=3) addAlert('3 wrong login attempts for '+n); saveDB(); return alert('Wrong code');}currentUser=n;localStorage.setItem('falconSession',JSON.stringify({name:n,pin:p}));logActivity('🔑 '+n+' logged in');saveDB();showMain();aiSpeak('Welcome '+n+'! Balance GH₵'+DB.users[n].balance);}
 function showMain(){document.getElementById('auth').classList.add('hidden');document.getElementById('adminAuth').classList.add('hidden');document.getElementById('main').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');document.getElementById('userName').innerText=currentUser;updateUI();}
 function updateUI(){let u=DB.users[currentUser];if(!u) return;document.getElementById('bal').innerText=u.balance.toFixed(2);document.getElementById('ordersList').innerHTML=u.orders.length?u.orders.map(o=>`• ${o.text} <span class="status st-${o.status}">${o.status}</span>`).join('<br>'):'No orders';document.getElementById('myDeposits').innerHTML=u.deposits.length?u.deposits.map(d=>`GH₵${d.amt} - ${d.tx} - <span class="status st-${d.status==='PENDING'?'PENDING':'DELIVERED'}">${d.status}</span>`).join('<br>'):'No deposits';}
 function showPage(p,btn){['home','net','deposit'].forEach(x=>document.getElementById('page-'+x).classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');if(btn){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}}
@@ -58,38 +60,45 @@ function openNet(net,btn){currentNet=net;selected=null;showPage('net',btn);docum
 function selectBundle(i,el){selected=prices[currentNet][i];document.querySelectorAll('.bundle').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
 function buyNow(){if(!selected) return alert('Select bundle');let num=document.getElementById('recipient').value.trim();if(num.length<10) return alert('Enter number');let u=DB.users[currentUser];if(u.balance<selected.p){alert('Balance low');showPage('deposit');return;}u.balance-=selected.p;let order={id:Date.now(),user:currentUser,text:`${selected.s} ${currentNet} to ${num} - GH₵${selected.p}`,price:selected.p,status:'PROCESSING'};u.orders.unshift(order);DB.orders.unshift(order);checkAbnormal(currentUser,selected.p,'','order');logActivity('📦 Order: '+currentUser+' bought '+selected.s+' '+currentNet+' for '+num);saveDB();updateUI();document.getElementById('successText').innerText=order.text;document.getElementById('successModal').classList.add('show');}
 function closeModal(){document.getElementById('successModal').classList.remove('show');showPage('home');}
+// ===== FIXED SUBMIT PROOF - START =====
 function submitDeposit(){
-  alert('Button clicked - testing...');
-  let amtEl=document.getElementById('depAmt');
-  let txEl=document.getElementById('depTx');
-  let amt=parseFloat(amtEl.value);
-  let tx=txEl.value.trim();
-  console.log('Amt:',amt,'Tx:',tx);
-  if(!amt || amt<1){ alert('Please enter amount e.g. 50'); return; }
-  if(!tx){ alert('Please enter Transaction ID e.g. 1234567890'); return; }
-  checkAbnormal(currentUser,amt,tx,'deposit');
-  let dep={user:currentUser,amt:amt,tx:tx,status:'PENDING',ts:Date.now(),time:new Date().toLocaleString()};
-  if(!DB.deposits) DB.deposits=[];
-  if(!DB.users[currentUser].deposits) DB.users[currentUser].deposits=[];
-  DB.deposits.unshift(dep);
-  DB.users[currentUser].deposits.unshift(dep);
-  logActivity('💰 Deposit proof: '+currentUser+' - GH₵'+amt+' Tx '+tx+' - PENDING');
-  saveDB();
-  updateUI();
-  document.getElementById('depStatus').innerHTML='⏳ <b style="color:#00ff9d">SUCCESS! PENDING - Sent to Admin Dashboard.</b><br>Admin will credit you. Also send proof on WhatsApp.';
-  alert('✅ SUCCESS! Proof sent to Admin. Status PENDING.');
-  aiSpeak('Proof sent! Admin now sees it.');
+  try{
+    alert('Button clicked!');
+    if(!currentUser){ alert('Please login first!'); return; }
+    ensureDB();
+    let amtVal=document.getElementById('depAmt').value;
+    let txVal=document.getElementById('depTx').value;
+    let amt=parseFloat(amtVal);
+    let tx=(txVal||'').trim();
+    if(!amt || amt<1){ alert('Please enter amount e.g. 50'); return; }
+    if(!tx){ alert('Please enter Transaction ID'); return; }
+    if(!DB.users[currentUser]) DB.users[currentUser]={pin:'0000',balance:0,orders:[],deposits:[],joined:new Date().toLocaleString()};
+    if(!DB.users[currentUser].deposits) DB.users[currentUser].deposits=[];
+    checkAbnormal(currentUser,amt,tx,'deposit');
+    let dep={user:currentUser,amt:amt,tx:tx,status:'PENDING',ts:Date.now(),time:new Date().toLocaleString()};
+    DB.deposits.unshift(dep);
+    DB.users[currentUser].deposits.unshift(dep);
+    logActivity('💰 Deposit proof: '+currentUser+' - GH₵'+amt+' Tx '+tx+' - PENDING');
+    saveDB();
+    updateUI();
+    document.getElementById('depStatus').innerHTML='⏳ <b style="color:#00ff9d">SUCCESS! PENDING - Sent to Admin Dashboard.</b><br>Admin will credit you.';
+    alert('✅ SUCCESS! Proof sent to Admin. Status PENDING.');
+    try{ aiSpeak('Proof sent! Admin now sees it.'); }catch(e){}
+  }catch(err){
+    alert('Error: '+err.message);
+  }
 }
+// ===== FIXED SUBMIT PROOF - END =====
 function adminLogin(){let p=document.getElementById('adminPass').value;if(p!=='1234') return alert('Wrong code');loadCloud().then(()=>{document.getElementById('adminAuth').classList.add('hidden');document.getElementById('adminMain').classList.remove('hidden');renderAdmin();});}
 function adminTab(tab,btn){['customers','deposits','orders','activity','alerts','prices'].forEach(t=>document.getElementById('tab-'+t).classList.add('hidden'));document.getElementById('tab-'+tab).classList.remove('hidden');document.querySelectorAll('.tabBtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
-function renderAdmin(){document.getElementById('totalCust').innerText=Object.keys(DB.users).length;document.getElementById('totalOrd').innerText=DB.orders.length;document.getElementById('totalPend').innerText=DB.deposits.filter(d=>d.status==='PENDING').length;
+function renderAdmin(){ensureDB();document.getElementById('totalCust').innerText=Object.keys(DB.users).length;document.getElementById('totalOrd').innerText=DB.orders.length;document.getElementById('totalPend').innerText=DB.deposits.filter(d=>d.status==='PENDING').length;
 document.getElementById('adminDeposits').innerHTML=DB.deposits.length?DB.deposits.map((d,i)=>`<div style="padding:10px;border-bottom:1px solid #ffffff22"><b>${d.user}</b> - GH₵${d.amt} - Tx ${d.tx} - <b>${d.status}</b> - ${d.time} ${d.status==='PENDING'?`<button onclick="creditDeposit(${i})" style="background:#00c853;border:none;color:#fff;padding:6px 12px;border-radius:8px">✅ Credit Now</button>`:''}</div>`).join(''):'No deposits - When customer submits, it appears HERE';
 document.getElementById('adminOrders').innerHTML=DB.orders.length?DB.orders.map(o=>`<div style="padding:10px;border-bottom:1px solid #ffffff22"><b>${o.user}</b> - ${o.text} - <span class="status st-${o.status}">${o.status}</span><br><select onchange="changeStatus(${o.id},this.value)" style="margin-top:6px"><option ${o.status==='PROCESSING'?'selected':''}>PROCESSING</option><option ${o.status==='DELIVERED'?'selected':''}>DELIVERED</option><option ${o.status==='REFUNDED'?'selected':''}>REFUNDED</option></select></div>`).join(''):'No orders';
 let search=(document.getElementById('searchCust')?.value||'').toLowerCase();document.getElementById('adminCustomers').innerHTML=Object.keys(DB.users).filter(n=>n.toLowerCase().includes(search)).map(n=>{let u=DB.users[n];let totalOrd=u.orders.length;let totalDep=u.deposits.reduce((a,b)=>a+(b.status!=='PENDING'?b.amt:0),0);return `<div style="padding:10px;border-bottom:1px solid #ffffff22"><b>${n}</b> - Joined: ${u.joined||'N/A'}<br>Balance: <b>GH₵${u.balance}</b> • Orders: ${totalOrd} • Deposited: GH₵${totalDep}<br><input id="credit-${n}" type="number" placeholder="Amount to credit" style="margin:4px 0"><button onclick="adminCredit('${n}')" style="background:#7c3aed;border:none;color:#fff;padding:8px;border-radius:8px;width:100%">Credit Wallet</button></div>`}).join('')||'No customers yet';
 document.getElementById('adminActivity').innerHTML=DB.activity.length?DB.activity.map(a=>`• [${a.time}] ${a.text}`).join('<br>'):'No activity yet';
 document.getElementById('adminAlerts').innerHTML=DB.alerts.length?DB.alerts.map(a=>`<div class="alert">🚨 ${a.text}<br><small>${a.time}</small></div>`).join(''):'✅ No abnormal activity. AI is watching...';
 let h='';for(let net in prices){h+=`<b>${net}</b>`;prices[net].forEach((b,i)=>{h+=`<div style="display:flex;gap:6px"><input value="${b.s}" id="s-${net}-${i}"><input type="number" value="${b.p}" id="p-${net}-${i}"></div>`});}document.getElementById('adminPrices').innerHTML=h;}
-function creditDeposit(i){let d=DB.deposits[i];if(!d||d.status!=='PENDING') return;DB.users[d.user].balance+=d.amt;d.status='CREDITED';DB.users[d.user].deposits.forEach(x=>{if(x.tx===d.tx) x.status='CREDITED'});logActivity('✅ Admin credited '+d.user+' GH₵'+d.amt+' Tx '+d.tx);saveDB();renderAdmin();alert('Credited '+d.user);}
+function creditDeposit(i){ensureDB();let d=DB.deposits[i];if(!d||d.status!=='PENDING') return;DB.users[d.user].balance+=d.amt;d.status='CREDITED';DB.users[d.user].deposits.forEach(x=>{if(x.tx===d.tx) x.status='CREDITED'});logActivity('✅ Admin credited '+d.user+' GH₵'+d.amt+' Tx '+d.tx);saveDB();renderAdmin();alert('Credited '+d.user);}
 function adminCredit(name){let amt=parseFloat(document.getElementById('credit-'+name).value);if(!amt) return alert('Enter amount');DB.users[name].balance+=amt;DB.users[name].deposits.unshift({amt:amt,tx:'ADMIN',status:'CREDITED BY ADMIN'});logActivity('✅ Admin manually credited '+name+' GH₵'+amt);saveDB();renderAdmin();alert('Credited');}
 function changeStatus(id,val){let o=DB.orders.find(x=>x.id===id);if(!o) return;let old=o.status;o.status=val;if(val==='REFUNDED'&&old!=='REFUNDED'){DB.users[o.user].balance+=o.price;addAlert('Refund: '+o.user+' refunded GH₵'+o.price);}DB.users[o.user].orders.forEach(x=>{if(x.id===id) x.status=val});logActivity('📦 Admin changed order '+o.text+' to '+val);saveDB();renderAdmin();alert('Changed to '+val);}
 function savePrices(){for(let net in prices){prices[net].forEach((b,i)=>{b.s=document.getElementById(`s-${net}-${i}`).value;b.p=parseFloat(document.getElementById(`p-${net}-${i}`).value);});}alert('Prices Updated ✅');}
