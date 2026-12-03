@@ -17,7 +17,7 @@
 <div class="glass" style="padding:14px;margin-top:14px"><b>🔥 Live - Others Just Bought</b><div id="liveListMain"></div></div>
 <div class="glass" style="padding:14px;margin-top:14px"><b>📦 My Orders - Excel Format</b><button class="btn2" style="margin-top:8px" onclick="downloadOrdersExcel()">⬇️ Download Orders as Excel (CSV)</button><div id="ordersList">No orders</div></div><div class="glass" style="padding:14px;margin-top:10px"><b>💰 My Deposits - Excel Format</b><button class="btn2" style="margin-top:8px" onclick="downloadDepositsExcel()">⬇️ Download Deposits as Excel (CSV)</button><div id="myDeposits">No deposits</div></div></div>
 <div id="page-net" class="hidden"><button class="btn2" onclick="showPage('home')">← Back</button><h2 id="netTitle"></h2><p style="font-size:13px;color:#aaa">Tap any bundle - popup will appear to enter number 👇 No scrolling!</p><div id="bundles"></div></div>
-<div id="page-deposit" class="hidden"><h2>💰 Deposit - Auto Credit in 30 Sec</h2><div class="glass" style="padding:16px;margin-top:12px;text-align:center"><small>Send to Telecel Cash</small><h2 style="color:#ff3b30">0506488726</h2><b>Amponsah Derrick</b><p style="font-size:13px;margin:10px 0">Send to Telecel 0506488726, enter amount + Tx ID. Auto-credit in 30 sec ⚡</p><input id="depAmt" type="number" placeholder="Amount e.g. 50"><input id="depTx" placeholder="Telecel Transaction ID"><input type="file" id="proofFile" accept="image/*"><button class="btn" onclick="submitDeposit(); return false;" type="button">✅ Submit Proof to Admin</button><a href="https://wa.me/233547065660?text=Hello%20Falcon%20X,%20I%20sent%20deposit%20to%200506488726" target="_blank"><button class="btn2" style="margin-top:8px;background:#25D366">📲 Also Send Proof on WhatsApp</button></a><div id="depStatus"></div></div></div>
+<div id="page-deposit" class="hidden"><h2>💰 Deposit - Auto Credit in 30 Sec</h2><div class="glass" style="padding:16px;margin-top:12px;text-align:center"><small>Send to Telecel Cash</small><h2 style="color:#ff3b30">0506488726</h2><b>Amponsah Derrick</b><p style="font-size:13px;margin:10px 0">Send to Telecel 0506488726, enter amount + Tx ID. Auto-credit in 30 sec ⚡<br><b style="color:#fbbf24">Keep this page OPEN for 30 sec - don't close it!</b></p><input id="depAmt" type="number" placeholder="Amount e.g. 50"><input id="depTx" placeholder="Telecel Transaction ID"><input type="file" id="proofFile" accept="image/*"><button class="btn" onclick="submitDeposit(); return false;" type="button">✅ Submit Proof to Admin</button><a href="https://wa.me/233547065660?text=Hello%20Falcon%20X,%20I%20sent%20deposit%20to%200506488726" target="_blank"><button class="btn2" style="margin-top:8px;background:#25D366">📲 Also Send Proof on WhatsApp</button></a><div id="depStatus"></div></div></div>
 </div>
 <div id="adminMain" class="wrap hidden">
 <h2>👑 Admin Dashboard - Falcon X</h2>
@@ -41,7 +41,7 @@
 <div id="successModal" class="modal"><div class="glass" style="padding:22px;text-align:center;max-width:400px;width:100%"><div style="font-size:50px">✅</div><h2>Order Complete!</h2><p id="successText"></p><div style="background:#f59e0b22;border:1px solid #f59e0b;padding:10px;border-radius:12px">Status: <b>⏳ PROCESSING</b></div><button class="btn" onclick="closeModal()">Done</button></div></div>
 <script>
 const FIREBASE_URL = "https://falconx-adcc2-default-rtdb.firebaseio.com";
-const AUTO_CREDIT_MS = 30000; // 30 SECONDS
+const AUTO_CREDIT_MS = 30000;
 let defaultPrices={MTN:[{s:'1GB',p:4.5},{s:'2GB',p:8.5},{s:'3GB',p:12.5},{s:'4GB',p:16},{s:'5GB',p:20},{s:'6GB',p:24},{s:'7GB',p:28},{s:'8GB',p:32},{s:'10GB',p:38},{s:'15GB',p:55},{s:'20GB',p:72},{s:'25GB',p:88},{s:'30GB',p:105},{s:'40GB',p:138},{s:'50GB',p:170}],Telecel:[{s:'5GB',p:21},{s:'10GB',p:40},{s:'15GB',p:58},{s:'20GB',p:75},{s:'25GB',p:92},{s:'30GB',p:110},{s:'40GB',p:145},{s:'50GB',p:178}],AirtelTigo:[{s:'1GB',p:4.2},{s:'2GB',p:8},{s:'3GB',p:11.5},{s:'4GB',p:15},{s:'5GB',p:19},{s:'6GB',p:23},{s:'7GB',p:27},{s:'8GB',p:31},{s:'10GB',p:36},{s:'15GB',p:53},{s:'20GB',p:70},{s:'25GB',p:86},{s:'30GB',p:102},{s:'40GB',p:135},{s:'50GB',p:165}],iShare:[{s:'1GB',p:4},{s:'2GB',p:7.5},{s:'3GB',p:11},{s:'4GB',p:14.5},{s:'5GB',p:17},{s:'6GB',p:21},{s:'7GB',p:25},{s:'8GB',p:29},{s:'10GB',p:32},{s:'15GB',p:48},{s:'20GB',p:63},{s:'25GB',p:78},{s:'30GB',p:95},{s:'40GB',p:125},{s:'50GB',p:155}],Mashup:[{s:'1GB',p:4.3},{s:'2GB',p:8.2},{s:'3GB',p:12},{s:'4GB',p:15.5},{s:'5GB',p:19.5},{s:'6GB',p:23.5},{s:'7GB',p:27.5},{s:'8GB',p:31.5},{s:'10GB',p:37},{s:'15GB',p:54},{s:'20GB',p:71},{s:'25GB',p:87},{s:'30GB',p:104},{s:'40GB',p:137},{s:'50GB',p:168}]};
 let DB=null; try{DB=JSON.parse(localStorage.getItem('falconDB')||'{}');}catch(e){DB={};}
 function ensureDB(){if(!DB||typeof DB!=='object') DB={}; if(!DB.users||typeof DB.users!=='object') DB.users={}; if(!Array.isArray(DB.deposits)) DB.deposits=[]; if(!Array.isArray(DB.orders)) DB.orders=[]; if(!Array.isArray(DB.activity)) DB.activity=[]; if(!Array.isArray(DB.alerts)) DB.alerts=[]; if(!DB.prices||typeof DB.prices!=='object'||!DB.prices.MTN) DB.prices=JSON.parse(JSON.stringify(defaultPrices)); if(!DB.priceUpdated) DB.priceUpdated=0; if(!DB.online||typeof DB.online!=='object') DB.online={}; if(!DB.stock||typeof DB.stock!=='object') DB.stock={}; if(!DB._v) DB._v=0;}
@@ -63,7 +63,7 @@ function sendPhoneNotification(title,body){try{if(!('Notification' in window)) r
 async function enableAdminNotifications(){soundEnabled=true; localStorage.setItem('falconSound','1'); playDepositSound(); try{if('Notification' in window){let p=await Notification.requestPermission(); if(p==='granted'){sendPhoneNotification('🔔 Falcon X Notifications ON','You will hear sound + get alerts when someone deposits');}}}catch(e){} updateNotifUI(); alert('✅ Sound + Notifications ON!\nKeep Admin page OPEN + Volume UP.\nTap "Test Sound" to hear it again.');}
 function toggleSound(){soundEnabled=!soundEnabled; localStorage.setItem('falconSound',soundEnabled?'1':'0'); if(soundEnabled) playDepositSound(); updateNotifUI();}
 function testDepositSound(){if(!soundEnabled){soundEnabled=true; localStorage.setItem('falconSound','1'); updateNotifUI();} playDepositSound(); showNotifBanner('💰 NEW DEPOSIT! (TEST)','Test Customer just deposited GH₵50 - Tx TEST123. Tap View Now to credit.',''); sendPhoneNotification('💰 NEW DEPOSIT! (TEST)','Test Customer - GH₵50');}
-function simulateDeposit(){ensureDB(); let now=Date.now(); let dep={user:'Test Customer',amt:50,tx:'SIM'+now,status:'PENDING',ts:now,autoCreditAt:now+AUTO_CREDIT_MS,time:new Date().toLocaleString()}; DB.deposits.unshift(dep); if(!DB.users['Test Customer']) DB.users['Test Customer']={pin:'1234',balance:0,orders:[],deposits:[],joined:new Date().toLocaleString()}; DB.users['Test Customer'].deposits.unshift({...dep}); saveDB(); renderAdmin(); playDepositSound(); showNotifBanner('💰 NEW DEPOSIT!','Test Customer just deposited GH₵50 - Tx '+dep.tx+' - Auto-credit in 30 sec',''); sendPhoneNotification('💰 NEW DEPOSIT!','Test Customer - GH₵50');}
+function simulateDeposit(){ensureDB(); let now=Date.now(); DB._v=now; let dep={user:'Test Customer',amt:50,tx:'SIM'+now,status:'PENDING',ts:now,autoCreditAt:now+AUTO_CREDIT_MS,time:new Date().toLocaleString()}; DB.deposits.unshift(dep); if(!DB.users['Test Customer']) DB.users['Test Customer']={pin:'1234',balance:0,orders:[],deposits:[],joined:new Date().toLocaleString()}; DB.users['Test Customer'].deposits.unshift({...dep}); localStorage.setItem('falconDB',JSON.stringify(DB)); saveDB(); renderAdmin(); playDepositSound(); showNotifBanner('💰 NEW DEPOSIT!','Test Customer just deposited GH₵50 - Tx '+dep.tx+' - Auto-credit in 30 sec',''); sendPhoneNotification('💰 NEW DEPOSIT!','Test Customer - GH₵50'); setTimeout(checkAutoCredits, AUTO_CREDIT_MS+1000);}
 function checkNewDeposits(){try{ensureDB(); let isAdmin = !document.getElementById('adminMain').classList.contains('hidden'); if(!isAdmin) return; let depCount=(DB.deposits||[]).length; if(depCount>lastDepositCount){let newDeps=DB.deposits.slice(0,depCount-lastDepositCount); newDeps.forEach(d=>{playDepositSound(); showNotifBanner('💰 NEW DEPOSIT!',d.user+' just deposited GH₵'+d.amt+' - Tx '+d.tx+' - Auto-credit in 30 sec',''); sendPhoneNotification('💰 NEW DEPOSIT!',d.user+' - GH₵'+d.amt);}); lastDepositCount=depCount; renderAdmin();} else lastDepositCount=depCount; let ordCount=(DB.orders||[]).length; if(ordCount>lastOrderCount){let newOrds=DB.orders.slice(0,ordCount-lastOrderCount); newOrds.forEach(o=>{playOrderSound(); showNotifBanner('📦 NEW ORDER!',o.user+' bought '+o.text,'order'); sendPhoneNotification('📦 NEW ORDER!',o.user+' - '+o.text);}); lastOrderCount=ordCount; renderAdmin();} else lastOrderCount=ordCount; let alCount=(DB.alerts||[]).length; if(alCount>lastAlertCount){let newAl=DB.alerts.slice(0,alCount-lastAlertCount); newAl.forEach(a=>{playAlertSound(); showNotifBanner('🚨 AI ALERT!',a.text,'alertB');}); lastAlertCount=alCount; renderAlertsOnly();} else lastAlertCount=alCount;}catch(e){}}
 function isInStock(net,size){try{if(!DB.stock[net]) return true; if(DB.stock[net][size]===false) return false; return true;}catch(e){return true;}}
 function getGreeting(){let h=new Date().getHours();if(h>=5&&h<12) return 'Good Morning ☀️';if(h>=12&&h<17) return 'Good Afternoon 🌤️';if(h>=17&&h<21) return 'Good Evening 🌆';return 'Good Night 🌙';}
@@ -77,20 +77,31 @@ async function checkAutoCredits(){
     let now=Date.now();
     let toCredit=(DB.deposits||[]).filter(d=>d.status==='PENDING' && d.autoCreditAt && now>=d.autoCreditAt);
     (DB.deposits||[]).forEach(d=>{ if(d.status==='PENDING' && !d.autoCreditAt && d.ts && now>=d.ts+AUTO_CREDIT_MS && !toCredit.includes(d)) toCredit.push(d); });
+    // Also check user-level deposits in case global list was lost
+    if(currentUser && DB.users[currentUser]){
+      (DB.users[currentUser].deposits||[]).forEach(d=>{
+        if(d.status==='PENDING' && d.autoCreditAt && now>=d.autoCreditAt){
+          let g=(DB.deposits||[]).find(x=>x.tx===d.tx);
+          if(g && g.status==='PENDING' && !toCredit.includes(g)) toCredit.push(g);
+          if(!g) { DB.deposits.unshift({...d}); toCredit.push(DB.deposits[0]); }
+        }
+      });
+    }
     if(toCredit.length===0) return;
     autoCrediting=true;
     toCredit.forEach(d=>{
-      if(!DB.users[d.user]) return;
-      let already = (DB.users[d.user].deposits||[]).some(x=>x.tx===d.tx && (x.status==='CREDITED'||x.status==='CREDITED BY ADMIN'));
-      let globalAlready = d.status==='CREDITED';
-      if(already && globalAlready) return;
+      if(!DB.users[d.user]) DB.users[d.user]={pin:'0000',balance:0,orders:[],deposits:[],joined:new Date().toLocaleString()};
       let userCopy = (DB.users[d.user].deposits||[]).find(x=>x.tx===d.tx);
+      if(userCopy && userCopy.status==='CREDITED' && d.status==='CREDITED') return;
       if(userCopy && userCopy.status==='CREDITED'){ d.status='CREDITED'; return; }
       DB.users[d.user].balance = (DB.users[d.user].balance||0) + d.amt;
       d.status='CREDITED';
       if(userCopy) userCopy.status='CREDITED';
+      else DB.users[d.user].deposits.unshift({...d});
       logActivity('⚡ Auto-credited '+d.user+' GH₵'+d.amt+' (30 sec after proof)');
     });
+    DB._v=Date.now();
+    localStorage.setItem('falconDB',JSON.stringify(DB));
     await saveDB();
     if(currentUser) updateUI();
     let am=document.getElementById('adminMain');
@@ -146,7 +157,50 @@ async function saveDB(){
     }
   }catch(e){ isSaving=false; }
 }
-async function loadCloud(){if(!FIREBASE_URL) return; if(isTyping) return; if(isSaving) return; if(document.getElementById('buyModal')?.classList.contains('show')) return; if(document.getElementById('aiBox')?.classList.contains('show')) return; let pt=document.getElementById('tab-prices'); if(pt && !pt.classList.contains('hidden')) return; if(Date.now()<pricesLockUntil) return; try{let r=await fetch(FIREBASE_URL+'/falcon.json'); let d=await r.json(); if(d && typeof d==='object' && d.users){ if((DB._v||0) > (d._v||0)){ fetch(FIREBASE_URL+'/falcon.json',{method:'PUT',body:JSON.stringify(DB)}).catch(()=>{}); return; } let localCredited={}; (DB.deposits||[]).forEach(x=>{ if(x.status==='CREDITED'||x.status==='CREDITED BY ADMIN') localCredited[x.tx]=true; }); Object.keys(DB.users||{}).forEach(n=>{ (DB.users[n].deposits||[]).forEach(x=>{ if(x.status==='CREDITED'||x.status==='CREDITED BY ADMIN') localCredited[x.tx]=true; }); }); (d.deposits||[]).forEach(x=>{ if(localCredited[x.tx]) x.status='CREDITED'; }); Object.keys(d.users||{}).forEach(n=>{ (d.users[n].deposits||[]).forEach(x=>{ if(localCredited[x.tx]) x.status='CREDITED'; }); }); let keepLocal=(d.priceUpdated||0) < (DB.priceUpdated||0); let oldPrices=prices; let oldStock=DB.stock; let oldAlerts=DB.alerts; let scrollY=window.scrollY; DB=d; ensureDB(); if(keepLocal){DB.prices=oldPrices;} else {prices=DB.prices;} if(oldAlerts.length>0 && (!d.alerts||d.alerts.length===0)){DB.alerts=oldAlerts;} localStorage.setItem('falconDB',JSON.stringify(DB)); let cs=document.getElementById('cloudStatus'); if(cs){cs.innerHTML='✅ Cloud Connected'; cs.style.color='#00ff9d';} if(currentUser) updateUI(); updateLiveFeed(); let am=document.getElementById('adminMain'); if(am && !am.classList.contains('hidden')){checkNewDeposits(); renderAdmin(); renderLive();} window.scrollTo(0,scrollY);}}catch(e){} }
+// FIXED loadCloud: MERGE, never replace - so new PENDING is never deleted
+async function loadCloud(){
+  if(!FIREBASE_URL) return; if(isTyping) return; if(isSaving) return;
+  if(document.getElementById('buyModal')?.classList.contains('show')) return;
+  if(document.getElementById('aiBox')?.classList.contains('show')) return;
+  let pt=document.getElementById('tab-prices'); if(pt && !pt.classList.contains('hidden')) return;
+  if(Date.now()<pricesLockUntil) return;
+  try{
+    let r=await fetch(FIREBASE_URL+'/falcon.json'); let d=await r.json();
+    if(d && typeof d==='object' && d.users){
+      let scrollY=window.scrollY;
+      // Save local pending before merge
+      let localPending = (DB.deposits||[]).filter(x=>x.status==='PENDING');
+      let localPendingMap = {}; localPending.forEach(x=>localPendingMap[x.tx]=x);
+      // Merge users
+      for(let name in d.users){
+        if(!DB.users[name]) DB.users[name]=d.users[name];
+        else{
+          if((d.users[name].balance||0) > (DB.users[name].balance||0)) DB.users[name].balance=d.users[name].balance;
+          let myTx=new Set((DB.users[name].deposits||[]).map(x=>x.tx));
+          (d.users[name].deposits||[]).forEach(x=>{ if(!myTx.has(x.tx)) DB.users[name].deposits.unshift(x); else { let m=DB.users[name].deposits.find(y=>y.tx===x.tx); if(x.status==='CREDITED'&&m) m.status='CREDITED'; if(x.autoCreditAt&&m&&!m.autoCreditAt) m.autoCreditAt=x.autoCreditAt; }});
+          let myOrd=new Set((DB.users[name].orders||[]).map(x=>x.id));
+          (d.users[name].orders||[]).forEach(x=>{ if(!myOrd.has(x.id)) DB.users[name].orders.unshift(x); else { let m=DB.users[name].orders.find(y=>y.id===x.id); if(m) m.status=x.status; }});
+          if(d.users[name].pin) DB.users[name].pin=d.users[name].pin;
+        }
+      }
+      // Merge global deposits - keep local PENDING even if cloud doesn't have it yet
+      let gTx=new Set((DB.deposits||[]).map(x=>x.tx));
+      (d.deposits||[]).forEach(x=>{ if(!gTx.has(x.tx)) DB.deposits.unshift(x); else { let m=DB.deposits.find(y=>y.tx===x.tx); if(x.status==='CREDITED'&&m) m.status='CREDITED'; if(x.autoCreditAt&&m&&!m.autoCreditAt) m.autoCreditAt=x.autoCreditAt; }});
+      let gOrd=new Set((DB.orders||[]).map(x=>x.id));
+      (d.orders||[]).forEach(x=>{ if(!gOrd.has(x.id)) DB.orders.unshift(x); else { let m=DB.orders.find(y=>y.id===x.id); if(m) m.status=x.status; }});
+      if(d.prices && (d.priceUpdated||0) >= (DB.priceUpdated||0)) prices=d.prices;
+      if(d.stock) DB.stock=d.stock;
+      if(d.alerts && d.alerts.length>0) DB.alerts=d.alerts;
+      if(d.activity && d.activity.length>0) DB.activity=d.activity;
+      DB._v=Math.max(DB._v||0, d._v||0);
+      localStorage.setItem('falconDB',JSON.stringify(DB));
+      let cs=document.getElementById('cloudStatus'); if(cs){cs.innerHTML='✅ Cloud Connected'; cs.style.color='#00ff9d';}
+      if(currentUser) updateUI(); updateLiveFeed();
+      let am=document.getElementById('adminMain'); if(am && !am.classList.contains('hidden')){checkNewDeposits(); renderAdmin(); renderLive();}
+      window.scrollTo(0,scrollY);
+    }
+  }catch(e){}
+}
 function logActivity(text){try{ensureDB(); DB.activity.unshift({text:text,time:new Date().toLocaleString(),ts:Date.now()}); if(DB.activity.length>120) DB.activity.pop();}catch(e){}}
 function trackOnline(action){if(!currentUser) return; try{ensureDB(); DB.online[currentUser]={name:currentUser,action:action,time:new Date().toLocaleString(),ts:Date.now()};}catch(e){}}
 function addAlert(text){try{ensureDB(); DB.alerts.unshift({text:text,time:new Date().toLocaleString()}); DB.activity.unshift({text:'🚨 AI ALERT: '+text,time:new Date().toLocaleString(),ts:Date.now()}); saveDB(); renderAlertsOnly(); if(!document.getElementById('adminMain').classList.contains('hidden')){playAlertSound(); showNotifBanner('🚨 AI ALERT!',text,'alertB');}}catch(e){}}
@@ -173,7 +227,7 @@ function confirmBuyFromPopup(){let num=document.getElementById('buyModalNumber')
 function buyNow(){if(!selected) return alert('Select bundle first'); openBuyModal();}
 function buyNowWithNumber(num){if(!selected) return; if(!isInStock(currentNet,selected.s)) return alert('OUT OF STOCK'); let u=DB.users[currentUser]; if(u.balance<selected.p){closeBuyModal(); alert('Balance low'); showPage('deposit'); return;} u.balance-=selected.p; let order={id:Date.now(),user:currentUser,text:`${selected.s} ${currentNet} to ${num} - GH₵${selected.p}`,price:selected.p,status:'PROCESSING',net:currentNet,bundle:selected.s,number:num,time:new Date().toLocaleString()}; u.orders.unshift(order); DB.orders.unshift(order); checkAbnormal(currentUser,selected.p,'',num); logActivity('📦 Order: '+currentUser+' bought '+selected.s+' '+currentNet+' for '+num); trackOnline('Just bought '+selected.s+' '+currentNet); saveDB(); updateUI(); updateLiveFeed(); closeBuyModal(); document.getElementById('successText').innerText=order.text; document.getElementById('successModal').classList.add('show');}
 function closeModal(){document.getElementById('successModal').classList.remove('show');showPage('home');}
-function submitDeposit(){try{if(!currentUser){alert('Please login first!');return;}ensureDB();let amt=parseFloat(document.getElementById('depAmt').value);let tx=(document.getElementById('depTx').value||'').trim();let proof=document.getElementById('proofFile');let hasProof = proof && proof.files && proof.files.length>0;if(!amt||amt<1){alert('Please enter amount');return;}if(!tx){alert('Please enter Transaction ID');return;}if(!hasProof){ if(!confirm('You did not attach proof image. Continue anyway? Auto-credit will still work after 30 sec.')) return; }if(!DB.users[currentUser]) DB.users[currentUser]={pin:'0000',balance:0,orders:[],deposits:[],joined:new Date().toLocaleString()};if(!DB.users[currentUser].deposits) DB.users[currentUser].deposits=[];checkAbnormal(currentUser,amt,tx,'');let now=Date.now();let dep={user:currentUser,amt:amt,tx:tx,status:'PENDING',ts:now,autoCreditAt:now+AUTO_CREDIT_MS,hasProof:hasProof,time:new Date().toLocaleString()};DB.deposits.unshift(dep);DB.users[currentUser].deposits.unshift({...dep});logActivity('💰 Deposit proof: '+currentUser+' - GH₵'+amt+' Tx '+tx+' - PENDING - Auto-credit in 30 sec');trackOnline('Just sent deposit GH₵'+amt);saveDB();updateUI();document.getElementById('depStatus').innerHTML='⏳ <b style="color:#fbbf24">PENDING - Auto-credit in 30 seconds... ⚡</b><br><small>Stay on this page or come back in 30 sec. Your balance will update automatically.</small>';alert('✅ SUCCESS! Proof sent. You will be auto-credited in 30 seconds.');}catch(err){alert('Error: '+err.message);}}
+function submitDeposit(){try{if(!currentUser){alert('Please login first!');return;}ensureDB();let amt=parseFloat(document.getElementById('depAmt').value);let tx=(document.getElementById('depTx').value||'').trim();let proof=document.getElementById('proofFile');let hasProof = proof && proof.files && proof.files.length>0;if(!amt||amt<1){alert('Please enter amount');return;}if(!tx){alert('Please enter Transaction ID');return;}if(!hasProof){ if(!confirm('You did not attach proof image. Continue anyway? Auto-credit will still work after 30 sec.')) return; }if(!DB.users[currentUser]) DB.users[currentUser]={pin:'0000',balance:0,orders:[],deposits:[],joined:new Date().toLocaleString()};if(!DB.users[currentUser].deposits) DB.users[currentUser].deposits=[];checkAbnormal(currentUser,amt,tx,'');let now=Date.now(); DB._v=now; let dep={user:currentUser,amt:amt,tx:tx,status:'PENDING',ts:now,autoCreditAt:now+AUTO_CREDIT_MS,hasProof:hasProof,time:new Date().toLocaleString()};DB.deposits.unshift(dep);DB.users[currentUser].deposits.unshift({...dep});logActivity('💰 Deposit proof: '+currentUser+' - GH₵'+amt+' Tx '+tx+' - PENDING - Auto-credit in 30 sec');trackOnline('Just sent deposit GH₵'+amt);localStorage.setItem('falconDB',JSON.stringify(DB));saveDB();updateUI();document.getElementById('depStatus').innerHTML='⏳ <b style="color:#fbbf24">PENDING - Auto-credit in 30 seconds... ⚡</b><br><small>Keep page OPEN. Timer is running. Do NOT close.</small>';alert('✅ SUCCESS! Proof sent. Keep page OPEN - you will be auto-credited in 30 seconds.'); setTimeout(()=>{ checkAutoCredits(); }, AUTO_CREDIT_MS+1000); setTimeout(()=>{ checkAutoCredits(); }, AUTO_CREDIT_MS+5000);}catch(err){alert('Error: '+err.message);}}
 function adminLogin(){let p=document.getElementById('adminPass').value;if(p!=='1234') return alert('Wrong code');localStorage.setItem('falconAdminSession','1');loadCloud().then(()=>{showAdminMain();});}
 function adminTab(tab,btn){['customers','deposits','orders','live','activity','alerts','prices'].forEach(t=>{let e=document.getElementById('tab-'+t); if(e) e.classList.add('hidden');});let target=document.getElementById('tab-'+tab); if(target) target.classList.remove('hidden');document.querySelectorAll('.tabBtn').forEach(b=>b.classList.remove('active'));if(btn) btn.classList.add('active'); if(tab==='live') renderLive(); if(tab==='prices') renderPricesOnly(); if(tab==='customers') renderCustomersOnly(); if(tab==='alerts') renderAlertsOnly();}
 function renderLive(){try{ensureDB();let now=Date.now();let online=Object.values(DB.online||{}).filter(o=>now-o.ts<120000);let oc=document.getElementById('onlineCount');if(oc) oc.innerText=online.length;let html=online.length?online.map(o=>`<div class="liveCard"><span class="pulse"></span> <b>${o.name}</b> - ${o.action}<br><small>${o.time}</small></div>`).join(''):'<p>No one online right now.</p>';let la=document.getElementById('liveAdmin');if(la) la.innerHTML=html;let feed=(DB.activity||[]).slice(0,15).map(a=>`• [${a.time}] ${a.text}`).join('<br>');let lf=document.getElementById('liveActivityFeed');if(lf) lf.innerHTML='<h4>📡 Live Activity Stream</h4>'+feed;}catch(e){}}
@@ -200,7 +254,7 @@ function openAI(){document.getElementById('aiBox').classList.add('show');} funct
 function aiSpeak(t){let bubble=document.getElementById('aiBubble'); if(bubble) bubble.innerText=t.length>90?t.slice(0,90)+'...':t;let c=document.getElementById('aiChat');c.innerHTML+=`<div class="msg">🤖 ${t}</div>`;c.scrollTop=c.scrollHeight;}
 async function aiAsk(q){if(!q) return; let c=document.getElementById('aiChat'); c.innerHTML+=`<div class="msg" style="text-align:right;background:#7c3aed55">You: ${q}</div>`; let tid='think-'+Date.now(); c.innerHTML+=`<div class="msg" id="${tid}">🤖 <span class="aiDot"></span> <span class="aiDot"></span> <span class="aiDot"></span> Thinking...</div>`; c.scrollTop=c.scrollHeight; document.getElementById('aiBubble').innerText='Thinking...'; let ans=await getAIAnswer(q); let el=document.getElementById(tid); if(el) el.remove(); aiSpeak(ans);}
 function aiSend(){let v=document.getElementById('aiInput').value;if(!v) return;aiAsk(v);document.getElementById('aiInput').value='';}
-async function getAIAnswer(q){let orig=q; q=q.toLowerCase().trim(); if(q.includes('buy')) return 'To buy: Tap MTN, tap bundle - popup appears, type number, tap Buy Now. Deposit first to Telecel 0506488726 (Amponsah Derrick).'; if(q.includes('deposit')) return 'Deposit: Send to Telecel 0506488726 - Amponsah Derrick. Enter amount + Tx ID. Auto-credit in 30 sec.'; if(q.includes('price')) return 'MTN 1GB GH₵'+(prices.MTN[0]?.p||4.5)+'. Open any network to see live prices.'; if(q.includes('time')) return 'Time is '+new Date().toLocaleTimeString(); let mm=orig.match(/^[\d\s\+\-\*\/\.\(\)xX]+$/); if(mm && /[\+\-\*\/]/.test(orig)){try{let e=orig.replace(/x/g,'*').replace(/X/g,'*'); return orig+' = '+Function('return '+e)();}catch(e){}} if(q.length>3){try{let s=encodeURIComponent(orig.replace(/^(who is|what is|where is|how|why|when)\s*/i,'')); let r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+s); let d=await r.json(); if(d&&d.extract) return d.title+': '+d.extract.slice(0,500);}catch(e){}} return 'Good question! "'+orig+'" - For Falcon X: Deposit to Telecel 0506488726, buy data in seconds.';}
+async function getAIAnswer(q){let orig=q; q=q.toLowerCase().trim(); if(q.includes('buy')) return 'To buy: Tap MTN, tap bundle - popup appears, type number, tap Buy Now. Deposit first to Telecel 0506488726 (Amponsah Derrick).'; if(q.includes('deposit')) return 'Deposit: Send to Telecel 0506488726 - Amponsah Derrick. Enter amount + Tx ID. Auto-credit in 30 sec - keep page open.'; if(q.includes('price')) return 'MTN 1GB GH₵'+(prices.MTN[0]?.p||4.5)+'. Open any network to see live prices.'; if(q.includes('time')) return 'Time is '+new Date().toLocaleTimeString(); let mm=orig.match(/^[\d\s\+\-\*\/\.\(\)xX]+$/); if(mm && /[\+\-\*\/]/.test(orig)){try{let e=orig.replace(/x/g,'*').replace(/X/g,'*'); return orig+' = '+Function('return '+e)();}catch(e){}} if(q.length>3){try{let s=encodeURIComponent(orig.replace(/^(who is|what is|where is|how|why|when)\s*/i,'')); let r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+s); let d=await r.json(); if(d&&d.extract) return d.title+': '+d.extract.slice(0,500);}catch(e){}} return 'Good question! "'+orig+'" - For Falcon X: Deposit to Telecel 0506488726, buy data in seconds.';}
 let dragEl=document.getElementById('aiFloat'),isDrag=false,sx,sy,sl,st;function sd(e){isDrag=true;let t=e.touches?e.touches[0]:e;sx=t.clientX;sy=t.clientY;sl=dragEl.offsetLeft;st=dragEl.offsetTop;}function md(e){if(!isDrag) return;let t=e.touches?e.touches[0]:e;dragEl.style.left=(sl+t.clientX-sx)+'px';dragEl.style.top=(st+t.clientY-sy)+'px';dragEl.style.right='auto';dragEl.style.bottom='auto';}function ed(){isDrag=false;}dragEl.addEventListener('mousedown',sd);document.addEventListener('mousemove',md);document.addEventListener('mouseup',ed);dragEl.addEventListener('touchstart',sd,{passive:true});document.addEventListener('touchmove',md,{passive:true});document.addEventListener('touchend',ed);document.getElementById('aiAvatar').addEventListener('click',()=>{if(!isDrag) openAI();});
 document.getElementById('buyModal').addEventListener('click',function(e){if(e.target===this) closeBuyModal();});
 document.getElementById('buyModalNumber').addEventListener('keydown',function(e){if(e.key==='Enter') confirmBuyFromPopup();});
@@ -211,7 +265,7 @@ updateNotifUI();
 updateLiveFeed();
 checkAutoCredits();
 setInterval(()=>{document.getElementById('clock').innerText=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); updateGreetings(currentUser);},1000);
-setInterval(()=>{updateLiveFeed(); if(currentUser) updateUI();},5000);
-setInterval(()=>{loadCloud(); checkNewDeposits(); checkAutoCredits();},5000);
+setInterval(()=>{updateLiveFeed(); if(currentUser) updateUI();},3000);
+setInterval(()=>{checkAutoCredits(); loadCloud(); checkNewDeposits(); checkAutoCredits();},5000);
 setInterval(()=>{if(currentUser){trackOnline('Still online'); loadCloud();}},30000);
 </script></body></html>
