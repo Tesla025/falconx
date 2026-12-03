@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"><title>Falcon X</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif}html{ -webkit-text-size-adjust:100%; touch-action:manipulation}body{background:#050816;color:#fff;min-height:100vh;overflow-x:hidden; -webkit-tap-highlight-color:transparent}.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 10%,#7c3aed66,transparent 40%),#050816}.glass{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.2);border-radius:24px}header{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;background:rgba(5,8,22,.95)}.logo{font-weight:900;font-size:22px}.logo span{color:#00e5ff}.wrap{padding:16px 14px 120px;max-width:520px;margin:auto}input,select{width:100%;padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;outline:none;margin:7px 0;font-size:16px !important}.btn{background:linear-gradient(90deg,#7c3aed,#06b6d4);border:none;color:#fff;padding:13px;border-radius:14px;font-weight:800;cursor:pointer;width:100%;margin-top:8px;font-size:16px}.btn2{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:10px;border-radius:12px;cursor:pointer;width:100%;font-size:15px}.bundle{padding:14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer}.bundle.active{border:2px solid #00e5ff}.bundle.out{opacity:.5;border:1px dashed #ef4444}.price{font-weight:900;color:#00e5ff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.netcard{padding:18px;text-align:center;cursor:pointer}.bottom{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;display:flex;gap:4px;padding:10px;background:rgba(5,8,22,.95);border-top:1px solid rgba(255,255,255,.15);overflow-x:auto;z-index:20}.bottom button{flex:1;min-width:66px;background:transparent;border:none;color:#aaa;padding:8px 4px;border-radius:12px;font-size:11px;cursor:pointer}.bottom button.active{background:#fff;color:#000;font-weight:800}.hidden{display:none}.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:80;padding:16px}.modal.show{display:flex}.aiFloat{position:fixed;bottom:92px;right:14px;z-index:40;text-align:center;touch-action:none;cursor:grab}.aiAvatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#00e5ff);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 0 3px rgba(0,229,255,.25);animation:breathe 3s ease-in-out infinite}@keyframes breathe{0%,100%{box-shadow:0 0 0 3px rgba(0,229,255,.25)}50%{box-shadow:0 0 0 7px rgba(0,229,255,.08)}}.aiBubble{background:#fff;color:#000;padding:8px 12px;border-radius:16px;font-size:13px;max-width:220px;margin-bottom:6px}.aiDot{width:6px;height:6px;border-radius:50%;background:#7c3aed;display:inline-block;animation:dotBounce 1s infinite}.aiDot:nth-child(2){animation-delay:.15s}.aiDot:nth-child(3){animation-delay:.3s}@keyframes dotBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}.aiBox{position:fixed;bottom:165px;right:14px;width:330px;max-width:92vw;z-index:50;display:none}.aiBox.show{display:block;animation:fadeUp .18s ease}@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.msg{padding:8px 10px;border-radius:12px;margin:6px 0;font-size:14px;background:rgba(255,255,255,.12)}.status{padding:3px 8px;border-radius:10px;font-size:11px;font-weight:800}.st-PROCESSING,.st-PENDING{background:#f59e0b33;color:#fbbf24;border:1px solid #f59e0b}.st-DELIVERED,.st-CREDITED{background:#10b98133;color:#34d399;border:1px solid #10b981}.st-REFUNDED,.st-REJECTED,.st-FAILED{background:#ef444433;color:#fca5a5;border:1px solid #ef4444}.tabBtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:8px 10px;border-radius:20px;font-size:12px;cursor:pointer}.tabBtn.active{background:#fff;color:#000;font-weight:800}.alert{background:#ef444422;border:1px solid #ef4444;padding:10px;border-radius:12px;margin:8px 0;font-size:13px}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}th,td{border:1px solid rgba(255,255,255,.25);padding:8px 6px;text-align:left}th{background:#7c3aed;color:#fff}.excelWrap{overflow-x:auto;background:#fff;color:#000;border-radius:12px;padding:2px}.excelWrap table{color:#000}.excelWrap th{background:#1e293b;color:#fff}.excelWrap td{border:1px solid #ddd}.liveFeed{background:linear-gradient(90deg,#7c3aed33,#06b6d433);border:1px solid #00e5ff66;padding:12px;border-radius:14px;margin:10px 0;font-size:13px;overflow:hidden;white-space:nowrap}.liveFeed span{display:inline-block;animation:slide 45s linear infinite}@keyframes slide{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}.liveCard{background:#10b98122;border:1px solid #10b98166;padding:10px;border-radius:12px;margin:6px 0;font-size:13px}.greet{font-size:18px;font-weight:900;color:#00e5ff}.pulse{width:10px;height:10px;border-radius:50%;background:#00ff9d;display:inline-block;animation:blink 1s infinite}@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}.custRow{padding:14px;border:2px solid rgba(255,255,255,.2);border-radius:12px;margin:8px 0;cursor:pointer;background:rgba(255,255,255,.06)}.priceCard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px;margin-top:14px}.priceRow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}.gigLabel{width:58px;font-weight:900;font-size:16px}.priceInput{flex:1;margin:0 !important;padding:12px !important;font-size:16px !important;font-weight:800;text-align:center}.buyPopup{animation:fadeUp .18s ease}.notifBanner{position:fixed;top:60px;left:12px;right:12px;max-width:496px;margin:auto;z-index:100;background:#00c853;color:#fff;padding:16px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none;animation:fadeUp .2s ease}.notifBanner.show{display:block}.notifBanner.order{background:#7c3aed}.notifBanner.alertB{background:#ef4444}.countCircle{width:120px;height:120px;border-radius:50%;border:6px solid rgba(255,255,255,.2);border-top-color:#00e5ff;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;margin:14px auto;animation:spin 1s linear infinite}@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}.countNum{animation:spinRev 1s linear infinite}@keyframes spinRev{0%{transform:rotate(0deg)}100%{transform:rotate(-360deg)}}.progressBar{height:12px;background:rgba(255,255,255,.15);border-radius:20px;overflow:hidden;margin:12px 0}.progressFill{height:100%;background:linear-gradient(90deg,#7c3aed,#00e5ff);width:0%;transition:width 1s linear}.suspended{border:2px solid #ef4444 !important;background:rgba(239,68,68,.15) !important}</style></head>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif}html{ -webkit-text-size-adjust:100%; touch-action:manipulation}body{background:#050816;color:#fff;min-height:100vh;overflow-x:hidden; -webkit-tap-highlight-color:transparent}.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 10%,#7c3aed66,transparent 40%),#050816}.glass{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.2);border-radius:24px}header{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;background:rgba(5,8,22,.95)}.logo{font-weight:900;font-size:22px}.logo span{color:#00e5ff}.wrap{padding:16px 14px 120px;max-width:520px;margin:auto}input,select{width:100%;padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;outline:none;margin:7px 0;font-size:16px !important}.btn{background:linear-gradient(90deg,#7c3aed,#06b6d4);border:none;color:#fff;padding:13px;border-radius:14px;font-weight:800;cursor:pointer;width:100%;margin-top:8px;font-size:16px}.btn2{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:10px;border-radius:12px;cursor:pointer;width:100%;font-size:15px}.bundle{padding:14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer}.bundle.active{border:2px solid #00e5ff}.bundle.out{opacity:.5;border:1px dashed #ef4444}.price{font-weight:900;color:#00e5ff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.netcard{padding:18px;text-align:center;cursor:pointer}.bottom{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;display:flex;gap:4px;padding:10px;background:rgba(5,8,22,.95);border-top:1px solid rgba(255,255,255,.15);overflow-x:auto;z-index:20}.bottom button{flex:1;min-width:66px;background:transparent;border:none;color:#aaa;padding:8px 4px;border-radius:12px;font-size:11px;cursor:pointer}.bottom button.active{background:#fff;color:#000;font-weight:800}.hidden{display:none}.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:80;padding:16px}.modal.show{display:flex}.aiFloat{position:fixed;bottom:92px;right:14px;z-index:40;text-align:center;touch-action:none;cursor:grab}.aiAvatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#00e5ff);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 0 3px rgba(0,229,255,.25);animation:breathe 3s ease-in-out infinite}@keyframes breathe{0%,100%{box-shadow:0 0 0 3px rgba(0,229,255,.25)}50%{box-shadow:0 0 0 7px rgba(0,229,255,.08)}}.aiBubble{background:#fff;color:#000;padding:8px 12px;border-radius:16px;font-size:13px;max-width:220px;margin-bottom:6px}.aiDot{width:6px;height:6px;border-radius:50%;background:#7c3aed;display:inline-block;animation:dotBounce 1s infinite}.aiDot:nth-child(2){animation-delay:.15s}.aiDot:nth-child(3){animation-delay:.3s}@keyframes dotBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}.aiBox{position:fixed;bottom:165px;right:14px;width:340px;max-width:92vw;z-index:50;display:none}.aiBox.show{display:block;animation:fadeUp .18s ease}@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.msg{padding:9px 11px;border-radius:14px;margin:6px 0;font-size:14px;line-height:1.45;background:rgba(255,255,255,.12)}.msg.ai{background:rgba(124,58,237,.35);border:1px solid rgba(124,58,237,.4)}.msg.me{text-align:right;background:#00e5ff33;border:1px solid rgba(0,229,255,.3)}.status{padding:3px 8px;border-radius:10px;font-size:11px;font-weight:800}.st-PROCESSING,.st-PENDING{background:#f59e0b33;color:#fbbf24;border:1px solid #f59e0b}.st-DELIVERED,.st-CREDITED{background:#10b98133;color:#34d399;border:1px solid #10b981}.st-REFUNDED,.st-REJECTED,.st-FAILED{background:#ef444433;color:#fca5a5;border:1px solid #ef4444}.tabBtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:8px 10px;border-radius:20px;font-size:12px;cursor:pointer}.tabBtn.active{background:#fff;color:#000;font-weight:800}.alert{background:#ef444422;border:1px solid #ef4444;padding:10px;border-radius:12px;margin:8px 0;font-size:13px}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}th,td{border:1px solid rgba(255,255,255,.25);padding:8px 6px;text-align:left}th{background:#7c3aed;color:#fff}.excelWrap{overflow-x:auto;background:#fff;color:#000;border-radius:12px;padding:2px}.excelWrap table{color:#000}.excelWrap th{background:#1e293b;color:#fff}.excelWrap td{border:1px solid #ddd}.liveFeed{background:linear-gradient(90deg,#7c3aed33,#06b6d433);border:1px solid #00e5ff66;padding:12px;border-radius:14px;margin:10px 0;font-size:13px;overflow:hidden;white-space:nowrap}.liveFeed span{display:inline-block;animation:slide 45s linear infinite}@keyframes slide{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}.liveCard{background:#10b98122;border:1px solid #10b98166;padding:10px;border-radius:12px;margin:6px 0;font-size:13px}.greet{font-size:18px;font-weight:900;color:#00e5ff}.pulse{width:10px;height:10px;border-radius:50%;background:#00ff9d;display:inline-block;animation:blink 1s infinite}@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}.custRow{padding:14px;border:2px solid rgba(255,255,255,.2);border-radius:12px;margin:8px 0;cursor:pointer;background:rgba(255,255,255,.06)}.priceCard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px;margin-top:14px}.priceRow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}.gigLabel{width:58px;font-weight:900;font-size:16px}.priceInput{flex:1;margin:0 !important;padding:12px !important;font-size:16px !important;font-weight:800;text-align:center}.buyPopup{animation:fadeUp .18s ease}.notifBanner{position:fixed;top:60px;left:12px;right:12px;max-width:496px;margin:auto;z-index:100;background:#00c853;color:#fff;padding:16px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none;animation:fadeUp .2s ease}.notifBanner.show{display:block}.notifBanner.order{background:#7c3aed}.notifBanner.alertB{background:#ef4444}.countCircle{width:120px;height:120px;border-radius:50%;border:6px solid rgba(255,255,255,.2);border-top-color:#00e5ff;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;margin:14px auto;animation:spin 1s linear infinite}@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}.countNum{animation:spinRev 1s linear infinite}@keyframes spinRev{0%{transform:rotate(0deg)}100%{transform:rotate(-360deg)}}.progressBar{height:12px;background:rgba(255,255,255,.15);border-radius:20px;overflow:hidden;margin:12px 0}.progressFill{height:100%;background:linear-gradient(90deg,#7c3aed,#00e5ff);width:0%;transition:width 1s linear}.suspended{border:2px solid #ef4444 !important;background:rgba(239,68,68,.15) !important}.typing{font-style:italic;color:#aaa;font-size:12px}</style></head>
 <body><div class="bg"></div>
 <header><div class="logo">FALCON <span>X</span> 🦅</div><div style="font-size:12px">🟢 LIVE • <span id="clock"></span> <button onclick="logout()" style="background:#ff4757;border:none;color:#fff;padding:6px 10px;border-radius:10px;margin-left:6px">Logout</button></div></header>
 <div id="notifBanner" class="notifBanner"><b id="notifTitle">💰 NEW DEPOSIT!</b><p id="notifText" style="margin:6px 0"></p><button onclick="closeNotifBanner()" style="background:#fff;color:#000;border:none;padding:8px 14px;border-radius:10px;font-weight:800">View Now 👀</button> <button onclick="closeNotifBanner()" style="background:rgba(255,255,255,.25);color:#fff;border:none;padding:8px 14px;border-radius:10px">Dismiss</button></div>
@@ -41,7 +41,7 @@
 <div id="dupModal" class="modal"><div class="glass" style="padding:24px;text-align:center;max-width:400px;width:100%;background:rgba(40,5,5,.98);border:2px solid #ef4444"><div style="font-size:55px">🚨</div><h2 style="color:#ef4444">WARNING!</h2><h3>Duplicate Transaction ID!</h3><p id="dupText" style="margin:10px 0;font-size:14px">This Transaction ID has already been used.</p><p style="background:#ef444422;padding:10px;border-radius:12px;font-size:13px">⚠️ Using the same Tx ID for multiple payment claims is <b>FRAUD</b>.<br>Your account may be <b>SUSPENDED</b> if you continue.</p><button class="btn" onclick="closeDupModal()" style="background:#ef4444">I Understand - Use New Tx ID</button></div></div>
 <div id="reportModal" class="modal"><div class="glass" style="padding:22px;max-width:400px;width:100%;background:rgba(10,15,35,.98)"><h2>🚨 Report Order Delay</h2><p id="reportOrderInfo" style="color:#aaa;font-size:13px;margin:8px 0"></p><select id="reportReason"><option>Order taking too long - Still PROCESSING</option><option>Order not delivered</option><option>Wrong number credited</option><option>Wrong bundle received</option><option>Deposit not credited</option><option>Other issue</option></select><input id="reportNote" placeholder="Explain more (optional)"><button class="btn" onclick="confirmReport()">📤 Send Report to Admin</button><button class="btn2" onclick="closeReportModal()">Cancel</button></div></div>
 <div class="aiFloat" id="aiFloat"><div class="aiBubble" id="aiBubble">Hi! Ask me anything 🌍</div><div class="aiAvatar" id="aiAvatar"><span>👀</span></div><div style="font-size:11px;color:#00ff9d;margin-top:4px"><span class="pulse"></span> ALIVE</div></div>
-<div id="aiBox" class="glass aiBox" style="padding:14px"><b>🤖 Falcon AI <span style="color:#00ff9d;font-size:11px"><span class="pulse"></span> ALIVE</span></b> <span style="float:right;cursor:pointer" onclick="closeAI()">✖</span><div id="aiChat" style="max-height:260px;overflow:auto;margin:10px 0"><div class="msg">Hi! 👋 I'm awake. Ask me ANYTHING<br><small>Order delay? Tap Report Delay below 👇</small></div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn2" style="width:auto" onclick="aiAsk('How to buy?')">How to buy?</button><button class="btn2" style="width:auto" onclick="aiAsk('How to deposit?')">Deposit?</button><button class="btn2" style="width:auto;background:#ef4444" onclick="openReportFromAI()">🚨 Report Delay</button></div><div style="display:flex;gap:6px;margin-top:8px"><input id="aiInput" placeholder="Ask me ANYTHING... e.g. my order is taking too long" autocomplete="off"><button class="btn2" style="width:auto" onclick="aiSend()">Send</button></div></div>
+<div id="aiBox" class="glass aiBox" style="padding:14px"><b>🤖 Falcon AI <span style="color:#00ff9d;font-size:11px"><span class="pulse"></span> ALIVE - Human-like</span></b> <span style="float:right;cursor:pointer" onclick="closeAI()">✖</span><div id="aiChat" style="max-height:280px;overflow:auto;margin:10px 0"><div class="msg ai">Hey! 👋 I'm Falcon, your guy here. Talk to me like you talk to a friend - ask me anything, I go explain am for you. No boring robot talk. 😄<br><small>Try: "How are you?" / "Who is Kwame Nkrumah?" / "Tell me a joke" / "My order is delaying"</small></div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn2" style="width:auto" onclick="aiAsk('How to buy?')">How to buy?</button><button class="btn2" style="width:auto" onclick="aiAsk('How to deposit?')">Deposit?</button><button class="btn2" style="width:auto" onclick="aiAsk('Tell me a joke')">😂 Joke</button><button class="btn2" style="width:auto;background:#ef4444" onclick="openReportFromAI()">🚨 Report Delay</button></div><div style="display:flex;gap:6px;margin-top:8px"><input id="aiInput" placeholder="Chat with me... ask anything" autocomplete="off"><button class="btn2" style="width:auto" onclick="aiSend()">Send</button></div><div class="typing" id="aiTyping" style="display:none">Falcon is typing...</div></div>
 <a href="https://wa.me/233547065660" target="_blank" style="position:fixed;bottom:92px;left:14px;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:30;text-decoration:none">💬</a>
 <div id="successModal" class="modal"><div class="glass" style="padding:22px;text-align:center;max-width:400px;width:100%"><div style="font-size:50px">✅</div><h2>Order Complete!</h2><p id="successText"></p><div style="background:#f59e0b22;border:1px solid #f59e0b;padding:10px;border-radius:12px">Status: <b>⏳ PROCESSING</b></div><button class="btn" onclick="closeModal()">Done</button></div></div>
 <script>
@@ -128,26 +128,17 @@ async function checkAutoCredits(){
   }catch(e){ autoCrediting=false; }
 }
 let isSaving=false;
-// *** FIXED BALANCE SYNC: Never use "higher balance wins" - that undid deductions. Use version (_v) instead. ***
 async function saveDB(){
   try{
     ensureDB(); cleanReports();
     try{
       let r = await fetch(FIREBASE_URL+'/falcon.json'); let cloud = await r.json();
       if(cloud && cloud.users){
-        // Only adopt cloud if cloud is NEWER than us. Otherwise keep OUR local balance (deduction) and push it.
         let cloudIsNewer = (cloud._v||0) > (DB._v||0);
         if(cloud.reportsClearedAt && (DB.reportsClearedAt||0) < cloud.reportsClearedAt){ DB.reportsClearedAt=cloud.reportsClearedAt; cleanReports(); }
         for(let name in cloud.users){
           if(!DB.users[name]){ DB.users[name]=cloud.users[name]; fixUser(name); }
-          else{
-            fixUser(name);
-            // BALANCE: if cloud is newer, take cloud balance. If we are newer (we just bought / credited), KEEP local - do NOT revert.
-            if(cloudIsNewer){ DB.users[name].balance = cloud.users[name].balance||0; }
-            if(cloud.users[name].suspended) DB.users[name].suspended=true;
-            let myTx = new Set((DB.users[name].deposits||[]).map(d=>d.tx)); (cloud.users[name].deposits||[]).forEach(d=>{ if(!myTx.has(d.tx)) DB.users[name].deposits.unshift(d); else{ let mine=DB.users[name].deposits.find(x=>x.tx===d.tx); if(d.status==='CREDITED' && mine) mine.status='CREDITED'; if(d.status==='FAILED' && mine) mine.status='FAILED'; if(d.autoCreditAt && mine && !mine.autoCreditAt) mine.autoCreditAt=d.autoCreditAt; } });
-            let myOrd = new Set((DB.users[name].orders||[]).map(o=>o.id)); (cloud.users[name].orders||[]).forEach(o=>{ if(!myOrd.has(o.id)) DB.users[name].orders.unshift(o); });
-          }
+          else{ fixUser(name); if(cloudIsNewer){ DB.users[name].balance = cloud.users[name].balance||0; } if(cloud.users[name].suspended) DB.users[name].suspended=true; let myTx = new Set((DB.users[name].deposits||[]).map(d=>d.tx)); (cloud.users[name].deposits||[]).forEach(d=>{ if(!myTx.has(d.tx)) DB.users[name].deposits.unshift(d); else{ let mine=DB.users[name].deposits.find(x=>x.tx===d.tx); if(d.status==='CREDITED' && mine) mine.status='CREDITED'; if(d.status==='FAILED' && mine) mine.status='FAILED'; if(d.autoCreditAt && mine && !mine.autoCreditAt) mine.autoCreditAt=d.autoCreditAt; } }); let myOrd = new Set((DB.users[name].orders||[]).map(o=>o.id)); (cloud.users[name].orders||[]).forEach(o=>{ if(!myOrd.has(o.id)) DB.users[name].orders.unshift(o); }); }
         }
         let myTx2 = new Set((DB.deposits||[]).map(d=>d.tx)); (cloud.deposits||[]).forEach(d=>{ if(!myTx2.has(d.tx)) DB.deposits.unshift(d); else{ let mine=DB.deposits.find(x=>x.tx===d.tx); if(d.status==='CREDITED' && mine) mine.status='CREDITED'; if(d.status==='FAILED' && mine) mine.status='FAILED'; if(d.autoCreditAt && mine && !mine.autoCreditAt) mine.autoCreditAt=d.autoCreditAt; } });
         let myOrd2 = new Set((DB.orders||[]).map(o=>o.id)); (cloud.orders||[]).forEach(o=>{ if(!myOrd2.has(o.id)) DB.orders.unshift(o); });
@@ -173,15 +164,7 @@ async function loadCloud(){
       cleanReports();
       for(let name in d.users){
         if(!DB.users[name]){ DB.users[name]=d.users[name]; fixUser(name); }
-        else{
-          fixUser(name);
-          // BALANCE FIX: only take cloud balance if cloud is actually newer. Never take higher balance.
-          if(cloudIsNewer){ DB.users[name].balance = d.users[name].balance||0; }
-          if(d.users[name].suspended) DB.users[name].suspended=true;
-          let myTx=new Set((DB.users[name].deposits||[]).map(x=>x.tx)); (d.users[name].deposits||[]).forEach(x=>{ if(!myTx.has(x.tx)) DB.users[name].deposits.unshift(x); else { let m=DB.users[name].deposits.find(y=>y.tx===x.tx); if(x.status==='CREDITED'&&m) m.status='CREDITED'; if(x.status==='FAILED'&&m) m.status='FAILED'; if(x.autoCreditAt&&m&&!m.autoCreditAt) m.autoCreditAt=x.autoCreditAt; }});
-          let myOrd=new Set((DB.users[name].orders||[]).map(x=>x.id)); (d.users[name].orders||[]).forEach(x=>{ if(!myOrd.has(x.id)) DB.users[name].orders.unshift(x); else { let m=DB.users[name].orders.find(y=>y.id===x.id); if(m) m.status=x.status; }});
-          if(d.users[name].pin) DB.users[name].pin=d.users[name].pin;
-        }
+        else{ fixUser(name); if(cloudIsNewer){ DB.users[name].balance = d.users[name].balance||0; } if(d.users[name].suspended) DB.users[name].suspended=true; let myTx=new Set((DB.users[name].deposits||[]).map(x=>x.tx)); (d.users[name].deposits||[]).forEach(x=>{ if(!myTx.has(x.tx)) DB.users[name].deposits.unshift(x); else { let m=DB.users[name].deposits.find(y=>y.tx===x.tx); if(x.status==='CREDITED'&&m) m.status='CREDITED'; if(x.status==='FAILED'&&m) m.status='FAILED'; if(x.autoCreditAt&&m&&!m.autoCreditAt) m.autoCreditAt=x.autoCreditAt; }}); let myOrd=new Set((DB.users[name].orders||[]).map(x=>x.id)); (d.users[name].orders||[]).forEach(x=>{ if(!myOrd.has(x.id)) DB.users[name].orders.unshift(x); else { let m=DB.users[name].orders.find(y=>y.id===x.id); if(m) m.status=x.status; }}); if(d.users[name].pin) DB.users[name].pin=d.users[name].pin; }
       }
       let gTx=new Set((DB.deposits||[]).map(x=>x.tx)); (d.deposits||[]).forEach(x=>{ if(!gTx.has(x.tx)) DB.deposits.unshift(x); else { let m=DB.deposits.find(y=>y.tx===x.tx); if(x.status==='CREDITED'&&m) m.status='CREDITED'; if(x.status==='FAILED'&&m) m.status='FAILED'; if(x.autoCreditAt&&m&&!m.autoCreditAt) m.autoCreditAt=x.autoCreditAt; }});
       let gOrd=new Set((DB.orders||[]).map(x=>x.id)); (d.orders||[]).forEach(x=>{ if(!gOrd.has(x.id)) DB.orders.unshift(x); else { let m=DB.orders.find(y=>y.id===x.id); if(m) m.status=x.status; }});
@@ -207,20 +190,7 @@ function checkAbnormal(user,amt,tx,number){try{ensureDB(); if(tx && DB.deposits.
 function addTestCustomer(){ensureDB(); let n='Test Customer '+Math.floor(Math.random()*100); DB.users[n]={pin:'1234',balance:50,orders:[{id:Date.now(),user:n,text:'5GB MTN',price:20,status:'DELIVERED',net:'MTN',bundle:'5GB',number:'0501234567',time:new Date().toLocaleString()}],deposits:[{amt:50,tx:'TEST'+Date.now(),status:'CREDITED',hasProof:true,time:new Date().toLocaleString()}],joined:new Date().toLocaleString()}; logActivity('👤 Test customer added: '+n); saveDB(); renderCustomersOnly(); alert('Test customer '+n+' added!');}
 let currentUser=null, currentNet='MTN', selected=null, wrongAttempts=0, selectedCustomer=null;
 function saveSelected(){ try{ if(selected && currentNet) localStorage.setItem('falconSelected', JSON.stringify({net:currentNet, bundle:selected})); }catch(e){} }
-function restoreSelected(){
-  try{
-    if(selected) return selected;
-    // 1) Try modal dataset (most reliable - set when popup opens)
-    let m=document.getElementById('buyModal');
-    if(m && m.dataset && m.dataset.bundle){
-      try{ let b=JSON.parse(m.dataset.bundle); selected=b; currentNet=m.dataset.net||currentNet; return selected; }catch(e){}
-    }
-    // 2) Try localStorage
-    let s=JSON.parse(localStorage.getItem('falconSelected')||'null');
-    if(s && s.bundle){ selected=s.bundle; currentNet=s.net||currentNet; return selected; }
-  }catch(e){}
-  return selected;
-}
+function restoreSelected(){ try{ if(selected) return selected; let m=document.getElementById('buyModal'); if(m && m.dataset && m.dataset.bundle){ try{ let b=JSON.parse(m.dataset.bundle); selected=b; currentNet=m.dataset.net||currentNet; return selected; }catch(e){} } let s=JSON.parse(localStorage.getItem('falconSelected')||'null'); if(s && s.bundle){ selected=s.bundle; currentNet=s.net||currentNet; return selected; } }catch(e){} return selected; }
 function clearSelected(){ selected=null; try{ localStorage.removeItem('falconSelected'); }catch(e){} let m=document.getElementById('buyModal'); if(m){ m.dataset.bundle=''; m.dataset.net=''; } }
 loadCloud();
 function showAdminMain(){document.getElementById('auth').classList.add('hidden');document.getElementById('adminAuth').classList.add('hidden');document.getElementById('adminMain').classList.remove('hidden');lastDepositCount=(DB.deposits||[]).length; lastOrderCount=(DB.orders||[]).length; lastAlertCount=(DB.alerts||[]).length; lastReportCount=(DB.reports||[]).length; updateNotifUI(); renderAdmin();renderLive();renderPricesOnly();renderCustomersOnly();renderAlertsOnly();renderReportsOnly();}
@@ -238,8 +208,7 @@ function openBuyModal(){ restoreSelected(); if(!selected){ alert('Please tap a b
 function closeBuyModal(){document.getElementById('buyModal').classList.remove('show');}
 function confirmBuyFromPopup(){
   try{
-    if(isBuying) return;
-    isBuying=true; setTimeout(()=>{isBuying=false;},2000);
+    if(isBuying) return; isBuying=true; setTimeout(()=>{isBuying=false;},2000);
     restoreSelected();
     let errEl=document.getElementById('buyError');
     if(!currentUser){ if(errEl) errEl.innerText='Please login first'; alert('Please login first'); return; }
@@ -258,8 +227,7 @@ function buyNowWithNumber(num){
     if(!selected){ alert('No bundle selected. Please tap bundle again.'); closeBuyModal(); return; }
     if(!currentUser){ alert('Please login first'); return; }
     if(!isInStock(currentNet,selected.s)){ alert('OUT OF STOCK - '+selected.s+' '+currentNet); closeBuyModal(); return; }
-    let u=fixUser(currentUser);
-    if(!u){ alert('User not found, login again'); return; }
+    let u=fixUser(currentUser); if(!u){ alert('User not found, login again'); return; }
     if(u.suspended){ alert('🚫 Your account is suspended.'); return; }
     let balBefore = u.balance;
     if(u.balance < selected.p){ closeBuyModal(); alert('Balance low! Balance GH₵'+u.balance.toFixed(2)+' - Need GH₵'+selected.p+'. Please deposit first.'); showPage('deposit'); return; }
@@ -267,11 +235,7 @@ function buyNowWithNumber(num){
     let order={id:Date.now(),user:currentUser,text:`${selected.s} ${currentNet} to ${num} - GH₵${selected.p}`,price:selected.p,status:'PROCESSING',net:currentNet,bundle:selected.s,number:num,time:new Date().toLocaleString()};
     u.orders.unshift(order); DB.orders.unshift(order);
     checkAbnormal(currentUser,selected.p,'',num); logActivity('📦 Order: '+currentUser+' bought '+selected.s+' '+currentNet+' for '+num+' | Balance '+balBefore+' -> '+u.balance); trackOnline('Just bought '+selected.s+' '+currentNet);
-    DB._v=Date.now();
-    localStorage.setItem('falconDB',JSON.stringify(DB));
-    // Direct PUT so deduction is saved immediately and cannot be undone by old cloud balance
-    fetch(FIREBASE_URL+'/falcon.json',{method:'PUT',body:JSON.stringify(DB)}).catch(()=>{});
-    saveDB(); updateUI(); updateLiveFeed(); closeBuyModal(); clearSelected();
+    DB._v=Date.now(); localStorage.setItem('falconDB',JSON.stringify(DB)); fetch(FIREBASE_URL+'/falcon.json',{method:'PUT',body:JSON.stringify(DB)}).catch(()=>{}); saveDB(); updateUI(); updateLiveFeed(); closeBuyModal(); clearSelected();
     document.getElementById('buyModalNumber').value='';
     document.getElementById('successText').innerText=order.text+' | New Balance: GH₵'+u.balance.toFixed(2); document.getElementById('successModal').classList.add('show');
   }catch(e){ alert('Buy failed: '+e.message); }
@@ -287,22 +251,15 @@ function submitDeposit(){
     let hasProof = proofEl && proofEl.files && proofEl.files.length>0;
     if(!amt||amt<1){alert('Please enter amount');return;}
     if(!tx){alert('Please enter Transaction ID');return;}
-    if(!hasProof){
-      alert('❌ PROOF REQUIRED!\n\nYou must upload a screenshot / photo of your Telecel receipt.\n\nWithout proof, your deposit will FAIL and you will NOT be credited.');
-      document.getElementById('depStatus').innerHTML='<b style="color:#ef4444">❌ FAILED: No proof image. Upload proof to continue.</b>';
-      return;
-    }
+    if(!hasProof){ alert('❌ PROOF REQUIRED!\n\nYou must upload a screenshot / photo of your Telecel receipt.'); document.getElementById('depStatus').innerHTML='<b style="color:#ef4444">❌ FAILED: No proof image. Upload proof to continue.</b>'; return; }
     let file=proofEl.files[0];
-    if(file && !file.type.startsWith('image/')){ alert('Proof must be an image (screenshot/photo).'); return; }
+    if(file && !file.type.startsWith('image/')){ alert('Proof must be an image.'); return; }
     let dupGlobal=(DB.deposits||[]).find(d=>d.tx===tx); let dupMine=(fixUser(currentUser)?.deposits||[]).find(d=>d.tx===tx);
     if(dupGlobal || dupMine){ let by=dupGlobal?dupGlobal.user:currentUser; showDupModal(tx, by); addAlert('Duplicate Tx attempt: '+currentUser+' tried Tx '+tx); logActivity('🚨 Duplicate Tx WARNING: '+currentUser+' tried Tx '+tx); saveDB(); return; }
-    let uu=fixUser(currentUser);
-    checkAbnormal(currentUser,amt,tx,'');
-    let now=Date.now(); DB._v=now;
+    let uu=fixUser(currentUser); checkAbnormal(currentUser,amt,tx,''); let now=Date.now(); DB._v=now;
     let dep={user:currentUser,amt:amt,tx:tx,status:'PENDING',ts:now,autoCreditAt:now+AUTO_CREDIT_MS,hasProof:true,proofName:file?file.name:'proof.jpg',time:new Date().toLocaleString()};
     DB.deposits.unshift(dep); uu.deposits.unshift({...dep});
-    logActivity('💰 Deposit proof: '+currentUser+' - GH₵'+amt+' Tx '+tx+' WITH PROOF');
-    trackOnline('Just sent deposit GH₵'+amt+' with proof');
+    logActivity('💰 Deposit proof: '+currentUser+' - GH₵'+amt+' Tx '+tx+' WITH PROOF'); trackOnline('Just sent deposit GH₵'+amt+' with proof');
     localStorage.setItem('falconDB',JSON.stringify(DB)); saveDB(); updateUI();
     document.getElementById('depStatus').innerHTML='⏳ <b style="color:#fbbf24">PENDING - Proof received! Countdown started!</b>';
     showCountdownModal(amt,tx,dep.autoCreditAt);
@@ -321,25 +278,198 @@ function addGig(net){let gig=document.getElementById('newGig-'+net).value.trim()
 function toggleStock(net,size){ensureDB(); if(!DB.stock[net]) DB.stock[net]={}; let nowInStock=isInStock(net,size); DB.stock[net][size]=!nowInStock; DB.priceUpdated=Date.now(); logActivity((!nowInStock?'🟢 IN STOCK: ':'🔴 OUT: ')+size+' '+net); saveDB(); renderPricesOnly(); alert((!nowInStock?'🟢 Back IN STOCK: ':'🔴 Now OUT: ')+size+' '+net);}
 function setAllInStock(){DB.stock={}; saveDB(); renderPricesOnly(); alert('🟢 All back IN STOCK');}
 function saveOneNet(net){for(let i=0;i<prices[net].length;i++){let pEl=document.getElementById(`p-${net}-${i}`);if(pEl) prices[net][i].p=parseFloat(pEl.value)||prices[net][i].p;}DB.prices=prices;DB.priceUpdated=Date.now();saveDB();fetch(FIREBASE_URL+'/falcon.json',{method:'PUT',body:JSON.stringify(DB)}).then(()=>{alert('✅ '+net+' prices saved!')});}
-async function creditDeposit(i){ensureDB(); let d=DB.deposits[i]; if(!d||d.status!=='PENDING') return; if(d.hasProof!==true){ alert('❌ Cannot credit - No proof image. It will FAIL.'); d.status='FAILED'; if(DB.users[d.user]) DB.users[d.user].deposits.forEach(x=>{if(x.tx===d.tx) x.status='FAILED';}); await saveDB(); renderAdmin(); return; } if(d._crediting) return; d._crediting=true; let tx=d.tx; let user=d.user; let amt=d.amt; if(!DB.users[user]){ delete d._crediting; return; } fixUser(user); DB.users[user].balance+=amt; d.status='CREDITED'; delete d._crediting; DB.users[user].deposits.forEach(x=>{ if(x.tx===tx) x.status='CREDITED'; }); logActivity('✅ Admin credited '+user+' GH₵'+amt+' (with proof)'); DB._v=Date.now(); await saveDB(); renderAdmin(); alert('Credited '+user);}
+async function creditDeposit(i){ensureDB(); let d=DB.deposits[i]; if(!d||d.status!=='PENDING') return; if(d.hasProof!==true){ alert('❌ Cannot credit - No proof image. It will FAIL.'); d.status='FAILED'; if(DB.users[d.user]) DB.users[d.user].deposits.forEach(x=>{if(x.tx===d.tx) x.status='FAILED';}); await saveDB(); renderAdmin(); return; } if(d._crediting) return; d._crediting=true; let tx=d.tx; let user=d.user; let amt=d.amt; if(!DB.users[user]){ delete d._crediting; return; } DB.users[user].balance+=amt; d.status='CREDITED'; delete d._crediting; DB.users[user].deposits.forEach(x=>{ if(x.tx===tx) x.status='CREDITED'; }); logActivity('✅ Admin credited '+user+' GH₵'+amt+' (with proof)'); await saveDB(); renderAdmin(); alert('Credited '+user);}
 async function rejectDeposit(i){ensureDB();let d=DB.deposits[i];if(!d||d.status!=='PENDING') return;if(!confirm('Reject? This stops auto-credit.')) return;d.status='REJECTED';if(DB.users[d.user]){DB.users[d.user].deposits.forEach(x=>{if(x.tx===d.tx) x.status='REJECTED'});}logActivity('❌ Admin REJECTED '+d.user);await saveDB();renderAdmin();alert('❌ Rejected!');}
-async function adminCredit(name){let amt=parseFloat(document.getElementById('credit-'+name).value);if(!amt) return alert('Enter amount');if(!DB.users[name]) return; fixUser(name); DB.users[name].balance+=amt; DB.users[name].deposits.unshift({amt:amt,tx:'ADMIN'+Date.now(),status:'CREDITED BY ADMIN',hasProof:true,time:new Date().toLocaleString()}); logActivity('✅ Admin credited '+name+' GH₵'+amt); DB._v=Date.now(); await saveDB(); renderAdmin(); if(selectedCustomer===name) viewCustomer(name); alert('Credited '+name);}
-function changeStatus(id,val){let o=DB.orders.find(x=>x.id===id);if(!o) return;let old=o.status;o.status=val;if(val==='REFUNDED'&&old!=='REFUNDED'){fixUser(o.user); DB.users[o.user].balance+=o.price;addAlert('Refund: '+o.user+' refunded GH₵'+o.price);}DB.users[o.user].orders.forEach(x=>{if(x.id===id) x.status=val});logActivity('📦 Admin changed order '+o.text+' to '+val);DB._v=Date.now();saveDB();renderAdmin();alert('Changed to '+val);}
+async function adminCredit(name){let amt=parseFloat(document.getElementById('credit-'+name).value);if(!amt) return alert('Enter amount');if(!DB.users[name]) return; DB.users[name].balance+=amt; DB.users[name].deposits.unshift({amt:amt,tx:'ADMIN'+Date.now(),status:'CREDITED BY ADMIN',hasProof:true,time:new Date().toLocaleString()}); logActivity('✅ Admin credited '+name+' GH₵'+amt); await saveDB(); renderAdmin(); if(selectedCustomer===name) viewCustomer(name); alert('Credited '+name);}
+function changeStatus(id,val){let o=DB.orders.find(x=>x.id===id);if(!o) return;let old=o.status;o.status=val;if(val==='REFUNDED'&&old!=='REFUNDED'){DB.users[o.user].balance+=o.price;addAlert('Refund: '+o.user+' refunded GH₵'+o.price);}DB.users[o.user].orders.forEach(x=>{if(x.id===id) x.status=val});logActivity('📦 Admin changed order '+o.text+' to '+val);saveDB();renderAdmin();alert('Changed to '+val);}
 async function savePrices(){try{for(let net in prices){prices[net].forEach((b,i)=>{let pEl=document.getElementById(`p-${net}-${i}`);if(pEl) b.p=parseFloat(pEl.value)||b.p;});}DB.prices=prices;DB.priceUpdated=Date.now();pricesLockUntil=Date.now()+10000;logActivity('💲 Admin updated ALL prices');localStorage.setItem('falconDB',JSON.stringify(DB));await fetch(FIREBASE_URL+'/falcon.json',{method:'PUT',body:JSON.stringify(DB)});let m=document.getElementById('priceSavedMsg');if(m) m.innerText='✅ ALL Prices Saved at '+new Date().toLocaleTimeString();alert('✅ ALL Prices Saved!');}catch(e){alert('Saved locally: '+e.message);}}
 function resetPrices(){if(!confirm('Reset prices?')) return;prices=JSON.parse(JSON.stringify(defaultPrices));DB.prices=prices;DB.priceUpdated=Date.now();saveDB();renderPricesOnly();alert('Prices reset');}
 function clearActivity(){DB.activity=[];saveDB();renderAdmin();}
 function logout(){localStorage.removeItem('falconSession');localStorage.removeItem('falconAdminSession');localStorage.removeItem('falconSelected');location.href=location.pathname;}
 function updateLiveFeed(){let real=(DB.orders||[]).slice(0,5).map(o=>`🔥 ${(o.user||'Customer').split(' ')[0]}*** just bought ${o.bundle||''} ${o.net||''} - GH₵${o.price} • ${o.status}`);let demo=['🔥 Ama*** just bought 5GB MTN - GH₵20 • DELIVERED','🔥 Kwesi*** just bought 10GB Telecel - GH₵40 • DELIVERED'];let all=real.length?real.concat(demo):demo;let txt=all.join('   •   ');let f1=document.getElementById('liveFeedText');if(f1) f1.innerText=txt;let f2=document.getElementById('liveFeedText2');if(f2) f2.innerText=txt;let listHtml=all.slice(0,4).map(t=>`<div class="liveCard">${t}</div>`).join('');let l1=document.getElementById('liveList');if(l1) l1.innerHTML=listHtml;let l2=document.getElementById('liveListMain');if(l2) l2.innerHTML=listHtml;}
-function openAI(){document.getElementById('aiBox').classList.add('show');} function closeAI(){document.getElementById('aiBox').classList.remove('show'); isTyping=false;}
-function aiSpeak(t){let bubble=document.getElementById('aiBubble'); if(bubble) bubble.innerText=t.length>90?t.slice(0,90)+'...':t;let c=document.getElementById('aiChat');c.innerHTML+=`<div class="msg">🤖 ${t}</div>`;c.scrollTop=c.scrollHeight;}
-async function aiAsk(q){if(!q) return; let c=document.getElementById('aiChat'); c.innerHTML+=`<div class="msg" style="text-align:right;background:#7c3aed55">You: ${q}</div>`; let tid='think-'+Date.now(); c.innerHTML+=`<div class="msg" id="${tid}">🤖 <span class="aiDot"></span> <span class="aiDot"></span> <span class="aiDot"></span> Thinking...</div>`; c.scrollTop=c.scrollHeight; document.getElementById('aiBubble').innerText='Thinking...'; let ans=await getAIAnswer(q); let el=document.getElementById(tid); if(el) el.remove(); aiSpeak(ans); let low=q.toLowerCase(); if(low.includes('taking too long')||low.includes('too long')||low.includes('delay')||low.includes('not delivered')||low.includes('still processing')||low.includes('report')){ setTimeout(()=>{ c.innerHTML+=`<div class="msg">🤖 Tap below to report 👇<br><button onclick="openReportFromAI()" style="background:#ef4444;border:none;color:#fff;padding:8px 14px;border-radius:10px;margin-top:6px">🚨 Report This Order to Admin</button></div>`; c.scrollTop=c.scrollHeight; },500); }}
-function aiSend(){let v=document.getElementById('aiInput').value;if(!v) return;aiAsk(v);document.getElementById('aiInput').value='';}
-async function getAIAnswer(q){let orig=q; q=q.toLowerCase().trim(); if(q.includes('taking too long')||q.includes('too long')||q.includes('delay')||q.includes('not delivered')||q.includes('still processing')){ let u=fixUser(currentUser); let ord=u?(u.orders||[]).find(o=>o.status==='PROCESSING'):null; return 'Sorry about the delay 😔 '+(ord?`I see your order "${ord.text}" is still PROCESSING. `:'')+'Tap Report below.'; } if(q.includes('buy')) return 'To buy: Tap MTN, tap bundle - popup appears, type number, tap Buy Now.'; if(q.includes('deposit')) return 'Deposit: Send to Telecel 0506488726 - Amponsah Derrick. Enter amount + Tx ID + PROOF IMAGE (required). No proof = FAILED.'; if(q.includes('report')) return 'To report: Tap 🚨 Report Delay in AI, or tap Report next to any order.'; if(q.includes('price')) return 'MTN 1GB GH₵'+(prices.MTN[0]?.p||4.5)+'. Open any network to see live prices.'; if(q.includes('time')) return 'Time is '+new Date().toLocaleTimeString(); let mm=orig.match(/^[\d\s\+\-\*\/\.\(\)xX]+$/); if(mm && /[\+\-\*\/]/.test(orig)){try{let e=orig.replace(/x/g,'*').replace(/X/g,'*'); return orig+' = '+Function('return '+e)();}catch(e){}} if(q.length>3){try{let s=encodeURIComponent(orig.replace(/^(who is|what is|where is|how|why|when)\s*/i,'')); let r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+s); let d=await r.json(); if(d&&d.extract) return d.title+': '+d.extract.slice(0,500);}catch(e){}} return 'Good question! "'+orig+'" - For Falcon X: Deposit to Telecel 0506488726, buy data in seconds.';}
+// ===== HUMAN-LIKE AI - REMEMBERS CONVERSATION, TALKS LIKE A FRIEND =====
+let aiHistory=[]; let aiLastTopic='';
+function openAI(){document.getElementById('aiBox').classList.add('show');}
+function closeAI(){document.getElementById('aiBox').classList.remove('show'); isTyping=false;}
+function aiSpeak(t){
+  let bubble=document.getElementById('aiBubble'); if(bubble) bubble.innerText=t.length>90?t.slice(0,90)+'...':t;
+  let c=document.getElementById('aiChat'); c.innerHTML+=`<div class="msg ai">🤖 ${t}</div>`; c.scrollTop=c.scrollHeight;
+  let ty=document.getElementById('aiTyping'); if(ty) ty.style.display='none';
+}
+function aiShowTyping(){
+  let c=document.getElementById('aiChat'); let ty=document.getElementById('aiTyping'); if(ty) ty.style.display='block';
+  document.getElementById('aiBubble').innerText='Falcon is typing...';
+}
+async function aiAsk(q){
+  if(!q) return;
+  let c=document.getElementById('aiChat');
+  c.innerHTML+=`<div class="msg me">You: ${q}</div>`;
+  aiHistory.push({role:'user',text:q}); if(aiHistory.length>20) aiHistory.shift();
+  aiShowTyping();
+  // Human delay - like real person thinking + typing
+  let delay = 600 + Math.min(1200, q.length*15) + Math.random()*600;
+  await new Promise(r=>setTimeout(r,delay));
+  let ans=await getAIAnswer(q);
+  aiHistory.push({role:'ai',text:ans}); if(aiHistory.length>20) aiHistory.shift();
+  aiSpeak(ans);
+  let low=q.toLowerCase();
+  if(low.includes('taking too long')||low.includes('too long')||low.includes('delay')||low.includes('not delivered')||low.includes('still processing')||low.includes('report')){
+    setTimeout(()=>{ c.innerHTML+=`<div class="msg ai">🤖 I fit report am for you right now, make Admin see am sharp sharp 👇<br><button onclick="openReportFromAI()" style="background:#ef4444;border:none;color:#fff;padding:8px 14px;border-radius:10px;margin-top:6px">🚨 Report This Order to Admin</button></div>`; c.scrollTop=c.scrollHeight; },600);
+  }
+}
+function aiSend(){let v=document.getElementById('aiInput').value; if(!v) return; aiAsk(v); document.getElementById('aiInput').value='';}
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+async function getAIAnswer(origQ){
+  let q=origQ.trim(); let low=q.toLowerCase();
+  let name = currentUser || 'my friend';
+  let firstName = name.split(' ')[0];
+  let u = currentUser ? fixUser(currentUser) : null;
+  let bal = u ? u.balance : 0;
+  let lastOrder = u && u.orders && u.orders[0] ? u.orders[0] : null;
+  // Follow-up: "and then?" "what about that?" - use last topic
+  if(['yes','yeah','yep','ok','okay','sure','go on','continue','and then','what next','tell me more','more'].includes(low)){
+    if(aiLastTopic) return pick([`Okay so about ${aiLastTopic} - want make I break am down more simple for you? 😊`,`Yeah, I dey! So for ${aiLastTopic}, the main thing be say... you want example?`,`Sharp! Make I continue - for ${aiLastTopic}, you for also know say... ask me anything about am, I dey.`]);
+    return `Yeah I dey here 😊 What you want make we talk about? Data, deposit, or anything else?`;
+  }
+  if(low.includes('thank') || low==='thanks' || low.includes('tnx')) return pick([`You are welcome, ${firstName}! 🙏 Anytime you need me, I dey here.`,`No wahala at all! 😊 That be why I dey here. You go buy something today?`,`Chale, no mention! 🫶 I be your guy. Anything else?`]);
+  if(low.match(/^(hi|hello|hey|yo|sup|wassup|good morning|good afternoon|good evening|how far)/)){
+    let g = getGreeting();
+    return pick([
+      `${g} ${firstName}! 😊 How you dey? I hope your day dey go well. What you wan do today - buy data or you get question?`,
+      `Heyyy ${firstName}! 👋 I dey, I dey! You come buy data anaa you just wan chat? I fit do both 😄`,
+      `Hello my person! 🌍 ${g}. Tell me, how I fit help you today?`
+    ]);
+  }
+  if(low.includes('how are you') || low.includes('how you dey') || low.includes('how is it') || low.includes('how are u')){
+    return pick([
+      `I dey fine paa, thank you for asking! 😊 My day dey go well - I dey help people buy data fast fast. How about you? How your day dey go?`,
+      `Chale, I dey o! 😄 Alive and kicking. I just dey here dey wait make you ask me something. How you sef?`,
+      `I dey great! Honestly, anytime I see your message, my day dey better. 😊 What dey happen for your side?`
+    ]);
+  }
+  if(low.includes('who are you') || low.includes('your name') || low.includes('what are you')){
+    return `My name be Falcon 🦅 - I be the AI for Falcon X. I no be robot wey dey talk anyhow, I be like your friend wey sabi everything about data, money, and plenty other things. I fit help you buy data, check your balance (GH₵${bal.toFixed(2)} right now), explain anything, even tell joke! Try me 😄`;
+  }
+  if(low.includes('joke') || low.includes('funny') || low.includes('make me laugh')){
+    let jokes=[
+      `Okay listen this one 😂: Why did the phone go to therapy? Because e get too many unresolved *connections*! 😭`,
+      `Chale, why MTN no dey play hide and seek? Because network always dey find you! 📶😂`,
+      `What do you call a fish without eyes? A fsh! 😭😭 I know, I know, that one be dry. Make I try another one?`,
+      `Why did the data bundle go to school? To become *smarter* - e wan become 5G! 😂`
+    ];
+    return pick(jokes)+` Want another one?`;
+  }
+  if(low.includes('love') || low.includes('girlfriend') || low.includes('boyfriend') || low.includes('crush')){
+    return `Aww, love matter? 😏 Okay make I be honest with you like friend: Talk to the person, no dey fear. Life too short. But if e be data matter, I fit help you buy data make you call am! 😂 Tell me, wetin dey happen?`;
+  }
+  if(low.includes('sad') || low.includes('depress') || low.includes('tired') || low.includes('stressed') || low.includes('lonely')){
+    return `Hey, I hear you. 🫂 E be normal to feel like that sometimes. You no dey alone. Take small breath, drink water, rest small. If e be money or data wahala, I fit help you sort am. You want make we talk about wetin dey stress you? I dey listen.`;
+  }
+  if(low.includes('taking too long')||low.includes('too long')||low.includes('delay')||low.includes('not delivered')||low.includes('not received')||low.includes('still processing')||low.includes('where is my order')||low.includes('my order')){
+    aiLastTopic='your order delay';
+    if(lastOrder) return `Aww sorry about that, ${firstName} 😔 I see your order "${lastOrder.text}" - status be ${lastOrder.status} since ${lastOrder.time}. Normally e dey take small time. Make I report am to Admin now so dem go check am sharp? Tap the red Report button below, I go send am.`;
+    return `Sorry o, I understand the frustration 😔. If your order dey still PROCESSING, e fit be network delay. Make I report am to Admin for you now - tap Report below and dem go see am instantly.`;
+  }
+  if(low.includes('balance') || low.includes('how much') && low.includes('account') || low.includes('my money')){
+    return `Your balance right now be GH₵${bal.toFixed(2)}, ${firstName} 😊 ${bal < 5 ? `E be small o, you for deposit small make you fit buy data. Deposit to Telecel 0506488726, with proof image.` : `You fit buy data now! Which network you want - MTN, Telecel?`}`;
+  }
+  if(low.includes('buy') || low.includes('how to buy') || low.includes('purchase')){
+    aiLastTopic='how to buy data';
+    return `Buying be very easy, make I walk you through am like friend: 👇<br>1. Deposit first to <b>Telecel 0506488726</b> (Amponsah Derrick) + upload proof<br>2. Wait 30 secs, your balance go show<br>3. Tap MTN / Telecel / etc, tap the bundle you want<br>4. Type the number, tap Buy Now ⚡<br>Done! You want make I show you MTN prices?`;
+  }
+  if(low.includes('deposit') || low.includes('how to pay') || low.includes('pay')){
+    aiLastTopic='deposit';
+    return `For deposit, listen: Send the money to <b>Telecel 0506488726 - Amponsah Derrick</b>. Then for this app, type the amount + the Transaction ID + <b>UPLOAD your receipt photo - that one be very important, without proof your deposit go FAIL</b>. After 30 secs, e go credit automatically. You get the receipt already?`;
+  }
+  if(low.includes('proof') || low.includes('receipt') || low.includes('screenshot')){
+    return `Yes! Proof be the screenshot / photo of your Telecel receipt after you send money. You MUST upload am, else your deposit go show FAILED and you no go get credit. If you send proof on WhatsApp too, e go help. You get your receipt?`;
+  }
+  if(low.includes('price') || low.includes('cost') || low.includes('how much is')){
+    aiLastTopic='prices';
+    let mtn1 = prices.MTN[0]?.p||4.5;
+    return `For prices: MTN 1GB be GH₵${mtn1}, 5GB be GH₵${prices.MTN[4]?.p||20}. Telecel 5GB be GH₵${prices.Telecel[0]?.p||21}. But prices dey change small small for Admin side. Which network and how many GB you want? Tell me, I go tell you exact price.`;
+  }
+  if(low.includes('report') || low.includes('complain')){
+    return `No wahala, I go help you report am. Tap the red <b>Report This Order</b> button wey go appear, or go to your Orders list and tap 🚨 Report next to the order. Admin go see am instantly. Which order be the problem?`;
+  }
+  if(low.includes('time') || low.includes('what time')){
+    return `Time now be ${new Date().toLocaleTimeString()}, ${firstName} ⏰. You dey do late night browsing anaa? 😄`;
+  }
+  if(low.includes('date') || low.includes('today')){
+    return `Today be ${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}. Nice day to buy data, no? 😊`;
+  }
+  if(low.includes('weather')){
+    return `For Accra, e dey usually hot and sunny ☀️ - around 28-32°C. But make you check your weather app for live update, I no wan lie give you 😄. You dey go out today?`;
+  }
+  if(low.includes('football') || low.includes('soccer') || low.includes('black stars') || low.includes('manchester') || low.includes('chelsea') || low.includes('arsenal') || low.includes('real madrid') || low.includes('barcelona')){
+    return `Ah, football! ⚽ You be football fan? I like that. Which team you support? Me, I support Falcon X team - we dey win every day for data 😂. But seriously, tell me which match you dey ask about, I go try find update for you.`;
+  }
+  if(low.includes('music') || low.includes('song') || low.includes('sarkodie') || low.includes('stonebwoy') || low.includes('shatta')){
+    return `Music! 🎵 Ghana music be fire - Sarkodie, Stonebwoy, Shatta Wale, King Promise... Which artist you dey feel right now? I fit suggest song for your mood.`;
+  }
+  if(low.includes('bored') || low.includes('what to do')){
+    return `Bored? 😄 Make we cure am! You fit: 1) Buy data and watch TikTok, 2) Make I tell you joke, 3) Make we learn something new - ask me anything, like "Who is Elon Musk?" I go explain am like friend. Which one you want?`;
+  }
+  // Math
+  let mm=q.match(/^[\d\s\+\-\*\/\.\(\)xX\%]+$/);
+  if(mm && /[\+\-\*\/\%]/.test(q)){
+    try{ let e=q.replace(/x/g,'*').replace(/X/g,'*'); let ans=Function('return '+e)(); return `That one be easy 😊 ${q} = <b>${ans}</b>. You dey do maths homework anaa? Bring another one!`; }catch(e){}
+  }
+  if(low.includes('calculate') || low.includes('plus') || low.includes('+') || low.includes('minus')){
+    try{ let nums=q.match(/[\d\.]+/g); if(nums && nums.length>=2){ let a=parseFloat(nums[0]), b=parseFloat(nums[1]); if(low.includes('plus')||low.includes('+')) return `${a} + ${b} = ${a+b} 😊`; if(low.includes('minus')||low.includes('-')) return `${a} - ${b} = ${a-b} 😊`; if(low.includes('times')||low.includes('*')||low.includes('x')) return `${a} x ${b} = ${a*b} 😊`; } }catch(e){}
+  }
+  if(low.includes('meaning') || low.includes('define') || low.includes('what is') || low.includes('who is') || low.includes('why') || low.includes('how does') || low.includes('explain') || low.includes('tell me about')){
+    aiLastTopic=q;
+    // Try Wikipedia first
+    try{
+      let search = q.replace(/^(who is|what is|whats|what's|define|meaning of|tell me about|explain|why|how does)\s*/i,'').trim();
+      if(search){
+        let r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(search));
+        let d=await r.json();
+        if(d && d.extract){
+          let human = pick([`Okay, make I explain am like friend: `,`Good question! Make I break am down: `,`Ah, I sabi this one! Listen: `]);
+          return human + d.extract.slice(0,600) + `<br><br>Want make I explain am more simple, or you want another example? 😊`;
+        }
+      }
+    }catch(e){}
+    // Try DuckDuckGo
+    try{
+      let r2=await fetch('https://api.duckduckgo.com/?q='+encodeURIComponent(q)+'&format=json&no_html=1&skip_disambig=1');
+      let d2=await r2.json();
+      if(d2 && d2.AbstractText) return `Okay so: ${d2.AbstractText.slice(0,600)}<br><br>Make sense? I fit explain am different way if you want.`;
+      if(d2 && d2.RelatedTopics && d2.RelatedTopics[0] && d2.RelatedTopics[0].Text) return `Hmm, I found this: ${d2.RelatedTopics[0].Text.slice(0,500)} - want make I search more?`;
+    }catch(e){}
+    return `Hmm, that be interesting question o 🤔 - "${q}". Honestly, I wan give you correct answer, not lie. Make I think... For that one, e depend small. Can you tell me small more detail? Like, you mean for Falcon X or for general life? I go explain am well.`;
+  }
+  // General knowledge - try Wikipedia for ANY topic
+  if(q.length>3){
+    aiLastTopic=q;
+    try{
+      let r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q.replace(/^(who is|what is)\s*/i,'')));
+      let d=await r.json();
+      if(d && d.extract){
+        return pick([`Okay I check am for you: `,`I sabi! Listen: `,`Make I tell you like friend: `]) + d.extract.slice(0,600) + `<br><br>You want make I go deeper?`;
+      }
+    }catch(e){}
+    try{
+      let r2=await fetch('https://api.duckduckgo.com/?q='+encodeURIComponent(q)+'&format=json&no_html=1');
+      let d2=await r2.json();
+      if(d2 && d2.AbstractText) return `I find this for you: ${d2.AbstractText.slice(0,600)}<br><br>That help?`;
+    }catch(e){}
+  }
+  // Fallback - human, not robot
+  let fallbacks=[
+    `Hmm, "${q}" - that be deep o 😄. I dey think about am like human... My honest answer: I no wan lie give you, so make you give me small more context and I go answer am well. You mean for data, or for life generally?`,
+    `Chale, you catch me there! 😅 "${q}" - I get idea, but I wan make sure I answer am correct. Tell me small more - wetin you dey try do with am? I go help you.`,
+    `Interesting! 🤔 I like how you dey think. For "${q}", e get different sides. Which side you wan hear - the simple explanation or the full details?`,
+    `Okay, make I be real with you, ${firstName} - I dey learn every day like human. For "${q}", I go give you my best: If e be Falcon X matter, deposit to 0506488726 with proof, buy data sharp. If e be general question, ask am different way small and I go try again. We dey together! 😊`
+  ];
+  return pick(fallbacks);
+}
 let dragEl=document.getElementById('aiFloat'),isDrag=false,sx,sy,sl,st;function sd(e){isDrag=true;let t=e.touches?e.touches[0]:e;sx=t.clientX;sy=t.clientY;sl=dragEl.offsetLeft;st=dragEl.offsetTop;}function md(e){if(!isDrag) return;let t=e.touches?e.touches[0]:e;dragEl.style.left=(sl+t.clientX-sx)+'px';dragEl.style.top=(st+t.clientY-sy)+'px';dragEl.style.right='auto';dragEl.style.bottom='auto';}function ed(){isDrag=false;}dragEl.addEventListener('mousedown',sd);document.addEventListener('mousemove',md);document.addEventListener('mouseup',ed);dragEl.addEventListener('touchstart',sd,{passive:true});document.addEventListener('touchmove',md,{passive:true});document.addEventListener('touchend',ed);document.getElementById('aiAvatar').addEventListener('click',()=>{if(!isDrag) openAI();});
 document.getElementById('buyModal').addEventListener('click',function(e){if(e.target===this) closeBuyModal();});
 document.getElementById('buyModalNumber').addEventListener('keydown',function(e){if(e.key==='Enter'){ e.preventDefault(); confirmBuyFromPopup(); }});
 document.getElementById('proofFile').addEventListener('change',function(e){ let s=document.getElementById('proofStatus'); if(e.target.files.length>0){ if(s){ s.innerText='✅ Proof selected: '+e.target.files[0].name; s.style.color='#00ff9d'; } } else { if(s){ s.innerText='❌ No proof selected yet'; s.style.color='#fbbf24'; } } });
-// *** ONLY ONE listener for Buy Now - removed duplicate onclick that caused double-buy + "No bundle selected" ***
 document.getElementById('buyNowBtn').addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); confirmBuyFromPopup(); });
 document.addEventListener('focusin',function(e){if(e.target.tagName==='INPUT'){isTyping=true;}});
 document.addEventListener('focusout',function(e){setTimeout(()=>{if(document.activeElement.tagName!=='INPUT') isTyping=false;},300);});
