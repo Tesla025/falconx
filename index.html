@@ -68,10 +68,50 @@ function isInStock(net,size){try{if(!DB.stock[net]) return true; if(DB.stock[net
 function getGreeting(){let h=new Date().getHours();if(h>=5&&h<12) return 'Good Morning ☀️';if(h>=12&&h<17) return 'Good Afternoon 🌤️';if(h>=17&&h<21) return 'Good Evening 🌆';return 'Good Night 🌙';}
 function updateGreetings(name){let g=getGreeting();let ga=document.getElementById('greetAuth');if(ga) ga.innerText=g;let gl=document.getElementById('greetLogin');if(gl) gl.innerText=g+'! Welcome to Falcon X';let gm=document.getElementById('greetMain');if(gm) gm.innerText=g+', '+(name||'');let gs=document.getElementById('greetSub');if(gs) gs.innerText='Fast data, instant delivery ⚡';}
 updateGreetings();
-// ===== FIXED: saveDB now waits for cloud before returning, stamps version =====
+// ===== FIXED v2: saveDB merges cloud first - never erases admin credit =====
 let isSaving=false;
-async function saveDB(){try{ensureDB(); DB._v=Date.now(); DB.prices=prices; localStorage.setItem('falconDB',JSON.stringify(DB)); if(FIREBASE_URL && Date.now()>pricesLockUntil){ if(isSaving) return; isSaving=true; await fetch(FIREBASE_URL+'/falcon.json',{method:'PUT',body:JSON.stringify(DB)}).catch(()=>{}); isSaving=false; }}catch(e){ isSaving=false; }}
-// ===== FIXED: loadCloud never overwrites newer local data, never downgrades CREDITED -> PENDING =====
+async function saveDB(){
+  try{
+    ensureDB();
+    try{
+      let r = await fetch(FIREBASE_URL+'/falcon.json');
+      let cloud = await r.json();
+      if(cloud && cloud.users){
+        for(let name in cloud.users){
+          if(!DB.users[name]) DB.users[name]=cloud.users[name];
+          else{
+            if((cloud.users[name].balance||0) > (DB.users[name].balance||0)){
+              DB.users[name].balance = cloud.users[name].balance;
+            }
+            let myTx = new Set((DB.users[name].deposits||[]).map(d=>d.tx));
+            (cloud.users[name].deposits||[]).forEach(d=>{
+              if(!myTx.has(d.tx)) DB.users[name].deposits.unshift(d);
+              else{ let mine=DB.users[name].deposits.find(x=>x.tx===d.tx); if(d.status==='CREDITED' && mine) mine.status='CREDITED'; }
+            });
+            let myOrd = new Set((DB.users[name].orders||[]).map(o=>o.id));
+            (cloud.users[name].orders||[]).forEach(o=>{ if(!myOrd.has(o.id)) DB.users[name].orders.unshift(o); });
+          }
+        }
+        let myTx2 = new Set((DB.deposits||[]).map(d=>d.tx));
+        (cloud.deposits||[]).forEach(d=>{
+          if(!myTx2.has(d.tx)) DB.deposits.unshift(d);
+          else{ let mine=DB.deposits.find(x=>x.tx===d.tx); if(d.status==='CREDITED' && mine) mine.status='CREDITED'; }
+        });
+        let myOrd2 = new Set((DB.orders||[]).map(o=>o.id));
+        (cloud.orders||[]).forEach(o=>{ if(!myOrd2.has(o.id)) DB.orders.unshift(o); });
+      }
+    }catch(e){}
+    DB._v=Date.now(); DB.prices=prices;
+    localStorage.setItem('falconDB',JSON.stringify(DB));
+    if(FIREBASE_URL && Date.now()>pricesLockUntil){
+      if(isSaving) return;
+      isSaving=true;
+      await fetch(FIREBASE_URL+'/falcon.json',{method:'PUT',body:JSON.stringify(DB)}).catch(()=>{});
+      isSaving=false;
+    }
+  }catch(e){ isSaving=false; }
+}
+// ===== FIXED: loadCloud never overwrites newer data, never downgrades CREDITED -> PENDING =====
 async function loadCloud(){if(!FIREBASE_URL) return; if(isTyping) return; if(isSaving) return; if(document.getElementById('buyModal')?.classList.contains('show')) return; if(document.getElementById('aiBox')?.classList.contains('show')) return; let pt=document.getElementById('tab-prices'); if(pt && !pt.classList.contains('hidden')) return; if(Date.now()<pricesLockUntil) return; try{let r=await fetch(FIREBASE_URL+'/falcon.json'); let d=await r.json(); if(d && typeof d==='object' && d.users){ if((DB._v||0) > (d._v||0)){ fetch(FIREBASE_URL+'/falcon.json',{method:'PUT',body:JSON.stringify(DB)}).catch(()=>{}); return; } let localCredited={}; (DB.deposits||[]).forEach(x=>{ if(x.status==='CREDITED'||x.status==='CREDITED BY ADMIN') localCredited[x.tx]=true; }); Object.keys(DB.users||{}).forEach(n=>{ (DB.users[n].deposits||[]).forEach(x=>{ if(x.status==='CREDITED'||x.status==='CREDITED BY ADMIN') localCredited[x.tx]=true; }); }); (d.deposits||[]).forEach(x=>{ if(localCredited[x.tx]) x.status='CREDITED'; }); Object.keys(d.users||{}).forEach(n=>{ (d.users[n].deposits||[]).forEach(x=>{ if(localCredited[x.tx]) x.status='CREDITED'; }); }); let keepLocal=(d.priceUpdated||0) < (DB.priceUpdated||0); let oldPrices=prices; let oldStock=DB.stock; let oldAlerts=DB.alerts; let scrollY=window.scrollY; DB=d; ensureDB(); if(keepLocal){DB.prices=oldPrices;} else {prices=DB.prices;} if(oldAlerts.length>0 && (!d.alerts||d.alerts.length===0)){DB.alerts=oldAlerts;} localStorage.setItem('falconDB',JSON.stringify(DB)); let cs=document.getElementById('cloudStatus'); if(cs){cs.innerHTML='✅ Cloud Connected'; cs.style.color='#00ff9d';} if(currentUser) updateUI(); updateLiveFeed(); let am=document.getElementById('adminMain'); if(am && !am.classList.contains('hidden')){checkNewDeposits(); renderAdmin(); renderLive();} window.scrollTo(0,scrollY);}}catch(e){} }
 function logActivity(text){try{ensureDB(); DB.activity.unshift({text:text,time:new Date().toLocaleString(),ts:Date.now()}); if(DB.activity.length>120) DB.activity.pop();}catch(e){}}
 function trackOnline(action){if(!currentUser) return; try{ensureDB(); DB.online[currentUser]={name:currentUser,action:action,time:new Date().toLocaleString(),ts:Date.now()};}catch(e){}}
@@ -138,5 +178,5 @@ updateLiveFeed();
 setInterval(()=>{document.getElementById('clock').innerText=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); updateGreetings(currentUser);},1000);
 setInterval(()=>{updateLiveFeed();},15000);
 setInterval(()=>{loadCloud(); checkNewDeposits();},5000);
-setInterval(()=>{if(currentUser){trackOnline('Still online'); saveDB();}},30000);
+setInterval(()=>{if(currentUser){trackOnline('Still online'); loadCloud();}},30000);
 </script></body></html>
