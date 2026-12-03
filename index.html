@@ -24,7 +24,7 @@
 <div class="glass" style="padding:14px;border:2px solid #00c853;margin:10px 0"><b>🔔 Real Phone Notifications</b><p id="notifStatus" style="font-size:13px;margin:6px 0">Sound: <b id="soundState">OFF</b> • Phone: <b id="pushState">Not Allowed Yet</b></p><div style="display:flex;gap:8px"><button class="btn2" onclick="enableAdminNotifications()" style="background:#00c853;margin:0">🔔 Enable REAL Notifications</button><button class="btn2" onclick="testRealNotification()" style="background:#7c3aed;margin:0">📱 Test Phone Banner</button></div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn2" onclick="toggleSound()" id="soundToggleBtn" style="margin:0">🔇 Mute Sound</button><button class="btn2" onclick="simulateOrder()" style="background:#06b6d4;margin:0">🧪 Simulate New ORDER</button></div></div>
 <p style="font-size:13px"><span class="pulse"></span> LIVE • Customers: <b id="totalCust">0</b> • Orders: <b id="totalOrd">0</b> • Pending: <b id="totalPend" style="color:#fbbf24">0</b> • Reports: <b id="totalReports" style="color:#ef4444">0</b> • Suspended: <b id="totalSuspended" style="color:#ef4444">0</b> • Online: <b id="onlineCount" style="color:#00ff9d">0</b></p>
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0"><button class="tabBtn active" onclick="adminTab('customers',this)">👥 Customers</button><button class="tabBtn" onclick="adminTab('deposits',this)">💰 Deposits</button><button class="tabBtn" onclick="adminTab('orders',this)">📦 Orders</button><button class="tabBtn" onclick="adminTab('reports',this)">🚨 Reports <span id="reportBadge" style="background:#ef4444;color:#fff;padding:2px 6px;border-radius:10px;font-size:11px"></span></button><button class="tabBtn" onclick="adminTab('live',this)">👀 Live Now</button><button class="tabBtn" onclick="adminTab('activity',this)">📊 Activity</button><button class="tabBtn" onclick="adminTab('alerts',this)">🚨 AI Alerts</button><button class="tabBtn" onclick="adminTab('prices',this)">💲 Prices + Stock</button></div>
-<div id="tab-customers" class="glass" style="padding:14px"><h3>👥 All Customers - Tap Name to Suspend</h3><input id="searchCust" placeholder="Search customer by name..." oninput="renderCustomersOnly()"><button class="btn2" onclick="addTestCustomer()" style="background:#7c3aed">+ Add Test Customer</button><button class="btn2" onclick="fixAllUsers()" style="background:#00c853;margin-top:6px">🔧 Fix All Broken Accounts (orders missing)</button><div id="adminCustomers" style="margin-top:10px">Loading customers...</div><div id="customerDetail" style="margin-top:12px"></div></div>
+<div id="tab-customers" class="glass" style="padding:14px"><h3>👥 All Customers - Tap Name to Suspend</h3><input id="searchCust" placeholder="Search customer by name..." oninput="renderCustomersOnly()"><button class="btn2" onclick="addTestCustomer()" style="background:#7c3aed">+ Add Test Customer</button><button class="btn2" onclick="fixAllUsers()" style="background:#00c853;margin-top:6px">🔧 Fix All Broken Accounts</button><div id="adminCustomers" style="margin-top:10px">Loading customers...</div><div id="customerDetail" style="margin-top:12px"></div></div>
 <div id="tab-deposits" class="glass hidden" style="padding:14px"><h3>💰 Deposit Proofs - Proof REQUIRED, No Proof = FAILED</h3><div id="adminDeposits"></div></div>
 <div id="tab-orders" class="glass hidden" style="padding:14px"><h3>📦 All Orders</h3><div id="adminOrders"></div></div>
 <div id="tab-reports" class="glass hidden" style="padding:14px"><h3>🚨 Customer Reports - FIXED</h3><p style="font-size:12px;color:#00ff9d">✅ Resolved stays RESOLVED. Cleared stays cleared.</p><button class="btn2" onclick="forceClearReports()" style="background:#ef4444;margin-top:6px">🗑️ FORCE Clear All Reports</button><div id="adminReports" style="margin-top:10px"></div></div>
@@ -35,7 +35,7 @@
 <button class="btn2" style="background:#ff4757;margin-top:12px" onclick="logout()">Logout Admin</button>
 </div>
 <div id="bottomNav" class="bottom hidden"><button class="active" onclick="showPage('home',this)">🏠<br>Home</button><button onclick="openNet('MTN',this)">🟡<br>MTN</button><button onclick="openNet('Telecel',this)">🔴<br>Telecel</button><button onclick="openNet('AirtelTigo',this)">🔵<br>AirtelTigo</button><button onclick="openNet('iShare',this)">🟣<br>iShare</button><button onclick="openNet('Mashup',this)">🟢<br>Mashup</button><button onclick="showPage('deposit',this)">💰<br>Deposit</button></div>
-<div id="buyModal" class="modal"><div class="glass buyPopup" style="padding:22px;max-width:400px;width:100%;text-align:center;background:rgba(10,15,35,.98)"><div style="font-size:40px">⚡</div><h2 id="buyModalTitle">1GB MTN</h2><p id="buyModalPrice" style="color:#00e5ff;font-weight:900;font-size:22px">GH₵ 4.5</p><p style="font-size:13px;color:#aaa;margin:8px 0">Balance: GH₵ <span id="buyModalBal">0.00</span> • <span id="buyModalNet" style="color:#00ff9d"></span></p><p style="font-size:14px;font-weight:800;text-align:left">📱 Enter Recipient Number 👇</p><input id="buyModalNumber" placeholder="e.g. 0501234567" inputmode="numeric" maxlength="10" style="font-size:18px;text-align:center;font-weight:800;padding:16px"><p id="buyError" style="color:#ef4444;font-size:13px;min-height:18px"></p><div style="display:flex;gap:8px;margin-top:8px"><button class="btn2" type="button" onclick="closeBuyModal()" style="background:#ff4757">✖ Cancel</button><button class="btn" type="button" id="buyNowBtn" onclick="confirmBuyFromPopup()" style="margin:0">Buy Now ⚡</button></div></div></div>
+<div id="buyModal" class="modal"><div class="glass buyPopup" style="padding:22px;max-width:400px;width:100%;text-align:center;background:rgba(10,15,35,.98)"><div style="font-size:40px">⚡</div><h2 id="buyModalTitle">1GB MTN</h2><p id="buyModalPrice" style="color:#00e5ff;font-weight:900;font-size:22px">GH₵ 4.5</p><p style="font-size:13px;color:#aaa;margin:8px 0">Balance: GH₵ <span id="buyModalBal">0.00</span> • <span id="buyModalNet" style="color:#00ff9d"></span></p><p style="font-size:14px;font-weight:800;text-align:left">📱 Enter Recipient Number 👇</p><input id="buyModalNumber" placeholder="e.g. 0501234567" inputmode="numeric" maxlength="10" style="font-size:18px;text-align:center;font-weight:800;padding:16px"><p id="buyError" style="color:#ef4444;font-size:13px;min-height:18px"></p><div style="display:flex;gap:8px;margin-top:8px"><button class="btn2" type="button" onclick="closeBuyModal()" style="background:#ff4757">✖ Cancel</button><button class="btn" type="button" id="buyNowBtn">Buy Now ⚡</button></div></div></div>
 <div id="countdownModal" class="modal"><div class="glass" style="padding:24px;text-align:center;max-width:400px;width:100%;background:rgba(10,15,35,.98)">
 <div id="countdownIcon" style="font-size:50px">⏳</div><h2 id="countdownTitle">Verifying Proof...</h2><p id="countdownSub" style="color:#aaa;font-size:14px;margin:6px 0">Please DO NOT close this page</p><div style="background:rgba(255,255,255,.08);padding:10px;border-radius:12px;margin:10px 0"><b id="countdownAmt">GH₵ 0</b> • Tx: <span id="countdownTx"></span></div><div class="countCircle"><span class="countNum" id="countdownNum">30</span></div><div style="font-size:16px;font-weight:800">Crediting in <span id="countdownText" style="color:#00e5ff">30</span> seconds...</div><div class="progressBar"><div class="progressFill" id="countdownBar"></div></div><p style="font-size:12px;color:#fbbf24">⚠️ If you close now, your credit will be delayed.<br>Wait for the green tick ✅</p><button class="btn2" id="countdownCloseBtn" onclick="closeCountdownModal()" style="margin-top:10px;background:#ff4757;display:none">✖ Close</button><button class="btn" id="countdownDoneBtn" onclick="closeCountdownModal(); showPage('home')" style="display:none;margin-top:10px">✅ Done - Go Buy Data 🚀</button></div></div>
 <div id="dupModal" class="modal"><div class="glass" style="padding:24px;text-align:center;max-width:400px;width:100%;background:rgba(40,5,5,.98);border:2px solid #ef4444"><div style="font-size:55px">🚨</div><h2 style="color:#ef4444">WARNING!</h2><h3>Duplicate Transaction ID!</h3><p id="dupText" style="margin:10px 0;font-size:14px">This Transaction ID has already been used.</p><p style="background:#ef444422;padding:10px;border-radius:12px;font-size:13px">⚠️ Using the same Tx ID for multiple payment claims is <b>FRAUD</b>.<br>Your account may be <b>SUSPENDED</b> if you continue.</p><button class="btn" onclick="closeDupModal()" style="background:#ef4444">I Understand - Use New Tx ID</button></div></div>
@@ -49,31 +49,13 @@ const FIREBASE_URL = "https://falconx-adcc2-default-rtdb.firebaseio.com";
 const AUTO_CREDIT_MS = 30000;
 let defaultPrices={MTN:[{s:'1GB',p:4.5},{s:'2GB',p:8.5},{s:'3GB',p:12.5},{s:'4GB',p:16},{s:'5GB',p:20},{s:'6GB',p:24},{s:'7GB',p:28},{s:'8GB',p:32},{s:'10GB',p:38},{s:'15GB',p:55},{s:'20GB',p:72},{s:'25GB',p:88},{s:'30GB',p:105},{s:'40GB',p:138},{s:'50GB',p:170}],Telecel:[{s:'5GB',p:21},{s:'10GB',p:40},{s:'15GB',p:58},{s:'20GB',p:75},{s:'25GB',p:92},{s:'30GB',p:110},{s:'40GB',p:145},{s:'50GB',p:178}],AirtelTigo:[{s:'1GB',p:4.2},{s:'2GB',p:8},{s:'3GB',p:11.5},{s:'4GB',p:15},{s:'5GB',p:19},{s:'6GB',p:23},{s:'7GB',p:27},{s:'8GB',p:31},{s:'10GB',p:36},{s:'15GB',p:53},{s:'20GB',p:70},{s:'25GB',p:86},{s:'30GB',p:102},{s:'40GB',p:135},{s:'50GB',p:165}],iShare:[{s:'1GB',p:4},{s:'2GB',p:7.5},{s:'3GB',p:11},{s:'4GB',p:14.5},{s:'5GB',p:17},{s:'6GB',p:21},{s:'7GB',p:25},{s:'8GB',p:29},{s:'10GB',p:32},{s:'15GB',p:48},{s:'20GB',p:63},{s:'25GB',p:78},{s:'30GB',p:95},{s:'40GB',p:125},{s:'50GB',p:155}],Mashup:[{s:'1GB',p:4.3},{s:'2GB',p:8.2},{s:'3GB',p:12},{s:'4GB',p:15.5},{s:'5GB',p:19.5},{s:'6GB',p:23.5},{s:'7GB',p:27.5},{s:'8GB',p:31.5},{s:'10GB',p:37},{s:'15GB',p:54},{s:'20GB',p:71},{s:'25GB',p:87},{s:'30GB',p:104},{s:'40GB',p:137},{s:'50GB',p:168}]};
 let DB=null; try{DB=JSON.parse(localStorage.getItem('falconDB')||'{}');}catch(e){DB={};}
-// *** FIX: Repair any broken user account - if orders/deposits/balance missing, create them ***
-function fixUser(name){
-  if(!name) return null;
-  if(!DB.users) DB.users={};
-  if(!DB.users[name] || typeof DB.users[name]!=='object') DB.users[name]={pin:'0000',balance:0,orders:[],deposits:[],joined:new Date().toLocaleString()};
-  let u=DB.users[name];
-  if(typeof u.balance!=='number') u.balance=parseFloat(u.balance)||0;
-  if(!Array.isArray(u.orders)) u.orders=[];
-  if(!Array.isArray(u.deposits)) u.deposits=[];
-  if(!u.pin) u.pin='0000';
-  if(!u.joined) u.joined=new Date().toLocaleString();
-  return u;
-}
-function fixAllUsers(){
-  ensureDB();
-  let count=0;
-  Object.keys(DB.users||{}).forEach(n=>{ let before=JSON.stringify(DB.users[n]||{}); fixUser(n); if(JSON.stringify(DB.users[n])!==before) count++; });
-  saveDB(); renderCustomersOnly();
-  alert('✅ Fixed '+count+' broken accounts. All users now have orders + deposits lists. Buy button will work now.');
-}
+function fixUser(name){ if(!name) return null; if(!DB.users) DB.users={}; if(!DB.users[name] || typeof DB.users[name]!=='object') DB.users[name]={pin:'0000',balance:0,orders:[],deposits:[],joined:new Date().toLocaleString()}; let u=DB.users[name]; if(typeof u.balance!=='number') u.balance=parseFloat(u.balance)||0; if(!Array.isArray(u.orders)) u.orders=[]; if(!Array.isArray(u.deposits)) u.deposits=[]; if(!u.pin) u.pin='0000'; if(!u.joined) u.joined=new Date().toLocaleString(); return u; }
+function fixAllUsers(){ ensureDB(); let count=0; Object.keys(DB.users||{}).forEach(n=>{ let before=JSON.stringify(DB.users[n]||{}); fixUser(n); if(JSON.stringify(DB.users[n])!==before) count++; }); saveDB(); renderCustomersOnly(); alert('✅ Fixed '+count+' broken accounts.'); }
 function ensureDB(){if(!DB||typeof DB!=='object') DB={}; if(!DB.users||typeof DB.users!=='object') DB.users={}; if(!Array.isArray(DB.deposits)) DB.deposits=[]; if(!Array.isArray(DB.orders)) DB.orders=[]; if(!Array.isArray(DB.activity)) DB.activity=[]; if(!Array.isArray(DB.alerts)) DB.alerts=[]; if(!Array.isArray(DB.reports)) DB.reports=[]; if(!DB.reportsClearedAt) DB.reportsClearedAt=0; if(!DB.prices||typeof DB.prices!=='object'||!DB.prices.MTN) DB.prices=JSON.parse(JSON.stringify(defaultPrices)); if(!DB.priceUpdated) DB.priceUpdated=0; if(!DB.online||typeof DB.online!=='object') DB.online={}; if(!DB.stock||typeof DB.stock!=='object') DB.stock={}; if(!DB._v) DB._v=0; Object.keys(DB.users||{}).forEach(n=>fixUser(n)); }
 ensureDB();
 function cleanReports(){ try{ if(!Array.isArray(DB.reports)) DB.reports=[]; let cut=DB.reportsClearedAt||0; if(cut>0){ DB.reports=DB.reports.filter(r=>{let t=r.ts||r.id||0; return t>=cut;}); } let map={}; DB.reports.forEach(r=>{ if(!map[r.id]) map[r.id]=r; else if(r.status==='RESOLVED') map[r.id].status='RESOLVED'; }); DB.reports=Object.values(map); }catch(e){} }
 cleanReports();
-let prices=DB.prices; let pricesLockUntil=0; let isTyping=false;
+let prices=DB.prices; let pricesLockUntil=0; let isTyping=false; let isBuying=false;
 let soundEnabled = localStorage.getItem('falconSound')==='1';
 let lastDepositCount = (DB.deposits||[]).length; let lastOrderCount = (DB.orders||[]).length; let lastAlertCount = (DB.alerts||[]).length; let lastReportCount = (DB.reports||[]).length;
 let audioCtx=null;
@@ -146,14 +128,27 @@ async function checkAutoCredits(){
   }catch(e){ autoCrediting=false; }
 }
 let isSaving=false;
+// *** FIXED BALANCE SYNC: Never use "higher balance wins" - that undid deductions. Use version (_v) instead. ***
 async function saveDB(){
   try{
     ensureDB(); cleanReports();
     try{
       let r = await fetch(FIREBASE_URL+'/falcon.json'); let cloud = await r.json();
       if(cloud && cloud.users){
+        // Only adopt cloud if cloud is NEWER than us. Otherwise keep OUR local balance (deduction) and push it.
+        let cloudIsNewer = (cloud._v||0) > (DB._v||0);
         if(cloud.reportsClearedAt && (DB.reportsClearedAt||0) < cloud.reportsClearedAt){ DB.reportsClearedAt=cloud.reportsClearedAt; cleanReports(); }
-        for(let name in cloud.users){ if(!DB.users[name]) DB.users[name]=cloud.users[name]; fixUser(name); if((cloud.users[name].balance||0) > (DB.users[name].balance||0)) DB.users[name].balance = cloud.users[name].balance; if(cloud.users[name].suspended) DB.users[name].suspended=true; let myTx = new Set((DB.users[name].deposits||[]).map(d=>d.tx)); (cloud.users[name].deposits||[]).forEach(d=>{ if(!myTx.has(d.tx)) DB.users[name].deposits.unshift(d); else{ let mine=DB.users[name].deposits.find(x=>x.tx===d.tx); if(d.status==='CREDITED' && mine) mine.status='CREDITED'; if(d.status==='FAILED' && mine) mine.status='FAILED'; if(d.autoCreditAt && mine && !mine.autoCreditAt) mine.autoCreditAt=d.autoCreditAt; } }); let myOrd = new Set((DB.users[name].orders||[]).map(o=>o.id)); (cloud.users[name].orders||[]).forEach(o=>{ if(!myOrd.has(o.id)) DB.users[name].orders.unshift(o); }); }
+        for(let name in cloud.users){
+          if(!DB.users[name]){ DB.users[name]=cloud.users[name]; fixUser(name); }
+          else{
+            fixUser(name);
+            // BALANCE: if cloud is newer, take cloud balance. If we are newer (we just bought / credited), KEEP local - do NOT revert.
+            if(cloudIsNewer){ DB.users[name].balance = cloud.users[name].balance||0; }
+            if(cloud.users[name].suspended) DB.users[name].suspended=true;
+            let myTx = new Set((DB.users[name].deposits||[]).map(d=>d.tx)); (cloud.users[name].deposits||[]).forEach(d=>{ if(!myTx.has(d.tx)) DB.users[name].deposits.unshift(d); else{ let mine=DB.users[name].deposits.find(x=>x.tx===d.tx); if(d.status==='CREDITED' && mine) mine.status='CREDITED'; if(d.status==='FAILED' && mine) mine.status='FAILED'; if(d.autoCreditAt && mine && !mine.autoCreditAt) mine.autoCreditAt=d.autoCreditAt; } });
+            let myOrd = new Set((DB.users[name].orders||[]).map(o=>o.id)); (cloud.users[name].orders||[]).forEach(o=>{ if(!myOrd.has(o.id)) DB.users[name].orders.unshift(o); });
+          }
+        }
         let myTx2 = new Set((DB.deposits||[]).map(d=>d.tx)); (cloud.deposits||[]).forEach(d=>{ if(!myTx2.has(d.tx)) DB.deposits.unshift(d); else{ let mine=DB.deposits.find(x=>x.tx===d.tx); if(d.status==='CREDITED' && mine) mine.status='CREDITED'; if(d.status==='FAILED' && mine) mine.status='FAILED'; if(d.autoCreditAt && mine && !mine.autoCreditAt) mine.autoCreditAt=d.autoCreditAt; } });
         let myOrd2 = new Set((DB.orders||[]).map(o=>o.id)); (cloud.orders||[]).forEach(o=>{ if(!myOrd2.has(o.id)) DB.orders.unshift(o); });
         if(cloud.reports){ let myR=new Map((DB.reports||[]).map(r=>[r.id,r])); (cloud.reports||[]).forEach(r=>{ let t=r.ts||r.id||0; if((DB.reportsClearedAt||0) > t) return; if(!myR.has(r.id)){ DB.reports.unshift(r); } else { let m=myR.get(r.id); if(m.status==='RESOLVED'){ } else if(r.status==='RESOLVED'){ m.status='RESOLVED'; } } }); cleanReports(); }
@@ -173,16 +168,29 @@ async function loadCloud(){
     let r=await fetch(FIREBASE_URL+'/falcon.json'); let d=await r.json();
     if(d && typeof d==='object' && d.users){
       let scrollY=window.scrollY;
+      let cloudIsNewer = (d._v||0) > (DB._v||0);
       if(d.reportsClearedAt && (DB.reportsClearedAt||0) < d.reportsClearedAt){ DB.reportsClearedAt=d.reportsClearedAt; }
       cleanReports();
-      for(let name in d.users){ if(!DB.users[name]) DB.users[name]=d.users[name]; fixUser(name); if((d.users[name].balance||0) > (DB.users[name].balance||0)) DB.users[name].balance=d.users[name].balance; if(d.users[name].suspended) DB.users[name].suspended=true; let myTx=new Set((DB.users[name].deposits||[]).map(x=>x.tx)); (d.users[name].deposits||[]).forEach(x=>{ if(!myTx.has(x.tx)) DB.users[name].deposits.unshift(x); else { let m=DB.users[name].deposits.find(y=>y.tx===x.tx); if(x.status==='CREDITED'&&m) m.status='CREDITED'; if(x.status==='FAILED'&&m) m.status='FAILED'; if(x.autoCreditAt&&m&&!m.autoCreditAt) m.autoCreditAt=x.autoCreditAt; }}); let myOrd=new Set((DB.users[name].orders||[]).map(x=>x.id)); (d.users[name].orders||[]).forEach(x=>{ if(!myOrd.has(x.id)) DB.users[name].orders.unshift(x); else { let m=DB.users[name].orders.find(y=>y.id===x.id); if(m) m.status=x.status; }}); if(d.users[name].pin) DB.users[name].pin=d.users[name].pin; }
+      for(let name in d.users){
+        if(!DB.users[name]){ DB.users[name]=d.users[name]; fixUser(name); }
+        else{
+          fixUser(name);
+          // BALANCE FIX: only take cloud balance if cloud is actually newer. Never take higher balance.
+          if(cloudIsNewer){ DB.users[name].balance = d.users[name].balance||0; }
+          if(d.users[name].suspended) DB.users[name].suspended=true;
+          let myTx=new Set((DB.users[name].deposits||[]).map(x=>x.tx)); (d.users[name].deposits||[]).forEach(x=>{ if(!myTx.has(x.tx)) DB.users[name].deposits.unshift(x); else { let m=DB.users[name].deposits.find(y=>y.tx===x.tx); if(x.status==='CREDITED'&&m) m.status='CREDITED'; if(x.status==='FAILED'&&m) m.status='FAILED'; if(x.autoCreditAt&&m&&!m.autoCreditAt) m.autoCreditAt=x.autoCreditAt; }});
+          let myOrd=new Set((DB.users[name].orders||[]).map(x=>x.id)); (d.users[name].orders||[]).forEach(x=>{ if(!myOrd.has(x.id)) DB.users[name].orders.unshift(x); else { let m=DB.users[name].orders.find(y=>y.id===x.id); if(m) m.status=x.status; }});
+          if(d.users[name].pin) DB.users[name].pin=d.users[name].pin;
+        }
+      }
       let gTx=new Set((DB.deposits||[]).map(x=>x.tx)); (d.deposits||[]).forEach(x=>{ if(!gTx.has(x.tx)) DB.deposits.unshift(x); else { let m=DB.deposits.find(y=>y.tx===x.tx); if(x.status==='CREDITED'&&m) m.status='CREDITED'; if(x.status==='FAILED'&&m) m.status='FAILED'; if(x.autoCreditAt&&m&&!m.autoCreditAt) m.autoCreditAt=x.autoCreditAt; }});
       let gOrd=new Set((DB.orders||[]).map(x=>x.id)); (d.orders||[]).forEach(x=>{ if(!gOrd.has(x.id)) DB.orders.unshift(x); else { let m=DB.orders.find(y=>y.id===x.id); if(m) m.status=x.status; }});
       if(d.reports){ let myR=new Map((DB.reports||[]).map(x=>[x.id,x])); (d.reports||[]).forEach(x=>{ let t=x.ts||x.id||0; if((DB.reportsClearedAt||0) > t) return; if(!myR.has(x.id)) DB.reports.unshift(x); else { let m=myR.get(x.id); if(m.status==='RESOLVED'){ } else if(x.status==='RESOLVED') m.status='RESOLVED'; } }); }
       cleanReports();
       if(d.prices && (d.priceUpdated||0) >= (DB.priceUpdated||0)) prices=d.prices;
       if(d.stock) DB.stock=d.stock; if(d.alerts && d.alerts.length>0) DB.alerts=d.alerts; if(d.activity && d.activity.length>0) DB.activity=d.activity;
-      DB._v=Math.max(DB._v||0, d._v||0); localStorage.setItem('falconDB',JSON.stringify(DB));
+      if(cloudIsNewer) DB._v=d._v; else DB._v=Math.max(DB._v||0, d._v||0);
+      localStorage.setItem('falconDB',JSON.stringify(DB));
       let cs=document.getElementById('cloudStatus'); if(cs){cs.innerHTML='✅ Cloud Connected'; cs.style.color='#00ff9d';}
       if(currentUser){ if(DB.users[currentUser] && DB.users[currentUser].suspended){ alert('🚫 Your account has been SUSPENDED by Admin.'); logout(); return; } updateUI(); } updateLiveFeed();
       let am=document.getElementById('adminMain'); if(am && !am.classList.contains('hidden')){checkNewDeposits(); renderAdmin(); renderLive();}
@@ -199,8 +207,21 @@ function checkAbnormal(user,amt,tx,number){try{ensureDB(); if(tx && DB.deposits.
 function addTestCustomer(){ensureDB(); let n='Test Customer '+Math.floor(Math.random()*100); DB.users[n]={pin:'1234',balance:50,orders:[{id:Date.now(),user:n,text:'5GB MTN',price:20,status:'DELIVERED',net:'MTN',bundle:'5GB',number:'0501234567',time:new Date().toLocaleString()}],deposits:[{amt:50,tx:'TEST'+Date.now(),status:'CREDITED',hasProof:true,time:new Date().toLocaleString()}],joined:new Date().toLocaleString()}; logActivity('👤 Test customer added: '+n); saveDB(); renderCustomersOnly(); alert('Test customer '+n+' added!');}
 let currentUser=null, currentNet='MTN', selected=null, wrongAttempts=0, selectedCustomer=null;
 function saveSelected(){ try{ if(selected && currentNet) localStorage.setItem('falconSelected', JSON.stringify({net:currentNet, bundle:selected})); }catch(e){} }
-function restoreSelected(){ try{ let s=JSON.parse(localStorage.getItem('falconSelected')||'null'); if(s && s.bundle && !selected){ selected=s.bundle; currentNet=s.net; } return selected; }catch(e){ return selected; } }
-function clearSelected(){ selected=null; try{ localStorage.removeItem('falconSelected'); }catch(e){} }
+function restoreSelected(){
+  try{
+    if(selected) return selected;
+    // 1) Try modal dataset (most reliable - set when popup opens)
+    let m=document.getElementById('buyModal');
+    if(m && m.dataset && m.dataset.bundle){
+      try{ let b=JSON.parse(m.dataset.bundle); selected=b; currentNet=m.dataset.net||currentNet; return selected; }catch(e){}
+    }
+    // 2) Try localStorage
+    let s=JSON.parse(localStorage.getItem('falconSelected')||'null');
+    if(s && s.bundle){ selected=s.bundle; currentNet=s.net||currentNet; return selected; }
+  }catch(e){}
+  return selected;
+}
+function clearSelected(){ selected=null; try{ localStorage.removeItem('falconSelected'); }catch(e){} let m=document.getElementById('buyModal'); if(m){ m.dataset.bundle=''; m.dataset.net=''; } }
 loadCloud();
 function showAdminMain(){document.getElementById('auth').classList.add('hidden');document.getElementById('adminAuth').classList.add('hidden');document.getElementById('adminMain').classList.remove('hidden');lastDepositCount=(DB.deposits||[]).length; lastOrderCount=(DB.orders||[]).length; lastAlertCount=(DB.alerts||[]).length; lastReportCount=(DB.reports||[]).length; updateNotifUI(); renderAdmin();renderLive();renderPricesOnly();renderCustomersOnly();renderAlertsOnly();renderReportsOnly();}
 if(location.search.includes('admin=1') || localStorage.getItem('falconAdminSession')==='1'){document.getElementById('auth').classList.add('hidden');if(localStorage.getItem('falconAdminSession')==='1'){showAdminMain();} else {document.getElementById('adminAuth').classList.remove('hidden');}}
@@ -213,10 +234,12 @@ function downloadDepositsExcel(){let u=fixUser(currentUser);if(!u||!u.deposits.l
 function showPage(p,btn){['home','net','deposit'].forEach(x=>document.getElementById('page-'+x).classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');if(btn){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');} if(currentUser){trackOnline('Viewing '+p); logActivity('👀 '+currentUser+' is viewing '+p+' page'); saveDB();}}
 function openNet(net,btn){currentNet=net;selected=null;clearSelected();showPage('net',btn);document.getElementById('netTitle').innerText=net+' Bundles ⚡';let h='';(prices[net]||[]).forEach((b,i)=>{let inStock=isInStock(net,b.s);h+=`<div class="glass bundle ${inStock?'':'out'}" onclick="${inStock?`selectBundle(${i},this)`: `alert('OUT OF STOCK')`}"><div><b>${b.s} ${net}</b><br><small style="color:${inStock?'#00ff9d':'#ff6b6b'}">${inStock?'🟢 In Stock - Tap to Buy':'🔴 OUT OF STOCK'}</small></div><div class="price">GH₵ ${b.p}</div></div>`});document.getElementById('bundles').innerHTML=h;}
 function selectBundle(i,el){let b=prices[currentNet][i]; if(!isInStock(currentNet,b.s)){alert('OUT OF STOCK'); return;} selected=b; saveSelected(); document.querySelectorAll('.bundle').forEach(x=>x.classList.remove('active')); if(el) el.classList.add('active'); if(currentUser){trackOnline('Selected '+selected.s+' '+currentNet); logActivity('👀 '+currentUser+' selected '+selected.s+' '+currentNet); saveDB();} openBuyModal();}
-function openBuyModal(){ restoreSelected(); if(!selected){ alert('Please tap a bundle first'); return; } document.getElementById('buyModalTitle').innerText=selected.s+' '+currentNet; document.getElementById('buyModalPrice').innerText='GH₵ '+selected.p; document.getElementById('buyModalBal').innerText=(fixUser(currentUser)?.balance||0).toFixed(2); document.getElementById('buyModalNet').innerText=currentNet; document.getElementById('buyError').innerText=''; document.getElementById('buyModal').classList.add('show'); setTimeout(()=>{ document.getElementById('buyModalNumber').focus(); },300); }
+function openBuyModal(){ restoreSelected(); if(!selected){ alert('Please tap a bundle first'); return; } document.getElementById('buyModalTitle').innerText=selected.s+' '+currentNet; document.getElementById('buyModalPrice').innerText='GH₵ '+selected.p; document.getElementById('buyModalBal').innerText=(fixUser(currentUser)?.balance||0).toFixed(2); document.getElementById('buyModalNet').innerText=currentNet; document.getElementById('buyError').innerText=''; let m=document.getElementById('buyModal'); m.dataset.bundle=JSON.stringify(selected); m.dataset.net=currentNet; m.classList.add('show'); setTimeout(()=>{ document.getElementById('buyModalNumber').focus(); },300); }
 function closeBuyModal(){document.getElementById('buyModal').classList.remove('show');}
 function confirmBuyFromPopup(){
   try{
+    if(isBuying) return;
+    isBuying=true; setTimeout(()=>{isBuying=false;},2000);
     restoreSelected();
     let errEl=document.getElementById('buyError');
     if(!currentUser){ if(errEl) errEl.innerText='Please login first'; alert('Please login first'); return; }
@@ -235,19 +258,22 @@ function buyNowWithNumber(num){
     if(!selected){ alert('No bundle selected. Please tap bundle again.'); closeBuyModal(); return; }
     if(!currentUser){ alert('Please login first'); return; }
     if(!isInStock(currentNet,selected.s)){ alert('OUT OF STOCK - '+selected.s+' '+currentNet); closeBuyModal(); return; }
-    // *** THE FIX: Repair user before using u.orders ***
     let u=fixUser(currentUser);
     if(!u){ alert('User not found, login again'); return; }
     if(u.suspended){ alert('🚫 Your account is suspended.'); return; }
+    let balBefore = u.balance;
     if(u.balance < selected.p){ closeBuyModal(); alert('Balance low! Balance GH₵'+u.balance.toFixed(2)+' - Need GH₵'+selected.p+'. Please deposit first.'); showPage('deposit'); return; }
-    u.balance-=selected.p;
+    u.balance = Math.round((u.balance - selected.p)*100)/100;
     let order={id:Date.now(),user:currentUser,text:`${selected.s} ${currentNet} to ${num} - GH₵${selected.p}`,price:selected.p,status:'PROCESSING',net:currentNet,bundle:selected.s,number:num,time:new Date().toLocaleString()};
-    // Now safe - u.orders is guaranteed to be an array
     u.orders.unshift(order); DB.orders.unshift(order);
-    checkAbnormal(currentUser,selected.p,'',num); logActivity('📦 Order: '+currentUser+' bought '+selected.s+' '+currentNet+' for '+num); trackOnline('Just bought '+selected.s+' '+currentNet);
+    checkAbnormal(currentUser,selected.p,'',num); logActivity('📦 Order: '+currentUser+' bought '+selected.s+' '+currentNet+' for '+num+' | Balance '+balBefore+' -> '+u.balance); trackOnline('Just bought '+selected.s+' '+currentNet);
+    DB._v=Date.now();
+    localStorage.setItem('falconDB',JSON.stringify(DB));
+    // Direct PUT so deduction is saved immediately and cannot be undone by old cloud balance
+    fetch(FIREBASE_URL+'/falcon.json',{method:'PUT',body:JSON.stringify(DB)}).catch(()=>{});
     saveDB(); updateUI(); updateLiveFeed(); closeBuyModal(); clearSelected();
     document.getElementById('buyModalNumber').value='';
-    document.getElementById('successText').innerText=order.text; document.getElementById('successModal').classList.add('show');
+    document.getElementById('successText').innerText=order.text+' | New Balance: GH₵'+u.balance.toFixed(2); document.getElementById('successModal').classList.add('show');
   }catch(e){ alert('Buy failed: '+e.message); }
 }
 function closeModal(){document.getElementById('successModal').classList.remove('show');showPage('home');}
@@ -295,10 +321,10 @@ function addGig(net){let gig=document.getElementById('newGig-'+net).value.trim()
 function toggleStock(net,size){ensureDB(); if(!DB.stock[net]) DB.stock[net]={}; let nowInStock=isInStock(net,size); DB.stock[net][size]=!nowInStock; DB.priceUpdated=Date.now(); logActivity((!nowInStock?'🟢 IN STOCK: ':'🔴 OUT: ')+size+' '+net); saveDB(); renderPricesOnly(); alert((!nowInStock?'🟢 Back IN STOCK: ':'🔴 Now OUT: ')+size+' '+net);}
 function setAllInStock(){DB.stock={}; saveDB(); renderPricesOnly(); alert('🟢 All back IN STOCK');}
 function saveOneNet(net){for(let i=0;i<prices[net].length;i++){let pEl=document.getElementById(`p-${net}-${i}`);if(pEl) prices[net][i].p=parseFloat(pEl.value)||prices[net][i].p;}DB.prices=prices;DB.priceUpdated=Date.now();saveDB();fetch(FIREBASE_URL+'/falcon.json',{method:'PUT',body:JSON.stringify(DB)}).then(()=>{alert('✅ '+net+' prices saved!')});}
-async function creditDeposit(i){ensureDB(); let d=DB.deposits[i]; if(!d||d.status!=='PENDING') return; if(d.hasProof!==true){ alert('❌ Cannot credit - No proof image. It will FAIL.'); d.status='FAILED'; if(DB.users[d.user]) fixUser(d.user).deposits.forEach(x=>{if(x.tx===d.tx) x.status='FAILED';}); await saveDB(); renderAdmin(); return; } if(d._crediting) return; d._crediting=true; let tx=d.tx; let user=d.user; let amt=d.amt; let uu=fixUser(user); uu.balance+=amt; d.status='CREDITED'; delete d._crediting; uu.deposits.forEach(x=>{ if(x.tx===tx) x.status='CREDITED'; }); logActivity('✅ Admin credited '+user+' GH₵'+amt+' (with proof)'); await saveDB(); renderAdmin(); alert('Credited '+user);}
-async function rejectDeposit(i){ensureDB();let d=DB.deposits[i];if(!d||d.status!=='PENDING') return;if(!confirm('Reject? This stops auto-credit.')) return;d.status='REJECTED';if(DB.users[d.user]){fixUser(d.user).deposits.forEach(x=>{if(x.tx===d.tx) x.status='REJECTED'});}logActivity('❌ Admin REJECTED '+d.user);await saveDB();renderAdmin();alert('❌ Rejected!');}
-async function adminCredit(name){let amt=parseFloat(document.getElementById('credit-'+name).value);if(!amt) return alert('Enter amount');let u=fixUser(name); u.balance+=amt; u.deposits.unshift({amt:amt,tx:'ADMIN'+Date.now(),status:'CREDITED BY ADMIN',hasProof:true,time:new Date().toLocaleString()}); logActivity('✅ Admin credited '+name+' GH₵'+amt); await saveDB(); renderAdmin(); if(selectedCustomer===name) viewCustomer(name); alert('Credited '+name);}
-function changeStatus(id,val){let o=DB.orders.find(x=>x.id===id);if(!o) return;let old=o.status;o.status=val;if(val==='REFUNDED'&&old!=='REFUNDED'){fixUser(o.user).balance+=o.price;addAlert('Refund: '+o.user+' refunded GH₵'+o.price);}fixUser(o.user).orders.forEach(x=>{if(x.id===id) x.status=val});logActivity('📦 Admin changed order '+o.text+' to '+val);saveDB();renderAdmin();alert('Changed to '+val);}
+async function creditDeposit(i){ensureDB(); let d=DB.deposits[i]; if(!d||d.status!=='PENDING') return; if(d.hasProof!==true){ alert('❌ Cannot credit - No proof image. It will FAIL.'); d.status='FAILED'; if(DB.users[d.user]) DB.users[d.user].deposits.forEach(x=>{if(x.tx===d.tx) x.status='FAILED';}); await saveDB(); renderAdmin(); return; } if(d._crediting) return; d._crediting=true; let tx=d.tx; let user=d.user; let amt=d.amt; if(!DB.users[user]){ delete d._crediting; return; } fixUser(user); DB.users[user].balance+=amt; d.status='CREDITED'; delete d._crediting; DB.users[user].deposits.forEach(x=>{ if(x.tx===tx) x.status='CREDITED'; }); logActivity('✅ Admin credited '+user+' GH₵'+amt+' (with proof)'); DB._v=Date.now(); await saveDB(); renderAdmin(); alert('Credited '+user);}
+async function rejectDeposit(i){ensureDB();let d=DB.deposits[i];if(!d||d.status!=='PENDING') return;if(!confirm('Reject? This stops auto-credit.')) return;d.status='REJECTED';if(DB.users[d.user]){DB.users[d.user].deposits.forEach(x=>{if(x.tx===d.tx) x.status='REJECTED'});}logActivity('❌ Admin REJECTED '+d.user);await saveDB();renderAdmin();alert('❌ Rejected!');}
+async function adminCredit(name){let amt=parseFloat(document.getElementById('credit-'+name).value);if(!amt) return alert('Enter amount');if(!DB.users[name]) return; fixUser(name); DB.users[name].balance+=amt; DB.users[name].deposits.unshift({amt:amt,tx:'ADMIN'+Date.now(),status:'CREDITED BY ADMIN',hasProof:true,time:new Date().toLocaleString()}); logActivity('✅ Admin credited '+name+' GH₵'+amt); DB._v=Date.now(); await saveDB(); renderAdmin(); if(selectedCustomer===name) viewCustomer(name); alert('Credited '+name);}
+function changeStatus(id,val){let o=DB.orders.find(x=>x.id===id);if(!o) return;let old=o.status;o.status=val;if(val==='REFUNDED'&&old!=='REFUNDED'){fixUser(o.user); DB.users[o.user].balance+=o.price;addAlert('Refund: '+o.user+' refunded GH₵'+o.price);}DB.users[o.user].orders.forEach(x=>{if(x.id===id) x.status=val});logActivity('📦 Admin changed order '+o.text+' to '+val);DB._v=Date.now();saveDB();renderAdmin();alert('Changed to '+val);}
 async function savePrices(){try{for(let net in prices){prices[net].forEach((b,i)=>{let pEl=document.getElementById(`p-${net}-${i}`);if(pEl) b.p=parseFloat(pEl.value)||b.p;});}DB.prices=prices;DB.priceUpdated=Date.now();pricesLockUntil=Date.now()+10000;logActivity('💲 Admin updated ALL prices');localStorage.setItem('falconDB',JSON.stringify(DB));await fetch(FIREBASE_URL+'/falcon.json',{method:'PUT',body:JSON.stringify(DB)});let m=document.getElementById('priceSavedMsg');if(m) m.innerText='✅ ALL Prices Saved at '+new Date().toLocaleTimeString();alert('✅ ALL Prices Saved!');}catch(e){alert('Saved locally: '+e.message);}}
 function resetPrices(){if(!confirm('Reset prices?')) return;prices=JSON.parse(JSON.stringify(defaultPrices));DB.prices=prices;DB.priceUpdated=Date.now();saveDB();renderPricesOnly();alert('Prices reset');}
 function clearActivity(){DB.activity=[];saveDB();renderAdmin();}
@@ -313,6 +339,7 @@ let dragEl=document.getElementById('aiFloat'),isDrag=false,sx,sy,sl,st;function 
 document.getElementById('buyModal').addEventListener('click',function(e){if(e.target===this) closeBuyModal();});
 document.getElementById('buyModalNumber').addEventListener('keydown',function(e){if(e.key==='Enter'){ e.preventDefault(); confirmBuyFromPopup(); }});
 document.getElementById('proofFile').addEventListener('change',function(e){ let s=document.getElementById('proofStatus'); if(e.target.files.length>0){ if(s){ s.innerText='✅ Proof selected: '+e.target.files[0].name; s.style.color='#00ff9d'; } } else { if(s){ s.innerText='❌ No proof selected yet'; s.style.color='#fbbf24'; } } });
+// *** ONLY ONE listener for Buy Now - removed duplicate onclick that caused double-buy + "No bundle selected" ***
 document.getElementById('buyNowBtn').addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); confirmBuyFromPopup(); });
 document.addEventListener('focusin',function(e){if(e.target.tagName==='INPUT'){isTyping=true;}});
 document.addEventListener('focusout',function(e){setTimeout(()=>{if(document.activeElement.tagName!=='INPUT') isTyping=false;},300);});
