@@ -144,4 +144,42 @@ setInterval(()=>{updateLiveFeed();if(currentUser)updateUI()},3000);
 setInterval(()=>{checkAutoCredits();checkNewDeposits()},3000);
 setInterval(()=>{loadCloud();checkNewDeposits()},4000);
 setInterval(()=>{if(currentUser){trackOnline('Still online');loadCloud()}},30000);
+</script><!-- FALCON X WHITE PATCH - PASTE BEFORE </body> -->
+<style>
+body{background:#fff!important;color:#111827!important}.bg{display:none!important}
+.glass{background:#fff!important;border:1px solid #e5e7eb!important;border-radius:18px!important;box-shadow:0 4px 18px rgba(0,0,0,.05)!important;backdrop-filter:none!important;color:#111827!important}
+header{background:#fff!important;border-bottom:1px solid #e5e7eb!important}
+.logo{color:#111827!important}.logo span{color:#dc2626!important}
+input,select{background:#f9fafb!important;border:1px solid #d1d5db!important;color:#111827!important}
+.btn{background:#111827!important}.btn2{background:#fff!important;border:1px solid #d1d5db!important;color:#111827!important}
+.bottom{background:#fff!important;border-top:1px solid #e5e7eb!important}
+.bottom button{color:#6b7280!important}.bottom button.active{background:#111827!important;color:#fff!important}
+.bundle.active{border:2px solid #dc2626!important}.price{color:#dc2626!important}
+.greet{color:#111827!important}.trustBar{background:#f0fdf4!important;border:1px solid #bbf7d0!important}.trustBar b{color:#15803d!important}
+.reviewCard,.liveCard,.liveFeed{background:#f9fafb!important;border:1px solid #e5e7eb!important;color:#111827!important}
+.msg{background:#f3f4f6!important;color:#111827!important}.msg.ai{background:#ede9fe!important}.msg.me{background:#dcfce7!important}
+.tabBtn{background:#f3f4f6!important;color:#111827!important}.tabBtn.active{background:#111827!important;color:#fff!important}
+#auth{position:fixed!important;inset:0!important;background:#fff!important;z-index:90!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:20px!important}
+.auth-tabs{display:flex;background:#f3f4f6;padding:4px;border-radius:12px;margin:14px 0}.auth-tabs button{flex:1;padding:11px;border:none;border-radius:9px;font-weight:700;background:transparent;color:#111827}.auth-tabs button.active{background:#111827!important;color:#fff!important}
+</style>
+<script>
+(function(){
+  // Move login to middle + add Login / Create Account tabs
+  var auth = document.getElementById('auth');
+  if(!auth) return;
+  // Hide live feed / reviews inside auth so login dey clean for middle - keep them but hide on auth screen
+  var oldWelcome = auth.querySelector('div.glass[style*="padding:18px"]');
+  // Find the Welcome box - last glass in auth
+  var glasses = auth.querySelectorAll(':scope > .glass');
+  var welcome = glasses[glasses.length-1];
+  if(welcome){
+    welcome.innerHTML = '<div style="font-size:44px">🦅</div><h1 style="font-size:28px;color:#111827">FALCON<span style="color:#dc2626">X</span></h1><p style="font-size:13px;color:#6b7280;margin-top:6px">Cheap & Fast Data • MTN • Telecel • AirtelTigo</p><div class="auth-tabs"><button id="tabLogin" class="active" onclick="switchAuthTab(\'login\')">Login</button><button id="tabSignup" onclick="switchAuthTab(\'signup\')">Create Account</button></div><div id="loginForm"><p id="greetLogin" style="color:#dc2626;font-weight:800"></p><input id="regName" placeholder="Your Full Name" autocomplete="name"><input id="regPin" placeholder="4-Digit Code" maxlength="4" inputmode="numeric"><button class="btn" onclick="loginUser()">Login →</button></div><div id="signupForm" style="display:none"><input id="suName" placeholder="Full Name"><input id="suPin" placeholder="Create 4-Digit Code" maxlength="4" inputmode="numeric"><button class="btn" style="background:#dc2626" onclick="signupUser()">Create Account - FREE 🚀</button></div><button class="btn2" onclick="continueAsGuest()">Continue as Guest →</button>';
+    // Hide other glasses in auth (hero, live, reviews) so only login shows for middle
+    for(var i=0;i<glasses.length-1;i++){ glasses[i].style.display='none'; }
+    var feeds = auth.querySelectorAll('.liveFeed'); feeds.forEach(function(f){f.style.display='none'});
+  }
+})();
+function switchAuthTab(t){document.getElementById('tabLogin').classList.toggle('active',t==='login');document.getElementById('tabSignup').classList.toggle('active',t==='signup');document.getElementById('loginForm').style.display=t==='login'?'block':'none';document.getElementById('signupForm').style.display=t==='signup'?'block':'none'}
+function signupUser(){var n=document.getElementById('suName').value.trim();var p=document.getElementById('suPin').value.trim();if(!n||p.length!==4){alert('Enter name + 4-digit code');return}document.getElementById('regName').value=n;document.getElementById('regPin').value=p;loginUser()}
+function continueAsGuest(){document.getElementById('regName').value='Guest';document.getElementById('regPin').value='0000';loginUser()}
 </script></body></html>
