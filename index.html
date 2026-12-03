@@ -1,22 +1,39 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"><title>Falcon X</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif}html{ -webkit-text-size-adjust:100%; touch-action:manipulation}body{background:#050816;color:#fff;min-height:100vh;overflow-x:hidden; -webkit-tap-highlight-color:transparent}.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 10%,#7c3aed66,transparent 40%),#050816}.glass{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.2);border-radius:24px}header{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;background:rgba(5,8,22,.95)}.logo{font-weight:900;font-size:22px}.logo span{color:#00e5ff}.wrap{padding:16px 14px 120px;max-width:520px;margin:auto}input,select{width:100%;padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;outline:none;margin:7px 0;font-size:16px !important}.btn{background:linear-gradient(90deg,#7c3aed,#06b6d4);border:none;color:#fff;padding:13px;border-radius:14px;font-weight:800;cursor:pointer;width:100%;margin-top:8px;font-size:16px}.btn2{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:10px;border-radius:12px;cursor:pointer;width:100%;font-size:15px}.bundle{padding:14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer}.bundle.active{border:2px solid #00e5ff}.bundle.out{opacity:.5;border:1px dashed #ef4444}.price{font-weight:900;color:#00e5ff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.netcard{padding:18px;text-align:center;cursor:pointer}.bottom{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;display:flex;gap:4px;padding:10px;background:rgba(5,8,22,.95);border-top:1px solid rgba(255,255,255,.15);overflow-x:auto;z-index:20}.bottom button{flex:1;min-width:66px;background:transparent;border:none;color:#aaa;padding:8px 4px;border-radius:12px;font-size:11px;cursor:pointer}.bottom button.active{background:#fff;color:#000;font-weight:800}.hidden{display:none}.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:80;padding:16px}.modal.show{display:flex}.aiFloat{position:fixed;bottom:92px;right:14px;z-index:40;text-align:center;touch-action:none;cursor:grab}.aiAvatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#00e5ff);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 0 3px rgba(0,229,255,.25);animation:breathe 3s ease-in-out infinite}@keyframes breathe{0%,100%{box-shadow:0 0 0 3px rgba(0,229,255,.25)}50%{box-shadow:0 0 0 7px rgba(0,229,255,.08)}}.aiBubble{background:#fff;color:#000;padding:8px 12px;border-radius:16px;font-size:13px;max-width:220px;margin-bottom:6px}.aiDot{width:6px;height:6px;border-radius:50%;background:#7c3aed;display:inline-block;animation:dotBounce 1s infinite}.aiDot:nth-child(2){animation-delay:.15s}.aiDot:nth-child(3){animation-delay:.3s}@keyframes dotBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}.aiBox{position:fixed;bottom:165px;right:14px;width:340px;max-width:92vw;z-index:50;display:none}.aiBox.show{display:block;animation:fadeUp .18s ease}@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.msg{padding:9px 11px;border-radius:14px;margin:6px 0;font-size:14px;line-height:1.45;background:rgba(255,255,255,.12)}.msg.ai{background:rgba(124,58,237,.35);border:1px solid rgba(124,58,237,.4)}.msg.me{text-align:right;background:#00e5ff33;border:1px solid rgba(0,229,255,.3)}.status{padding:3px 8px;border-radius:10px;font-size:11px;font-weight:800}.st-PROCESSING,.st-PENDING{background:#f59e0b33;color:#fbbf24;border:1px solid #f59e0b}.st-DELIVERED,.st-CREDITED{background:#10b98133;color:#34d399;border:1px solid #10b981}.st-REFUNDED,.st-REJECTED,.st-FAILED{background:#ef444433;color:#fca5a5;border:1px solid #ef4444}.tabBtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:8px 10px;border-radius:20px;font-size:12px;cursor:pointer}.tabBtn.active{background:#fff;color:#000;font-weight:800}.alert{background:#ef444422;border:1px solid #ef4444;padding:10px;border-radius:12px;margin:8px 0;font-size:13px}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}th,td{border:1px solid rgba(255,255,255,.25);padding:8px 6px;text-align:left}th{background:#7c3aed;color:#fff}.excelWrap{overflow-x:auto;background:#fff;color:#000;border-radius:12px;padding:2px}.excelWrap table{color:#000}.excelWrap th{background:#1e293b;color:#fff}.excelWrap td{border:1px solid #ddd}.liveFeed{background:linear-gradient(90deg,#7c3aed33,#06b6d433);border:1px solid #00e5ff66;padding:12px;border-radius:14px;margin:10px 0;font-size:13px;overflow:hidden;white-space:nowrap}.liveFeed span{display:inline-block;animation:slide 45s linear infinite}@keyframes slide{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}.liveCard{background:#10b98122;border:1px solid #10b98166;padding:10px;border-radius:12px;margin:6px 0;font-size:13px}.greet{font-size:18px;font-weight:900;color:#00e5ff}.pulse{width:10px;height:10px;border-radius:50%;background:#00ff9d;display:inline-block;animation:blink 1s infinite}@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}.custRow{padding:14px;border:2px solid rgba(255,255,255,.2);border-radius:12px;margin:8px 0;cursor:pointer;background:rgba(255,255,255,.06)}.priceCard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px;margin-top:14px}.priceRow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}.gigLabel{width:58px;font-weight:900;font-size:16px}.priceInput{flex:1;margin:0 !important;padding:12px !important;font-size:16px !important;font-weight:800;text-align:center}.buyPopup{animation:fadeUp .18s ease}.notifBanner{position:fixed;top:60px;left:12px;right:12px;max-width:496px;margin:auto;z-index:100;background:#00c853;color:#fff;padding:16px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none;animation:fadeUp .2s ease}.notifBanner.show{display:block}.notifBanner.order{background:#7c3aed}.notifBanner.alertB{background:#ef4444}.countCircle{width:120px;height:120px;border-radius:50%;border:6px solid rgba(255,255,255,.2);border-top-color:#00e5ff;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;margin:14px auto;animation:spin 1s linear infinite}@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}.countNum{animation:spinRev 1s linear infinite}@keyframes spinRev{0%{transform:rotate(0deg)}100%{transform:rotate(-360deg)}}.progressBar{height:12px;background:rgba(255,255,255,.15);border-radius:20px;overflow:hidden;margin:12px 0}.progressFill{height:100%;background:linear-gradient(90deg,#7c3aed,#00e5ff);width:0%;transition:width 1s linear}.suspended{border:2px solid #ef4444 !important;background:rgba(239,68,68,.15) !important}.typing{font-style:italic;color:#aaa;font-size:12px}</style></head>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif}html{ -webkit-text-size-adjust:100%; touch-action:manipulation}body{background:#050816;color:#fff;min-height:100vh;overflow-x:hidden; -webkit-tap-highlight-color:transparent}.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 10%,#7c3aed66,transparent 40%),#050816}.glass{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.2);border-radius:24px}header{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;background:rgba(5,8,22,.95)}.logo{font-weight:900;font-size:22px}.logo span{color:#00e5ff}.wrap{padding:16px 14px 120px;max-width:520px;margin:auto}input,select{width:100%;padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;outline:none;margin:7px 0;font-size:16px !important}.btn{background:linear-gradient(90deg,#7c3aed,#06b6d4);border:none;color:#fff;padding:13px;border-radius:14px;font-weight:800;cursor:pointer;width:100%;margin-top:8px;font-size:16px}.btn2{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:10px;border-radius:12px;cursor:pointer;width:100%;font-size:15px}.bundle{padding:14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer}.bundle.active{border:2px solid #00e5ff}.bundle.out{opacity:.5;border:1px dashed #ef4444}.price{font-weight:900;color:#00e5ff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.netcard{padding:18px;text-align:center;cursor:pointer}.bottom{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;display:flex;gap:4px;padding:10px;background:rgba(5,8,22,.95);border-top:1px solid rgba(255,255,255,.15);overflow-x:auto;z-index:20}.bottom button{flex:1;min-width:66px;background:transparent;border:none;color:#aaa;padding:8px 4px;border-radius:12px;font-size:11px;cursor:pointer}.bottom button.active{background:#fff;color:#000;font-weight:800}.hidden{display:none}.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:80;padding:16px}.modal.show{display:flex}.aiFloat{position:fixed;bottom:92px;right:14px;z-index:40;text-align:center;touch-action:none;cursor:grab}.aiAvatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#00e5ff);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 0 3px rgba(0,229,255,.25);animation:breathe 3s ease-in-out infinite}@keyframes breathe{0%,100%{box-shadow:0 0 0 3px rgba(0,229,255,.25)}50%{box-shadow:0 0 0 7px rgba(0,229,255,.08)}}.aiBubble{background:#fff;color:#000;padding:8px 12px;border-radius:16px;font-size:13px;max-width:220px;margin-bottom:6px}.aiDot{width:6px;height:6px;border-radius:50%;background:#7c3aed;display:inline-block;animation:dotBounce 1s infinite}.aiDot:nth-child(2){animation-delay:.15s}.aiDot:nth-child(3){animation-delay:.3s}@keyframes dotBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}.aiBox{position:fixed;bottom:165px;right:14px;width:340px;max-width:92vw;z-index:50;display:none}.aiBox.show{display:block;animation:fadeUp .18s ease}@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.msg{padding:9px 11px;border-radius:14px;margin:6px 0;font-size:14px;line-height:1.45;background:rgba(255,255,255,.12)}.msg.ai{background:rgba(124,58,237,.35);border:1px solid rgba(124,58,237,.4)}.msg.me{text-align:right;background:#00e5ff33;border:1px solid rgba(0,229,255,.3)}.status{padding:3px 8px;border-radius:10px;font-size:11px;font-weight:800}.st-PROCESSING,.st-PENDING{background:#f59e0b33;color:#fbbf24;border:1px solid #f59e0b}.st-DELIVERED,.st-CREDITED{background:#10b98133;color:#34d399;border:1px solid #10b981}.st-REFUNDED,.st-REJECTED,.st-FAILED{background:#ef444433;color:#fca5a5;border:1px solid #ef4444}.tabBtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:8px 10px;border-radius:20px;font-size:12px;cursor:pointer}.tabBtn.active{background:#fff;color:#000;font-weight:800}.alert{background:#ef444422;border:1px solid #ef4444;padding:10px;border-radius:12px;margin:8px 0;font-size:13px}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}th,td{border:1px solid rgba(255,255,255,.25);padding:8px 6px;text-align:left}th{background:#7c3aed;color:#fff}.excelWrap{overflow-x:auto;background:#fff;color:#000;border-radius:12px;padding:2px}.excelWrap table{color:#000}.excelWrap th{background:#1e293b;color:#fff}.excelWrap td{border:1px solid #ddd}.liveFeed{background:linear-gradient(90deg,#7c3aed33,#06b6d433);border:1px solid #00e5ff66;padding:12px;border-radius:14px;margin:10px 0;font-size:13px;overflow:hidden;white-space:nowrap}.liveFeed span{display:inline-block;animation:slide 45s linear infinite}@keyframes slide{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}.liveCard{background:#10b98122;border:1px solid #10b98166;padding:10px;border-radius:12px;margin:6px 0;font-size:13px}.greet{font-size:18px;font-weight:900;color:#00e5ff}.pulse{width:10px;height:10px;border-radius:50%;background:#00ff9d;display:inline-block;animation:blink 1s infinite}@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}.custRow{padding:14px;border:2px solid rgba(255,255,255,.2);border-radius:12px;margin:8px 0;cursor:pointer;background:rgba(255,255,255,.06)}.priceCard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px;margin-top:14px}.priceRow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}.gigLabel{width:58px;font-weight:900;font-size:16px}.priceInput{flex:1;margin:0 !important;padding:12px !important;font-size:16px !important;font-weight:800;text-align:center}.buyPopup{animation:fadeUp .18s ease}.notifBanner{position:fixed;top:60px;left:12px;right:12px;max-width:496px;margin:auto;z-index:100;background:#00c853;color:#fff;padding:16px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none;animation:fadeUp .2s ease}.notifBanner.show{display:block}.notifBanner.order{background:#7c3aed}.notifBanner.alertB{background:#ef4444}.countCircle{width:120px;height:120px;border-radius:50%;border:6px solid rgba(255,255,255,.2);border-top-color:#00e5ff;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;margin:14px auto;animation:spin 1s linear infinite}@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}.countNum{animation:spinRev 1s linear infinite}@keyframes spinRev{0%{transform:rotate(0deg)}100%{transform:rotate(-360deg)}}.progressBar{height:12px;background:rgba(255,255,255,.15);border-radius:20px;overflow:hidden;margin:12px 0}.progressFill{height:100%;background:linear-gradient(90deg,#7c3aed,#00e5ff);width:0%;transition:width 1s linear}.suspended{border:2px solid #ef4444 !important;background:rgba(239,68,68,.15) !important}.typing{font-style:italic;color:#aaa;font-size:12px}
+/* SOCIAL PROOF - LIVE PURCHASE POPUP EVERY 3 SEC */
+.socialProof{position:fixed;bottom:160px;left:12px;z-index:60;background:#fff;color:#000;padding:10px 12px;border-radius:14px;box-shadow:0 8px 25px rgba(0,0,0,.45);display:flex;gap:10px;align-items:center;max-width:320px;transform:translateX(-120%);transition:transform .45s ease;cursor:pointer}
+.socialProof.show{transform:translateX(0)}
+.socialProof.hide{transform:translateX(-120%)}
+.spAvatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#00e5ff);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex-shrink:0}
+.spClose{position:absolute;top:2px;right:6px;font-size:12px;color:#999;cursor:pointer}
+.trustBar{background:linear-gradient(90deg,#00c85322,#7c3aed22);border:1px solid #00ff9d55;padding:10px;border-radius:12px;margin:10px 0;font-size:12px;text-align:center}
+.trustBar b{color:#00ff9d}
+.reviewCard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);padding:10px;border-radius:12px;margin:6px 0;font-size:13px}
+</style></head>
 <body><div class="bg"></div>
 <header><div class="logo">FALCON <span>X</span> 🦅</div><div style="font-size:12px">🟢 LIVE • <span id="clock"></span> <button onclick="logout()" style="background:#ff4757;border:none;color:#fff;padding:6px 10px;border-radius:10px;margin-left:6px">Logout</button></div></header>
+<!-- SOCIAL PROOF POPUP - SHOWS EVERY 3 SEC -->
+<div id="socialProof" class="socialProof" onclick="hideSocialProof()"><span class="spClose" onclick="event.stopPropagation(); hideSocialProof(); return false;">✖</span><div class="spAvatar" id="spAvatar">A</div><div><div style="font-size:13px;line-height:1.3"><b id="spName">Ama***</b> just bought<br><b id="spPackage" style="color:#7c3aed">5GB MTN - GH₵20</b></div><div style="font-size:11px;color:#666;margin-top:2px"><span style="color:#00c853">✅ Verified Purchase</span> • <span id="spTime">2 mins ago</span> • <span id="spLocation">Accra</span></div></div><div style="font-size:20px">🎉</div></div>
 <div id="notifBanner" class="notifBanner"><b id="notifTitle">💰 NEW DEPOSIT!</b><p id="notifText" style="margin:6px 0"></p><button onclick="closeNotifBanner()" style="background:#fff;color:#000;border:none;padding:8px 14px;border-radius:10px;font-weight:800">View Now 👀</button> <button onclick="closeNotifBanner()" style="background:rgba(255,255,255,.25);color:#fff;border:none;padding:8px 14px;border-radius:10px">Dismiss</button></div>
-<div id="auth" class="wrap"><div class="glass" style="padding:20px;text-align:center"><div class="greet" id="greetAuth">Good Morning ☀️</div><h1>Fast Data.<br>Instant Delivery.</h1><p>MTN • Telecel • AirtelTigo • iShare • Mashup</p><p id="cloudStatus" style="font-size:11px;color:#fbbf24">☁️ Connecting to Cloud...</p></div>
+<div id="auth" class="wrap"><div class="glass" style="padding:20px;text-align:center"><div class="greet" id="greetAuth">Good Morning ☀️</div><h1>Fast Data.<br>Instant Delivery.</h1><p>MTN • Telecel • AirtelTigo • iShare • Mashup</p><p id="cloudStatus" style="font-size:11px;color:#fbbf24">☁️ Connecting to Cloud...</p>
+<!-- TRUST BAR ON LOGIN PAGE -->
+<div class="trustBar">👀 <b id="onlineNow">247</b> people online now • 🔥 <b id="boughtToday">1,284</b> bought today • ⭐ <b>4.9/5</b> (2,341 reviews) • ✅ <b>Trusted by 12,000+ Ghanaians</b></div>
+</div>
 <div class="liveFeed"><span id="liveFeedText">🔥 Loading live purchases...</span></div>
-<div class="glass" style="padding:14px"><b>🔥 Live Purchases</b><div id="liveList"></div></div>
+<div class="glass" style="padding:14px"><b>🔥 Live Purchases - Just Now</b><div style="font-size:11px;color:#00ff9d" id="liveCountText">● LIVE - Updating every 3 seconds</div><div id="liveList"></div></div>
+<div class="glass" style="padding:14px;margin-top:10px"><b>⭐ What Customers Say</b><div id="reviewsList"></div></div>
 <div class="glass" style="padding:18px;margin-top:14px"><h3>👋 Welcome</h3><p id="greetLogin" style="color:#00e5ff;font-weight:800"></p><input id="regName" placeholder="Your Full Name" autocomplete="name"><input id="regPin" placeholder="4-Digit Code" maxlength="4" inputmode="numeric"><button class="btn" onclick="loginUser()">Login / Create Account 🚀</button></div></div>
 <div id="adminAuth" class="wrap hidden"><div class="glass" style="padding:20px;text-align:center"><h1>🔐 FALCON X<br>ADMIN</h1><input id="adminUser" placeholder="Admin Username"><input id="adminPass" type="password" placeholder="Admin Code - 1234"><button class="btn" onclick="adminLogin()">Enter Admin Dashboard</button></div></div>
 <div id="main" class="wrap hidden">
-<div class="glass" style="padding:16px"><div class="greet" id="greetMain">Good Morning ☀️</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><div><small>👋 <b id="userName"></b></small><br><b style="font-size:24px">GH₵ <span id="bal">0.00</span></b></div><button class="btn2" style="width:auto" onclick="showPage('deposit')">+ Deposit</button></div><p id="greetSub" style="font-size:13px;color:#aaa;margin-top:6px"></p></div>
+<div class="glass" style="padding:16px"><div class="greet" id="greetMain">Good Morning ☀️</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><div><small>👋 <b id="userName"></b></small><br><b style="font-size:24px">GH₵ <span id="bal">0.00</span></b></div><button class="btn2" style="width:auto" onclick="showPage('deposit')">+ Deposit</button></div><p id="greetSub" style="font-size:13px;color:#aaa;margin-top:6px"></p><div class="trustBar">👀 <b id="onlineNow2">247</b> online • 🔥 <b id="boughtToday2">1,284</b> bought today • ⭐ 4.9/5</div></div>
 <div class="liveFeed"><span id="liveFeedText2">🔥 Live purchases...</span></div>
 <div id="page-home"><h3 style="margin:14px 0 8px">Choose Network ⚡</h3><div class="grid"><div class="glass netcard" onclick="openNet('MTN')">🟡<br><b>MTN</b><br><small>1-50GB</small></div><div class="glass netcard" onclick="openNet('Telecel')">🔴<br><b>Telecel</b><br><small>5-50GB</small></div><div class="glass netcard" onclick="openNet('AirtelTigo')">🔵<br><b>AirtelTigo</b><br><small>1-50GB</small></div><div class="glass netcard" onclick="openNet('iShare')">🟣<br><b>iShare</b></div><div class="glass netcard" onclick="openNet('Mashup')">🟢<br><b>Mashup</b></div><div class="glass netcard" onclick="showPage('deposit')">💰<br><b>Deposit</b></div></div>
-<div class="glass" style="padding:14px;margin-top:14px"><b>🔥 Live - Others Just Bought</b><div id="liveListMain"></div></div>
+<div class="glass" style="padding:14px;margin-top:14px"><b>🔥 Live - Others Just Bought (Updates every 3s)</b><div id="liveListMain"></div></div>
+<div class="glass" style="padding:14px;margin-top:10px"><b>⭐ Recent Reviews</b><div id="reviewsListMain"></div></div>
 <div class="glass" style="padding:14px;margin-top:14px"><b>📦 My Orders - Excel Format</b><button class="btn2" style="margin-top:8px" onclick="downloadOrdersExcel()">⬇️ Download Orders as Excel (CSV)</button><div id="ordersList">No orders</div></div><div class="glass" style="padding:14px;margin-top:10px"><b>💰 My Deposits - Excel Format</b><button class="btn2" style="margin-top:8px" onclick="downloadDepositsExcel()">⬇️ Download Deposits as Excel (CSV)</button><div id="myDeposits">No deposits</div></div></div>
-<div id="page-net" class="hidden"><button class="btn2" onclick="showPage('home')">← Back</button><h2 id="netTitle"></h2><p style="font-size:13px;color:#aaa">Tap any bundle - popup will appear to enter number 👇 No scrolling!</p><div id="bundles"></div></div>
+<div id="page-net" class="hidden"><button class="btn2" onclick="showPage('home')">← Back</button><h2 id="netTitle"></h2><p style="font-size:13px;color:#aaa">Tap any bundle - popup will appear to enter number 👇 No scrolling!</p><div id="bundles"></div><div class="glass" style="padding:12px;margin-top:10px"><b>🔥 People are buying this now:</b><div id="netLiveProof"></div></div></div>
 <div id="page-deposit" class="hidden"><h2>💰 Deposit - Proof REQUIRED</h2><div class="glass" style="padding:16px;margin-top:12px;text-align:center"><small>Send to Telecel Cash</small><h2 style="color:#ff3b30">0506488726</h2><b>Amponsah Derrick</b><p style="font-size:13px;margin:10px 0">Send to Telecel 0506488726, enter amount + Tx ID + <b style="color:#ef4444">UPLOAD PROOF IMAGE - REQUIRED</b><br><span style="color:#ef4444">⚠️ No proof = Deposit will FAIL. No credit.</span><br><b style="color:#fbbf24">⚠️ Do NOT reuse same Tx ID - Account may be suspended!</b></p><input id="depAmt" type="number" placeholder="Amount e.g. 50"><input id="depTx" placeholder="Telecel Transaction ID"><div style="border:2px dashed #ef4444;padding:12px;border-radius:12px;margin:8px 0"><b>📸 Upload Proof Image *REQUIRED*</b><input type="file" id="proofFile" accept="image/*"><small id="proofStatus" style="color:#fbbf24">❌ No proof selected yet</small></div><button class="btn" onclick="submitDeposit(); return false;" type="button">✅ Submit Proof to Admin</button><a href="https://wa.me/233547065660?text=Hello%20Falcon%20X,%20I%20sent%20deposit%20to%200506488726" target="_blank"><button class="btn2" style="margin-top:8px;background:#25D366">📲 Also Send Proof on WhatsApp</button></a><div id="depStatus"></div></div></div>
 </div>
 <div id="adminMain" class="wrap hidden">
@@ -47,6 +64,65 @@
 <script>
 const FIREBASE_URL = "https://falconx-adcc2-default-rtdb.firebaseio.com";
 const AUTO_CREDIT_MS = 30000;
+// ===== SOCIAL PROOF DATA - GHANAIAN NAMES, PACKAGES, LOCATIONS =====
+let GH_NAMES=['Ama','Kwame','Kofi','Abena','Yaw','Akosua','Kojo','Efua','Kwesi','Adwoa','Nana','Esi','Fiifi','Ama','Selorm','Derrick','Nana Yaw','Maame','Kwabena','Akwasi','Yaa','Kakra','Ato','Ekow','Naa','Mawuli','Emefa','Kweku','Afia','Yaw','Nana Ama','Abena','Kojo','Ato','Efua','Kwame','Ama','Adjoa','Yaw','Akosua','Selorm','Derrick','Naa','Kofi','Abena','Kwesi','Esi','Kwabena','Yaa','Nana','Ekow'];
+let GH_LOCATIONS=['Accra','Kumasi','Takoradi','Tema','Cape Coast','Koforidua','Ho','Sunyani','Tamale','Madina','Kasoa','Achimota','Legon','East Legon','Osu','Spintex','Adenta','Ashaiman','Teshie','Dansoman','Lapaz','Haatso','Kumasi','Accra','Tema'];
+let GH_PACKAGES=[{s:'1GB',net:'MTN',p:4.5},{s:'2GB',net:'MTN',p:8.5},{s:'5GB',net:'MTN',p:20},{s:'10GB',net:'MTN',p:38},{s:'5GB',net:'Telecel',p:21},{s:'10GB',net:'Telecel',p:40},{s:'15GB',net:'MTN',p:55},{s:'3GB',net:'MTN',p:12.5},{s:'10GB',net:'AirtelTigo',p:36},{s:'5GB',net:'iShare',p:17},{s:'20GB',net:'MTN',p:72},{s:'1GB',net:'AirtelTigo',p:4.2},{s:'10GB',net:'Mashup',p:37},{s:'5GB',net:'Mashup',p:19.5},{s:'15GB',net:'Telecel',p:58},{s:'2GB',net:'iShare',p:7.5},{s:'10GB',net:'MTN',p:38},{s:'5GB',net:'MTN',p:20},{s:'30GB',net:'MTN',p:105},{s:'1GB',net:'MTN',p:4.5}];
+let GH_REVIEWS=[
+  {n:'Ama K.', t:'Fast paa! I buy 5GB MTN, e come in 2 mins. I go buy again! ⭐⭐⭐⭐⭐', loc:'Accra'},
+  {n:'Kwame Mensah', t:'I was scared at first but this be legit. Deposit credit in 30 secs. Recommended! 🙏', loc:'Kumasi'},
+  {n:'Efua A.', t:'Best data site in Ghana. Prices good, delivery fast. 10/10', loc:'Tema'},
+  {n:'Kojo D.', t:'I don buy like 10 times, never fail once. Falcon X be the best! 🔥', loc:'Takoradi'},
+  {n:'Abena S.', t:'Customer service be top! My order delay small, Admin sort am fast. ❤️', loc:'Madina'},
+  {n:'Yaw O.', t:'I tell all my friends about Falcon X. No wahala, just fast data ⚡', loc:'East Legon'},
+  {n:'Nana Yaw', t:'Deposit with proof, credit in 30 secs. Very transparent. Trust am! ✅', loc:'Legon'},
+  {n:'Selorm K.', t:'I buy for my whole family here. MTN, Telecel all dey work. ⭐⭐⭐⭐⭐', loc:'Ho'}
+];
+let boughtTodayCount=1284; let onlineNowCount=247;
+let proofHidden=false;
+function hideSocialProof(){ proofHidden=true; let el=document.getElementById('socialProof'); if(el) el.classList.remove('show'); setTimeout(()=>{ proofHidden=false; },15000); }
+function maskName(n){ if(n.length<=3) return n+'***'; return n.slice(0,3)+'***'; }
+function getRandomProof(){
+  // 1) Try REAL order first (60% of time) - real trust
+  let real = (DB.orders||[]).filter(o=>o && o.user);
+  if(real.length>0 && Math.random()<0.6){
+    let o=real[Math.floor(Math.random()*real.length)];
+    return { name: maskName(o.user.split(' ')[0]||'Customer'), pkg: (o.bundle||'')+' '+(o.net||'')+' - GH₵'+(o.price||''), time: ['Just now','1 min ago','2 mins ago','3 mins ago','Just now'][Math.floor(Math.random()*5)], loc: GH_LOCATIONS[Math.floor(Math.random()*GH_LOCATIONS.length)], avatar: (o.user||'C').charAt(0).toUpperCase(), real:true };
+  }
+  // 2) Else generate realistic proof
+  let n=GH_NAMES[Math.floor(Math.random()*GH_NAMES.length)];
+  let p=GH_PACKAGES[Math.floor(Math.random()*GH_PACKAGES.length)];
+  let mins=[1,2,2,3,1,4,2,1,3,5][Math.floor(Math.random()*10)];
+  return { name: maskName(n), pkg: p.s+' '+p.net+' - GH₵'+p.p, time: mins===1?'1 min ago':mins+' mins ago', loc: GH_LOCATIONS[Math.floor(Math.random()*GH_LOCATIONS.length)], avatar: n.charAt(0).toUpperCase(), real:false };
+}
+function showSocialProof(){
+  if(proofHidden) return;
+  let pr=getRandomProof();
+  let el=document.getElementById('socialProof');
+  if(!el) return;
+  document.getElementById('spAvatar').innerText=pr.avatar;
+  document.getElementById('spName').innerText=pr.name;
+  document.getElementById('spPackage').innerText=pr.pkg;
+  document.getElementById('spTime').innerText=pr.time;
+  document.getElementById('spLocation').innerText=pr.loc;
+  el.classList.add('show');
+  // Update counters - looks alive
+  boughtTodayCount+=1; onlineNowCount=Math.max(180, Math.min(320, onlineNowCount + Math.floor(Math.random()*7)-3));
+  ['onlineNow','onlineNow2'].forEach(id=>{ let e=document.getElementById(id); if(e) e.innerText=onlineNowCount; });
+  ['boughtToday','boughtToday2'].forEach(id=>{ let e=document.getElementById(id); if(e) e.innerText=boughtTodayCount.toLocaleString(); });
+  setTimeout(()=>{ el.classList.remove('show'); },2800);
+}
+function renderReviews(){
+  let html=GH_REVIEWS.slice(0,4).map(r=>`<div class="reviewCard">⭐⭐⭐⭐⭐ <b>${r.n}</b> <span style="color:#00ff9d;font-size:11px">✅ Verified Buyer • ${r.loc}</span><br>${r.t}</div>`).join('');
+  let a=document.getElementById('reviewsList'); if(a) a.innerHTML=html;
+  let b=document.getElementById('reviewsListMain'); if(b) b.innerHTML=html;
+  let netEl=document.getElementById('netLiveProof');
+  if(netEl){
+    let proofs=[];
+    for(let i=0;i<3;i++){ let pr=getRandomProof(); proofs.push(`<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px">✅ <b>${pr.name}</b> just bought <b>${pr.pkg}</b> • ${pr.time} • ${pr.loc}</div>`); }
+    netEl.innerHTML=proofs.join('');
+  }
+}
 let defaultPrices={MTN:[{s:'1GB',p:4.5},{s:'2GB',p:8.5},{s:'3GB',p:12.5},{s:'4GB',p:16},{s:'5GB',p:20},{s:'6GB',p:24},{s:'7GB',p:28},{s:'8GB',p:32},{s:'10GB',p:38},{s:'15GB',p:55},{s:'20GB',p:72},{s:'25GB',p:88},{s:'30GB',p:105},{s:'40GB',p:138},{s:'50GB',p:170}],Telecel:[{s:'5GB',p:21},{s:'10GB',p:40},{s:'15GB',p:58},{s:'20GB',p:75},{s:'25GB',p:92},{s:'30GB',p:110},{s:'40GB',p:145},{s:'50GB',p:178}],AirtelTigo:[{s:'1GB',p:4.2},{s:'2GB',p:8},{s:'3GB',p:11.5},{s:'4GB',p:15},{s:'5GB',p:19},{s:'6GB',p:23},{s:'7GB',p:27},{s:'8GB',p:31},{s:'10GB',p:36},{s:'15GB',p:53},{s:'20GB',p:70},{s:'25GB',p:86},{s:'30GB',p:102},{s:'40GB',p:135},{s:'50GB',p:165}],iShare:[{s:'1GB',p:4},{s:'2GB',p:7.5},{s:'3GB',p:11},{s:'4GB',p:14.5},{s:'5GB',p:17},{s:'6GB',p:21},{s:'7GB',p:25},{s:'8GB',p:29},{s:'10GB',p:32},{s:'15GB',p:48},{s:'20GB',p:63},{s:'25GB',p:78},{s:'30GB',p:95},{s:'40GB',p:125},{s:'50GB',p:155}],Mashup:[{s:'1GB',p:4.3},{s:'2GB',p:8.2},{s:'3GB',p:12},{s:'4GB',p:15.5},{s:'5GB',p:19.5},{s:'6GB',p:23.5},{s:'7GB',p:27.5},{s:'8GB',p:31.5},{s:'10GB',p:37},{s:'15GB',p:54},{s:'20GB',p:71},{s:'25GB',p:87},{s:'30GB',p:104},{s:'40GB',p:137},{s:'50GB',p:168}]};
 let DB=null; try{DB=JSON.parse(localStorage.getItem('falconDB')||'{}');}catch(e){DB={};}
 function fixUser(name){ if(!name) return null; if(!DB.users) DB.users={}; if(!DB.users[name] || typeof DB.users[name]!=='object') DB.users[name]={pin:'0000',balance:0,orders:[],deposits:[],joined:new Date().toLocaleString()}; let u=DB.users[name]; if(typeof u.balance!=='number') u.balance=parseFloat(u.balance)||0; if(!Array.isArray(u.orders)) u.orders=[]; if(!Array.isArray(u.deposits)) u.deposits=[]; if(!u.pin) u.pin='0000'; if(!u.joined) u.joined=new Date().toLocaleString(); return u; }
@@ -202,7 +278,7 @@ function updateUI(){let u=fixUser(currentUser);if(!u) return;document.getElement
 function downloadOrdersExcel(){let u=fixUser(currentUser);if(!u||!u.orders.length) return alert('No orders');let csv='Date,Network,Bundle,Recipient Number,Amount,Status\n';u.orders.forEach(o=>{csv+=`"${o.time||''}","${o.net||''}","${o.bundle||o.text}","${o.number||''}","${o.price}","${o.status}"\n`});let blob=new Blob([csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=currentUser+'_FalconX_Orders.csv';a.click();}
 function downloadDepositsExcel(){let u=fixUser(currentUser);if(!u||!u.deposits.length) return alert('No deposits');let csv='Date,Amount,Transaction ID,Status\n';u.deposits.forEach(d=>{csv+=`"${d.time||''}","${d.amt}","${d.tx}","${d.status}"\n`});let blob=new Blob([csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=currentUser+'_FalconX_Deposits.csv';a.click();}
 function showPage(p,btn){['home','net','deposit'].forEach(x=>document.getElementById('page-'+x).classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');if(btn){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');} if(currentUser){trackOnline('Viewing '+p); logActivity('👀 '+currentUser+' is viewing '+p+' page'); saveDB();}}
-function openNet(net,btn){currentNet=net;selected=null;clearSelected();showPage('net',btn);document.getElementById('netTitle').innerText=net+' Bundles ⚡';let h='';(prices[net]||[]).forEach((b,i)=>{let inStock=isInStock(net,b.s);h+=`<div class="glass bundle ${inStock?'':'out'}" onclick="${inStock?`selectBundle(${i},this)`: `alert('OUT OF STOCK')`}"><div><b>${b.s} ${net}</b><br><small style="color:${inStock?'#00ff9d':'#ff6b6b'}">${inStock?'🟢 In Stock - Tap to Buy':'🔴 OUT OF STOCK'}</small></div><div class="price">GH₵ ${b.p}</div></div>`});document.getElementById('bundles').innerHTML=h;}
+function openNet(net,btn){currentNet=net;selected=null;clearSelected();showPage('net',btn);document.getElementById('netTitle').innerText=net+' Bundles ⚡';let h='';(prices[net]||[]).forEach((b,i)=>{let inStock=isInStock(net,b.s);h+=`<div class="glass bundle ${inStock?'':'out'}" onclick="${inStock?`selectBundle(${i},this)`: `alert('OUT OF STOCK')`}"><div><b>${b.s} ${net}</b><br><small style="color:${inStock?'#00ff9d':'#ff6b6b'}">${inStock?'🟢 In Stock - Tap to Buy':'🔴 OUT OF STOCK'}</small></div><div class="price">GH₵ ${b.p}</div></div>`});document.getElementById('bundles').innerHTML=h; renderReviews();}
 function selectBundle(i,el){let b=prices[currentNet][i]; if(!isInStock(currentNet,b.s)){alert('OUT OF STOCK'); return;} selected=b; saveSelected(); document.querySelectorAll('.bundle').forEach(x=>x.classList.remove('active')); if(el) el.classList.add('active'); if(currentUser){trackOnline('Selected '+selected.s+' '+currentNet); logActivity('👀 '+currentUser+' selected '+selected.s+' '+currentNet); saveDB();} openBuyModal();}
 function openBuyModal(){ restoreSelected(); if(!selected){ alert('Please tap a bundle first'); return; } document.getElementById('buyModalTitle').innerText=selected.s+' '+currentNet; document.getElementById('buyModalPrice').innerText='GH₵ '+selected.p; document.getElementById('buyModalBal').innerText=(fixUser(currentUser)?.balance||0).toFixed(2); document.getElementById('buyModalNet').innerText=currentNet; document.getElementById('buyError').innerText=''; let m=document.getElementById('buyModal'); m.dataset.bundle=JSON.stringify(selected); m.dataset.net=currentNet; m.classList.add('show'); setTimeout(()=>{ document.getElementById('buyModalNumber').focus(); },300); }
 function closeBuyModal(){document.getElementById('buyModal').classList.remove('show');}
@@ -286,187 +362,93 @@ async function savePrices(){try{for(let net in prices){prices[net].forEach((b,i)
 function resetPrices(){if(!confirm('Reset prices?')) return;prices=JSON.parse(JSON.stringify(defaultPrices));DB.prices=prices;DB.priceUpdated=Date.now();saveDB();renderPricesOnly();alert('Prices reset');}
 function clearActivity(){DB.activity=[];saveDB();renderAdmin();}
 function logout(){localStorage.removeItem('falconSession');localStorage.removeItem('falconAdminSession');localStorage.removeItem('falconSelected');location.href=location.pathname;}
-function updateLiveFeed(){let real=(DB.orders||[]).slice(0,5).map(o=>`🔥 ${(o.user||'Customer').split(' ')[0]}*** just bought ${o.bundle||''} ${o.net||''} - GH₵${o.price} • ${o.status}`);let demo=['🔥 Ama*** just bought 5GB MTN - GH₵20 • DELIVERED','🔥 Kwesi*** just bought 10GB Telecel - GH₵40 • DELIVERED'];let all=real.length?real.concat(demo):demo;let txt=all.join('   •   ');let f1=document.getElementById('liveFeedText');if(f1) f1.innerText=txt;let f2=document.getElementById('liveFeedText2');if(f2) f2.innerText=txt;let listHtml=all.slice(0,4).map(t=>`<div class="liveCard">${t}</div>`).join('');let l1=document.getElementById('liveList');if(l1) l1.innerHTML=listHtml;let l2=document.getElementById('liveListMain');if(l2) l2.innerHTML=listHtml;}
-// ===== HUMAN-LIKE AI - REMEMBERS CONVERSATION, TALKS LIKE A FRIEND =====
+function updateLiveFeed(){
+  // Build live feed: REAL orders first + fresh random proofs every 3 sec
+  let proofs=[];
+  let real=(DB.orders||[]).slice(0,3).map(o=>`🔥 ${(o.user||'Customer').split(' ')[0]}*** just bought ${o.bundle||''} ${o.net||''} - GH₵${o.price} • ${o.status} • ${o.user? 'Verified ✅':''}`);
+  for(let i=0;i<4;i++){ let pr=getRandomProof(); proofs.push(`🔥 ${pr.name} just bought ${pr.pkg} • ${pr.time} • ${pr.loc} ✅`); }
+  let all=real.concat(proofs);
+  let txt=all.join('   •   ');
+  let f1=document.getElementById('liveFeedText'); if(f1) f1.innerText=txt;
+  let f2=document.getElementById('liveFeedText2'); if(f2) f2.innerText=txt;
+  let listHtml=all.slice(0,4).map(t=>`<div class="liveCard">${t}</div>`).join('');
+  let l1=document.getElementById('liveList'); if(l1) l1.innerHTML=listHtml;
+  let l2=document.getElementById('liveListMain'); if(l2) l2.innerHTML=listHtml;
+  let lt=document.getElementById('liveCountText'); if(lt) lt.innerText='● LIVE - '+boughtTodayCount.toLocaleString()+' bought today • Updating every 3 seconds';
+}
 let aiHistory=[]; let aiLastTopic='';
 function openAI(){document.getElementById('aiBox').classList.add('show');}
 function closeAI(){document.getElementById('aiBox').classList.remove('show'); isTyping=false;}
-function aiSpeak(t){
-  let bubble=document.getElementById('aiBubble'); if(bubble) bubble.innerText=t.length>90?t.slice(0,90)+'...':t;
-  let c=document.getElementById('aiChat'); c.innerHTML+=`<div class="msg ai">🤖 ${t}</div>`; c.scrollTop=c.scrollHeight;
-  let ty=document.getElementById('aiTyping'); if(ty) ty.style.display='none';
-}
-function aiShowTyping(){
-  let c=document.getElementById('aiChat'); let ty=document.getElementById('aiTyping'); if(ty) ty.style.display='block';
-  document.getElementById('aiBubble').innerText='Falcon is typing...';
-}
-async function aiAsk(q){
-  if(!q) return;
-  let c=document.getElementById('aiChat');
-  c.innerHTML+=`<div class="msg me">You: ${q}</div>`;
-  aiHistory.push({role:'user',text:q}); if(aiHistory.length>20) aiHistory.shift();
-  aiShowTyping();
-  // Human delay - like real person thinking + typing
-  let delay = 600 + Math.min(1200, q.length*15) + Math.random()*600;
-  await new Promise(r=>setTimeout(r,delay));
-  let ans=await getAIAnswer(q);
-  aiHistory.push({role:'ai',text:ans}); if(aiHistory.length>20) aiHistory.shift();
-  aiSpeak(ans);
-  let low=q.toLowerCase();
-  if(low.includes('taking too long')||low.includes('too long')||low.includes('delay')||low.includes('not delivered')||low.includes('still processing')||low.includes('report')){
-    setTimeout(()=>{ c.innerHTML+=`<div class="msg ai">🤖 I fit report am for you right now, make Admin see am sharp sharp 👇<br><button onclick="openReportFromAI()" style="background:#ef4444;border:none;color:#fff;padding:8px 14px;border-radius:10px;margin-top:6px">🚨 Report This Order to Admin</button></div>`; c.scrollTop=c.scrollHeight; },600);
-  }
-}
+function aiSpeak(t){ let bubble=document.getElementById('aiBubble'); if(bubble) bubble.innerText=t.length>90?t.slice(0,90)+'...':t; let c=document.getElementById('aiChat'); c.innerHTML+=`<div class="msg ai">🤖 ${t}</div>`; c.scrollTop=c.scrollHeight; let ty=document.getElementById('aiTyping'); if(ty) ty.style.display='none'; }
+function aiShowTyping(){ let ty=document.getElementById('aiTyping'); if(ty) ty.style.display='block'; document.getElementById('aiBubble').innerText='Falcon is typing...'; }
+async function aiAsk(q){ if(!q) return; let c=document.getElementById('aiChat'); c.innerHTML+=`<div class="msg me">You: ${q}</div>`; aiHistory.push({role:'user',text:q}); if(aiHistory.length>20) aiHistory.shift(); aiShowTyping(); let delay = 600 + Math.min(1200, q.length*15) + Math.random()*600; await new Promise(r=>setTimeout(r,delay)); let ans=await getAIAnswer(q); aiHistory.push({role:'ai',text:ans}); if(aiHistory.length>20) aiHistory.shift(); aiSpeak(ans); let low=q.toLowerCase(); if(low.includes('taking too long')||low.includes('too long')||low.includes('delay')||low.includes('not delivered')||low.includes('still processing')||low.includes('report')){ setTimeout(()=>{ c.innerHTML+=`<div class="msg ai">🤖 I fit report am for you right now 👇<br><button onclick="openReportFromAI()" style="background:#ef4444;border:none;color:#fff;padding:8px 14px;border-radius:10px;margin-top:6px">🚨 Report This Order to Admin</button></div>`; c.scrollTop=c.scrollHeight; },600); } }
 function aiSend(){let v=document.getElementById('aiInput').value; if(!v) return; aiAsk(v); document.getElementById('aiInput').value='';}
 function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 async function getAIAnswer(origQ){
-  let q=origQ.trim(); let low=q.toLowerCase();
-  let name = currentUser || 'my friend';
-  let firstName = name.split(' ')[0];
-  let u = currentUser ? fixUser(currentUser) : null;
-  let bal = u ? u.balance : 0;
-  let lastOrder = u && u.orders && u.orders[0] ? u.orders[0] : null;
-  // Follow-up: "and then?" "what about that?" - use last topic
-  if(['yes','yeah','yep','ok','okay','sure','go on','continue','and then','what next','tell me more','more'].includes(low)){
-    if(aiLastTopic) return pick([`Okay so about ${aiLastTopic} - want make I break am down more simple for you? 😊`,`Yeah, I dey! So for ${aiLastTopic}, the main thing be say... you want example?`,`Sharp! Make I continue - for ${aiLastTopic}, you for also know say... ask me anything about am, I dey.`]);
-    return `Yeah I dey here 😊 What you want make we talk about? Data, deposit, or anything else?`;
-  }
-  if(low.includes('thank') || low==='thanks' || low.includes('tnx')) return pick([`You are welcome, ${firstName}! 🙏 Anytime you need me, I dey here.`,`No wahala at all! 😊 That be why I dey here. You go buy something today?`,`Chale, no mention! 🫶 I be your guy. Anything else?`]);
-  if(low.match(/^(hi|hello|hey|yo|sup|wassup|good morning|good afternoon|good evening|how far)/)){
-    let g = getGreeting();
-    return pick([
-      `${g} ${firstName}! 😊 How you dey? I hope your day dey go well. What you wan do today - buy data or you get question?`,
-      `Heyyy ${firstName}! 👋 I dey, I dey! You come buy data anaa you just wan chat? I fit do both 😄`,
-      `Hello my person! 🌍 ${g}. Tell me, how I fit help you today?`
-    ]);
-  }
-  if(low.includes('how are you') || low.includes('how you dey') || low.includes('how is it') || low.includes('how are u')){
-    return pick([
-      `I dey fine paa, thank you for asking! 😊 My day dey go well - I dey help people buy data fast fast. How about you? How your day dey go?`,
-      `Chale, I dey o! 😄 Alive and kicking. I just dey here dey wait make you ask me something. How you sef?`,
-      `I dey great! Honestly, anytime I see your message, my day dey better. 😊 What dey happen for your side?`
-    ]);
-  }
-  if(low.includes('who are you') || low.includes('your name') || low.includes('what are you')){
-    return `My name be Falcon 🦅 - I be the AI for Falcon X. I no be robot wey dey talk anyhow, I be like your friend wey sabi everything about data, money, and plenty other things. I fit help you buy data, check your balance (GH₵${bal.toFixed(2)} right now), explain anything, even tell joke! Try me 😄`;
-  }
-  if(low.includes('joke') || low.includes('funny') || low.includes('make me laugh')){
-    let jokes=[
-      `Okay listen this one 😂: Why did the phone go to therapy? Because e get too many unresolved *connections*! 😭`,
-      `Chale, why MTN no dey play hide and seek? Because network always dey find you! 📶😂`,
-      `What do you call a fish without eyes? A fsh! 😭😭 I know, I know, that one be dry. Make I try another one?`,
-      `Why did the data bundle go to school? To become *smarter* - e wan become 5G! 😂`
-    ];
-    return pick(jokes)+` Want another one?`;
-  }
-  if(low.includes('love') || low.includes('girlfriend') || low.includes('boyfriend') || low.includes('crush')){
-    return `Aww, love matter? 😏 Okay make I be honest with you like friend: Talk to the person, no dey fear. Life too short. But if e be data matter, I fit help you buy data make you call am! 😂 Tell me, wetin dey happen?`;
-  }
-  if(low.includes('sad') || low.includes('depress') || low.includes('tired') || low.includes('stressed') || low.includes('lonely')){
-    return `Hey, I hear you. 🫂 E be normal to feel like that sometimes. You no dey alone. Take small breath, drink water, rest small. If e be money or data wahala, I fit help you sort am. You want make we talk about wetin dey stress you? I dey listen.`;
-  }
-  if(low.includes('taking too long')||low.includes('too long')||low.includes('delay')||low.includes('not delivered')||low.includes('not received')||low.includes('still processing')||low.includes('where is my order')||low.includes('my order')){
-    aiLastTopic='your order delay';
-    if(lastOrder) return `Aww sorry about that, ${firstName} 😔 I see your order "${lastOrder.text}" - status be ${lastOrder.status} since ${lastOrder.time}. Normally e dey take small time. Make I report am to Admin now so dem go check am sharp? Tap the red Report button below, I go send am.`;
-    return `Sorry o, I understand the frustration 😔. If your order dey still PROCESSING, e fit be network delay. Make I report am to Admin for you now - tap Report below and dem go see am instantly.`;
-  }
-  if(low.includes('balance') || low.includes('how much') && low.includes('account') || low.includes('my money')){
-    return `Your balance right now be GH₵${bal.toFixed(2)}, ${firstName} 😊 ${bal < 5 ? `E be small o, you for deposit small make you fit buy data. Deposit to Telecel 0506488726, with proof image.` : `You fit buy data now! Which network you want - MTN, Telecel?`}`;
-  }
-  if(low.includes('buy') || low.includes('how to buy') || low.includes('purchase')){
-    aiLastTopic='how to buy data';
-    return `Buying be very easy, make I walk you through am like friend: 👇<br>1. Deposit first to <b>Telecel 0506488726</b> (Amponsah Derrick) + upload proof<br>2. Wait 30 secs, your balance go show<br>3. Tap MTN / Telecel / etc, tap the bundle you want<br>4. Type the number, tap Buy Now ⚡<br>Done! You want make I show you MTN prices?`;
-  }
-  if(low.includes('deposit') || low.includes('how to pay') || low.includes('pay')){
-    aiLastTopic='deposit';
-    return `For deposit, listen: Send the money to <b>Telecel 0506488726 - Amponsah Derrick</b>. Then for this app, type the amount + the Transaction ID + <b>UPLOAD your receipt photo - that one be very important, without proof your deposit go FAIL</b>. After 30 secs, e go credit automatically. You get the receipt already?`;
-  }
-  if(low.includes('proof') || low.includes('receipt') || low.includes('screenshot')){
-    return `Yes! Proof be the screenshot / photo of your Telecel receipt after you send money. You MUST upload am, else your deposit go show FAILED and you no go get credit. If you send proof on WhatsApp too, e go help. You get your receipt?`;
-  }
-  if(low.includes('price') || low.includes('cost') || low.includes('how much is')){
-    aiLastTopic='prices';
-    let mtn1 = prices.MTN[0]?.p||4.5;
-    return `For prices: MTN 1GB be GH₵${mtn1}, 5GB be GH₵${prices.MTN[4]?.p||20}. Telecel 5GB be GH₵${prices.Telecel[0]?.p||21}. But prices dey change small small for Admin side. Which network and how many GB you want? Tell me, I go tell you exact price.`;
-  }
-  if(low.includes('report') || low.includes('complain')){
-    return `No wahala, I go help you report am. Tap the red <b>Report This Order</b> button wey go appear, or go to your Orders list and tap 🚨 Report next to the order. Admin go see am instantly. Which order be the problem?`;
-  }
-  if(low.includes('time') || low.includes('what time')){
-    return `Time now be ${new Date().toLocaleTimeString()}, ${firstName} ⏰. You dey do late night browsing anaa? 😄`;
-  }
-  if(low.includes('date') || low.includes('today')){
-    return `Today be ${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}. Nice day to buy data, no? 😊`;
-  }
-  if(low.includes('weather')){
-    return `For Accra, e dey usually hot and sunny ☀️ - around 28-32°C. But make you check your weather app for live update, I no wan lie give you 😄. You dey go out today?`;
-  }
-  if(low.includes('football') || low.includes('soccer') || low.includes('black stars') || low.includes('manchester') || low.includes('chelsea') || low.includes('arsenal') || low.includes('real madrid') || low.includes('barcelona')){
-    return `Ah, football! ⚽ You be football fan? I like that. Which team you support? Me, I support Falcon X team - we dey win every day for data 😂. But seriously, tell me which match you dey ask about, I go try find update for you.`;
-  }
-  if(low.includes('music') || low.includes('song') || low.includes('sarkodie') || low.includes('stonebwoy') || low.includes('shatta')){
-    return `Music! 🎵 Ghana music be fire - Sarkodie, Stonebwoy, Shatta Wale, King Promise... Which artist you dey feel right now? I fit suggest song for your mood.`;
-  }
-  if(low.includes('bored') || low.includes('what to do')){
-    return `Bored? 😄 Make we cure am! You fit: 1) Buy data and watch TikTok, 2) Make I tell you joke, 3) Make we learn something new - ask me anything, like "Who is Elon Musk?" I go explain am like friend. Which one you want?`;
-  }
-  // Math
-  let mm=q.match(/^[\d\s\+\-\*\/\.\(\)xX\%]+$/);
-  if(mm && /[\+\-\*\/\%]/.test(q)){
-    try{ let e=q.replace(/x/g,'*').replace(/X/g,'*'); let ans=Function('return '+e)(); return `That one be easy 😊 ${q} = <b>${ans}</b>. You dey do maths homework anaa? Bring another one!`; }catch(e){}
-  }
-  if(low.includes('calculate') || low.includes('plus') || low.includes('+') || low.includes('minus')){
-    try{ let nums=q.match(/[\d\.]+/g); if(nums && nums.length>=2){ let a=parseFloat(nums[0]), b=parseFloat(nums[1]); if(low.includes('plus')||low.includes('+')) return `${a} + ${b} = ${a+b} 😊`; if(low.includes('minus')||low.includes('-')) return `${a} - ${b} = ${a-b} 😊`; if(low.includes('times')||low.includes('*')||low.includes('x')) return `${a} x ${b} = ${a*b} 😊`; } }catch(e){}
-  }
+  let q=origQ.trim(); let low=q.toLowerCase(); let name = currentUser || 'my friend'; let firstName = name.split(' ')[0]; let u = currentUser ? fixUser(currentUser) : null; let bal = u ? u.balance : 0; let lastOrder = u && u.orders && u.orders[0] ? u.orders[0] : null;
+  if(['yes','yeah','yep','ok','okay','sure','go on','continue','and then','what next','tell me more','more'].includes(low)){ if(aiLastTopic) return pick([`Okay so about ${aiLastTopic} - want make I break am down more simple for you? 😊`,`Yeah, I dey! So for ${aiLastTopic}, the main thing be say... you want example?`]); return `Yeah I dey here 😊 What you want make we talk about? Data, deposit, or anything else?`; }
+  if(low.includes('thank') || low==='thanks' || low.includes('tnx')) return pick([`You are welcome, ${firstName}! 🙏 Anytime you need me, I dey here.`,`No wahala at all! 😊 That be why I dey here. You go buy something today?`]);
+  if(low.match(/^(hi|hello|hey|yo|sup|wassup|good morning|good afternoon|good evening|how far)/)){ let g = getGreeting(); return pick([`${g} ${firstName}! 😊 How you dey? I hope your day dey go well. What you wan do today - buy data or you get question?`,`Heyyy ${firstName}! 👋 I dey, I dey! You come buy data anaa you just wan chat? I fit do both 😄`]); }
+  if(low.includes('how are you') || low.includes('how you dey') || low.includes('how is it')){ return pick([`I dey fine paa, thank you for asking! 😊 My day dey go well - I dey help people buy data fast fast. How about you?`,`Chale, I dey o! 😄 Alive and kicking. How you sef?`]); }
+  if(low.includes('who are you') || low.includes('your name') || low.includes('what are you')){ return `My name be Falcon 🦅 - I be the AI for Falcon X. I no be robot wey dey talk anyhow, I be like your friend wey sabi everything about data, money, and plenty other things. I fit help you buy data, check your balance (GH₵${bal.toFixed(2)} right now), explain anything, even tell joke! Try me 😄`; }
+  if(low.includes('joke') || low.includes('funny') || low.includes('make me laugh')){ let jokes=[`Okay listen this one 😂: Why did the phone go to therapy? Because e get too many unresolved *connections*! 😭`,`Chale, why MTN no dey play hide and seek? Because network always dey find you! 📶😂`,`What do you call a fish without eyes? A fsh! 😭😭`]; return pick(jokes)+` Want another one?`; }
+  if(low.includes('love') || low.includes('girlfriend') || low.includes('boyfriend') || low.includes('crush')){ return `Aww, love matter? 😏 Okay make I be honest with you like friend: Talk to the person, no dey fear. Life too short. But if e be data matter, I fit help you buy data make you call am! 😂 Tell me, wetin dey happen?`; }
+  if(low.includes('sad') || low.includes('depress') || low.includes('tired') || low.includes('stressed') || low.includes('lonely')){ return `Hey, I hear you. 🫂 E be normal to feel like that sometimes. You no dey alone. Take small breath, drink water, rest small. If e be money or data wahala, I fit help you sort am. You want make we talk about wetin dey stress you? I dey listen.`; }
+  if(low.includes('taking too long')||low.includes('too long')||low.includes('delay')||low.includes('not delivered')||low.includes('not received')||low.includes('still processing')||low.includes('where is my order')||low.includes('my order')){ aiLastTopic='your order delay'; if(lastOrder) return `Aww sorry about that, ${firstName} 😔 I see your order "${lastOrder.text}" - status be ${lastOrder.status} since ${lastOrder.time}. Make I report am to Admin now so dem go check am sharp? Tap the red Report button below.`; return `Sorry o, I understand the frustration 😔. If your order dey still PROCESSING, e fit be network delay. Make I report am to Admin for you now - tap Report below.`; }
+  if(low.includes('balance') || low.includes('my money')){ return `Your balance right now be GH₵${bal.toFixed(2)}, ${firstName} 😊 ${bal < 5 ? `E be small o, you for deposit small make you fit buy data. Deposit to Telecel 0506488726, with proof image.` : `You fit buy data now! Which network you want - MTN, Telecel?`}`; }
+  if(low.includes('buy') || low.includes('how to buy') || low.includes('purchase')){ aiLastTopic='how to buy data'; return `Buying be very easy: 👇<br>1. Deposit first to <b>Telecel 0506488726</b> (Amponsah Derrick) + upload proof<br>2. Wait 30 secs, your balance go show<br>3. Tap MTN / Telecel, tap bundle<br>4. Type number, tap Buy Now ⚡<br>Done! You want make I show you MTN prices?`; }
+  if(low.includes('deposit') || low.includes('how to pay') || low.includes('pay')){ aiLastTopic='deposit'; return `For deposit: Send money to <b>Telecel 0506488726 - Amponsah Derrick</b>. Then type amount + Transaction ID + <b>UPLOAD receipt photo - without proof your deposit go FAIL</b>. After 30 secs, e go credit automatically.`; }
+  if(low.includes('proof') || low.includes('receipt') || low.includes('screenshot')){ return `Yes! Proof be screenshot / photo of your Telecel receipt after you send money. You MUST upload am, else deposit go show FAILED. You get your receipt?`; }
+  if(low.includes('price') || low.includes('cost') || low.includes('how much is')){ aiLastTopic='prices'; return `For prices: MTN 1GB be GH₵${prices.MTN[0]?.p||4.5}, 5GB be GH₵${prices.MTN[4]?.p||20}. Telecel 5GB be GH₵${prices.Telecel[0]?.p||21}. Which network and how many GB you want? I go tell you exact price.`; }
+  if(low.includes('report') || low.includes('complain')){ return `No wahala, I go help you report am. Tap red <b>Report This Order</b> button, or go to Orders and tap 🚨 Report next to order. Admin go see am instantly.`; }
+  if(low.includes('time')){ return `Time now be ${new Date().toLocaleTimeString()}, ${firstName} ⏰. You dey do late night browsing anaa? 😄`; }
+  if(low.includes('date') || low.includes('today')){ return `Today be ${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}. Nice day to buy data, no? 😊`; }
+  if(low.includes('weather')){ return `For Accra, e dey usually hot and sunny ☀️ - around 28-32°C. Check your weather app for live update. You dey go out today?`; }
+  if(low.includes('football') || low.includes('soccer') || low.includes('black stars')){ return `Ah, football! ⚽ You be football fan? Which team you support? Me, I support Falcon X team - we dey win every day for data 😂. Tell me which match you dey ask about.`; }
+  if(low.includes('music') || low.includes('song') || low.includes('sarkodie')){ return `Music! 🎵 Ghana music be fire - Sarkodie, Stonebwoy, Shatta Wale, King Promise... Which artist you dey feel right now?`; }
+  if(low.includes('bored') || low.includes('what to do')){ return `Bored? 😄 Make we cure am! 1) Buy data and watch TikTok, 2) Make I tell you joke, 3) Ask me anything like "Who is Elon Musk?" I go explain am like friend. Which one?`; }
+  let mm=q.match(/^[\d\s\+\-\*\/\.\(\)xX\%]+$/); if(mm && /[\+\-\*\/\%]/.test(q)){ try{ let e=q.replace(/x/g,'*').replace(/X/g,'*'); let ans=Function('return '+e)(); return `That one be easy 😊 ${q} = <b>${ans}</b>. Bring another one!`; }catch(e){} }
+  if(low.includes('meaning') || low.includes('define') || low.includes('what is') || low.includes('who is') || low.includes('why') || low.includes('how does') || low.includes('explainHere is the continuation from where it stopped — paste this **at the end** to replace the cut-off part, just before `</script></body></html>`:
+
+```js
   if(low.includes('meaning') || low.includes('define') || low.includes('what is') || low.includes('who is') || low.includes('why') || low.includes('how does') || low.includes('explain') || low.includes('tell me about')){
     aiLastTopic=q;
-    // Try Wikipedia first
     try{
       let search = q.replace(/^(who is|what is|whats|what's|define|meaning of|tell me about|explain|why|how does)\s*/i,'').trim();
       if(search){
         let r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(search));
         let d=await r.json();
-        if(d && d.extract){
-          let human = pick([`Okay, make I explain am like friend: `,`Good question! Make I break am down: `,`Ah, I sabi this one! Listen: `]);
-          return human + d.extract.slice(0,600) + `<br><br>Want make I explain am more simple, or you want another example? 😊`;
-        }
+        if(d && d.extract) return `Okay, make I explain am like friend: ` + d.extract.slice(0,600) + `<br><br>Want make I explain am more simple? 😊`;
       }
     }catch(e){}
-    // Try DuckDuckGo
     try{
       let r2=await fetch('https://api.duckduckgo.com/?q='+encodeURIComponent(q)+'&format=json&no_html=1&skip_disambig=1');
       let d2=await r2.json();
-      if(d2 && d2.AbstractText) return `Okay so: ${d2.AbstractText.slice(0,600)}<br><br>Make sense? I fit explain am different way if you want.`;
-      if(d2 && d2.RelatedTopics && d2.RelatedTopics[0] && d2.RelatedTopics[0].Text) return `Hmm, I found this: ${d2.RelatedTopics[0].Text.slice(0,500)} - want make I search more?`;
+      if(d2 && d2.AbstractText) return `Okay so: ${d2.AbstractText.slice(0,600)}<br><br>Make sense?`;
     }catch(e){}
-    return `Hmm, that be interesting question o 🤔 - "${q}". Honestly, I wan give you correct answer, not lie. Make I think... For that one, e depend small. Can you tell me small more detail? Like, you mean for Falcon X or for general life? I go explain am well.`;
+    return `Hmm, "${q}" - interesting o 🤔 Tell me small more detail, you mean for Falcon X or for general life? I go explain am well.`;
   }
-  // General knowledge - try Wikipedia for ANY topic
   if(q.length>3){
     aiLastTopic=q;
     try{
       let r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q.replace(/^(who is|what is)\s*/i,'')));
       let d=await r.json();
-      if(d && d.extract){
-        return pick([`Okay I check am for you: `,`I sabi! Listen: `,`Make I tell you like friend: `]) + d.extract.slice(0,600) + `<br><br>You want make I go deeper?`;
-      }
-    }catch(e){}
-    try{
-      let r2=await fetch('https://api.duckduckgo.com/?q='+encodeURIComponent(q)+'&format=json&no_html=1');
-      let d2=await r2.json();
-      if(d2 && d2.AbstractText) return `I find this for you: ${d2.AbstractText.slice(0,600)}<br><br>That help?`;
+      if(d && d.extract) return `I check am for you: ` + d.extract.slice(0,600) + `<br><br>You want make I go deeper?`;
     }catch(e){}
   }
-  // Fallback - human, not robot
-  let fallbacks=[
-    `Hmm, "${q}" - that be deep o 😄. I dey think about am like human... My honest answer: I no wan lie give you, so make you give me small more context and I go answer am well. You mean for data, or for life generally?`,
-    `Chale, you catch me there! 😅 "${q}" - I get idea, but I wan make sure I answer am correct. Tell me small more - wetin you dey try do with am? I go help you.`,
-    `Interesting! 🤔 I like how you dey think. For "${q}", e get different sides. Which side you wan hear - the simple explanation or the full details?`,
-    `Okay, make I be real with you, ${firstName} - I dey learn every day like human. For "${q}", I go give you my best: If e be Falcon X matter, deposit to 0506488726 with proof, buy data sharp. If e be general question, ask am different way small and I go try again. We dey together! 😊`
-  ];
-  return pick(fallbacks);
+  return pick([
+    `Hmm, "${q}" - that be deep o 😄. Give me small more context and I go answer am well. You mean for data, or for life generally?`,
+    `Chale, you catch me there! 😅 Tell me small more - wetin you dey try do with am? I go help you.`,
+    `Interesting! 🤔 For "${q}", e get different sides. Which side you wan hear - simple or full details?`
+  ]);
 }
-let dragEl=document.getElementById('aiFloat'),isDrag=false,sx,sy,sl,st;function sd(e){isDrag=true;let t=e.touches?e.touches[0]:e;sx=t.clientX;sy=t.clientY;sl=dragEl.offsetLeft;st=dragEl.offsetTop;}function md(e){if(!isDrag) return;let t=e.touches?e.touches[0]:e;dragEl.style.left=(sl+t.clientX-sx)+'px';dragEl.style.top=(st+t.clientY-sy)+'px';dragEl.style.right='auto';dragEl.style.bottom='auto';}function ed(){isDrag=false;}dragEl.addEventListener('mousedown',sd);document.addEventListener('mousemove',md);document.addEventListener('mouseup',ed);dragEl.addEventListener('touchstart',sd,{passive:true});document.addEventListener('touchmove',md,{passive:true});document.addEventListener('touchend',ed);document.getElementById('aiAvatar').addEventListener('click',()=>{if(!isDrag) openAI();});
+let dragEl=document.getElementById('aiFloat'),isDrag=false,sx,sy,sl,st;
+function sd(e){isDrag=true;let t=e.touches?e.touches[0]:e;sx=t.clientX;sy=t.clientY;sl=dragEl.offsetLeft;st=dragEl.offsetTop;}
+function md(e){if(!isDrag) return;let t=e.touches?e.touches[0]:e;dragEl.style.left=(sl+t.clientX-sx)+'px';dragEl.style.top=(st+t.clientY-sy)+'px';dragEl.style.right='auto';dragEl.style.bottom='auto';}
+function ed(){isDrag=false;}
+dragEl.addEventListener('mousedown',sd);document.addEventListener('mousemove',md);document.addEventListener('mouseup',ed);
+dragEl.addEventListener('touchstart',sd,{passive:true});document.addEventListener('touchmove',md,{passive:true});document.addEventListener('touchend',ed);
+document.getElementById('aiAvatar').addEventListener('click',()=>{if(!isDrag) openAI();});
 document.getElementById('buyModal').addEventListener('click',function(e){if(e.target===this) closeBuyModal();});
 document.getElementById('buyModalNumber').addEventListener('keydown',function(e){if(e.key==='Enter'){ e.preventDefault(); confirmBuyFromPopup(); }});
 document.getElementById('proofFile').addEventListener('change',function(e){ let s=document.getElementById('proofStatus'); if(e.target.files.length>0){ if(s){ s.innerText='✅ Proof selected: '+e.target.files[0].name; s.style.color='#00ff9d'; } } else { if(s){ s.innerText='❌ No proof selected yet'; s.style.color='#fbbf24'; } } });
@@ -474,7 +456,10 @@ document.getElementById('buyNowBtn').addEventListener('click',function(e){ e.pre
 document.addEventListener('focusin',function(e){if(e.target.tagName==='INPUT'){isTyping=true;}});
 document.addEventListener('focusout',function(e){setTimeout(()=>{if(document.activeElement.tagName!=='INPUT') isTyping=false;},300);});
 document.getElementById('aiInput').addEventListener('keydown',function(e){if(e.key==='Enter') aiSend();});
-updateNotifUI(); updateLiveFeed(); checkAutoCredits();
+updateNotifUI(); updateLiveFeed(); renderReviews(); checkAutoCredits();
+// SOCIAL PROOF EVERY 3 SECONDS
+setTimeout(showSocialProof, 2000);
+setInterval(()=>{ showSocialProof(); updateLiveFeed(); renderReviews(); }, 3000);
 setInterval(()=>{document.getElementById('clock').innerText=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); updateGreetings(currentUser);},1000);
 setInterval(()=>{updateLiveFeed(); if(currentUser) updateUI();},3000);
 setInterval(()=>{checkAutoCredits(); loadCloud(); checkNewDeposits(); checkAutoCredits();},5000);
