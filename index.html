@@ -144,287 +144,139 @@ setInterval(()=>{updateLiveFeed();if(currentUser)updateUI()},3000);
 setInterval(()=>{checkAutoCredits();checkNewDeposits()},3000);
 setInterval(()=>{loadCloud();checkNewDeposits()},4000);
 setInterval(()=>{if(currentUser){trackOnline('Still online');loadCloud()}},30000);
-</script> <!-- FALCONX FRUIT CIRCLE JACKPOT V2 - ALIVE + SONG + KEYS + CIRCLE -->
-<style>
-.jackCircleWrap{background:radial-gradient(circle,#1a1a2e,#000);border:3px solid #f59e0b;border-radius:24px;padding:16px;text-align:center;color:#fff;position:relative;overflow:hidden}
-.jackCircleWrap h2{color:#fbbf24;text-shadow:0 0 15px #f59e0b}
-.circleStage{width:300px;height:300px;margin:14px auto;position:relative}
-.fruitBox{position:absolute;width:58px;height:58px;background:#fff;border:3px solid #e5e7eb;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;transition:.12s;z-index:2}
-.fruitBox small{font-size:9px;color:#111;font-weight:800}
-.fruitBox.glowing{border-color:#f59e0b!important;background:#fde68a!important;box-shadow:0 0 25px #f59e0b,0 0 50px #ff0;transform:scale(1.25)!important;z-index:5}
-.fruitBox.winBox{animation:bounceWin .5s infinite}
-@keyframes bounceWin{0%,100%{transform:scale(1.25)}50%{transform:scale(1.45)}}
-.centerSpin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#f59e0b,#dc2626);border:4px solid #fff;color:#fff;font-weight:900;font-size:18px;box-shadow:0 0 30px #f59e0b;z-index:3;cursor:pointer}
-.centerSpin:disabled{opacity:.6}
-.keysPanel{background:#fff;color:#111;border-radius:16px;padding:10px;margin-top:10px;text-align:left}
-.keyRow{display:flex;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid #eee}
-.keyRow .kBtn{background:#111827;color:#fff;border:none;width:34px;height:34px;border-radius:10px;font-weight:900;font-size:18px}
-.keyRow .kBtn.plus{background:#f59e0b}
-.keyBadge{background:#111827;color:#fff;padding:3px 8px;border-radius:8px;font-size:11px;font-weight:800;min-width:28px;text-align:center}
-.jackPotPot{background:#fef3c7;border:2px dashed #f59e0b;border-radius:12px;padding:8px;margin:8px 0;color:#111}
-.winPop2{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:300;padding:20px}
-.winPop2.show{display:flex}
-.winBox2{background:#fff;border:5px solid #f59e0b;border-radius:24px;padding:24px;text-align:center;max-width:360px;width:100%;box-shadow:0 0 50px #f59e0b;animation:pop2 .4s}
-@keyframes pop2{0%{transform:scale(.6) rotate(-5deg)}100%{transform:scale(1)}}
-.confetti{position:fixed;top:-10px;font-size:22px;animation:fall linear forwards;z-index:400;pointer-events:none}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-</style>
+</script> <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>FalconX Jackpot 🎰</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%;touch-action:manipulation}body{background:#0b0b14;color:#111827;min-height:100vh;touch-action:manipulation;overflow-x:hidden}button,input,select{touch-action:manipulation;user-select:none;-webkit-user-select:none}input,select{font-size:16px!important}
+.wrap{padding:6px;max-width:430px;margin:auto}header{padding:6px 8px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #e5e7eb}.logo{font-weight:900;font-size:17px}.logo span{color:#dc2626}input,select{width:100%;padding:10px;border-radius:10px;border:1px solid #d1d5db;background:#f9fafb;outline:none;margin:4px 0}button{cursor:pointer}.btn{background:#111827;border:none;color:#fff;padding:10px;border-radius:12px;font-weight:800;width:100%;margin-top:6px;font-size:13px}.btn2{background:#fff;border:1px solid #d1d5db;color:#111827;padding:7px;border-radius:10px;width:100%;font-size:12px}.glass{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:8px;margin-top:6px}.hidden{display:none!important}
+@keyframes blinkLive{0%,100%{opacity:1}50%{opacity:.3}}.liveDot{animation:blinkLive 1s infinite}
+@keyframes marquee{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}.ticker{overflow:hidden;white-space:nowrap;background:#f59e0b;color:#111;font-size:10px;font-weight:800;padding:3px 0}.ticker span{display:inline-block;animation:marquee 18s linear infinite}
+@keyframes deductFlash{0%{background:#fee2e2}100%{background:#fff}}.deductFlash{animation:deductFlash .4s}
+.machine{background:radial-gradient(circle,#1a1a2e,#000);border:2px solid #f59e0b;border-radius:18px;padding:7px;text-align:center;color:#fff;box-shadow:0 0 18px rgba(245,158,11,.35)}
+.machine h2{color:#fbbf24;text-shadow:0 0 10px #f59e0b;font-size:14px}
+.topBoxes{display:flex;gap:6px;margin:5px 0}
+.topBox{flex:1;background:#fff;color:#111;border-radius:10px;padding:5px 4px;position:relative;overflow:hidden}
+.topBox.winBox{border:2px solid #22c55e;animation:glowGreen 1.5s infinite}
+.topBox.accBox{border:2px solid #f59e0b;animation:glowGold 1.5s infinite}
+@keyframes glowGreen{0%,100%{box-shadow:0 0 4px #22c55e}50%{box-shadow:0 0 14px #22c55e,0 0 20px #22c55e}}
+@keyframes glowGold{0%,100%{box-shadow:0 0 4px #f59e0b}50%{box-shadow:0 0 14px #f59e0b,0 0 20px #fbbf24}}
+.topBox small{font-size:9px;color:#6b7280;font-weight:700}
+.topBox b{font-size:15px;display:block;line-height:1.1}
+.circleStage{width:208px;height:208px;margin:5px auto;position:relative}.fruitBox{position:absolute;width:42px;height:42px;background:#fff;border:2px solid #e5e7eb;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;transition:.12s;z-index:2}.fruitBox small{font-size:7px;color:#111;font-weight:800;line-height:1}.fruitBox.glowing{border-color:#f59e0b!important;background:#fde68a!important;box-shadow:0 0 16px #f59e0b;transform:scale(1.22)!important;z-index:5}.fruitBox.idleGlow{border-color:#22c55e!important;background:#dcfce7!important;box-shadow:0 0 12px #22c55e;transform:scale(1.12)}
+.centerSpin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#f59e0b,#dc2626);border:3px solid #fff;color:#fff;font-weight:900;font-size:12px;box-shadow:0 0 18px #f59e0b;z-index:3;line-height:1.1}
+.ledBar{background:#111;border:2px solid #333;border-radius:10px;padding:4px 3px;margin:4px 0;display:flex;justify-content:space-between;gap:2px}.ledItem{flex:1;text-align:center;padding:2px 0;border-radius:6px;transition:.2s}.ledItem .ledDot{width:9px;height:9px;border-radius:3px;background:#333;margin:2px auto}.ledItem.on{background:#2a0a0a}.ledItem.on .ledDot{background:#ff2222;box-shadow:0 0 8px #ff2222,0 0 12px #ff0000;animation:ledBlink .5s infinite}@keyframes ledBlink{0%,100%{opacity:1}50%{opacity:.4}}.ledItem .ledCount{font-size:10px;font-weight:900;color:#fff;background:#dc2626;border-radius:6px;padding:1px 3px;display:inline-block;min-width:17px}.ledItem.off .ledCount{background:#333;color:#888}
+.keysBox{background:#fff;border:2px solid #111827;border-radius:16px;padding:7px;margin-top:6px}
+.keysBox h3{font-size:14px;text-align:center}
+.keysGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:5px}.keyCard{background:#fff;border:1.5px solid #e5e7eb;border-radius:10px;padding:3px 1px;text-align:center;min-height:58px}.keyCard.hasBet{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 6px rgba(245,158,11,.5)}.clickKey{width:36px;height:36px;border-radius:9px;background:#fff;border:2px solid #111827;cursor:pointer;font-size:19px;position:relative;box-shadow:0 2px 0 #111827;margin:2px 0}.clickKey:active{transform:translateY(2px);box-shadow:0 0 0 #111827;background:#fef3c7}.qtyBadge{position:absolute;top:-5px;right:-5px;background:#dc2626;color:#fff;font-size:9px;font-weight:900;padding:1px 4px;border-radius:10px;min-width:16px}
+.winPop{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:300;padding:16px}.winPop.show{display:flex}.winBox{background:#fff;border:4px solid #f59e0b;border-radius:18px;padding:16px;text-align:center;max-width:330px;width:100%}.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:200;padding:12px}.modal.show{display:flex}.confetti{position:fixed;top:-10px;font-size:18px;animation:fall linear forwards;z-index:400;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}.adminBox{background:#fff;border:2px solid #f59e0b;border-radius:12px;padding:10px;margin-top:8px}.adminFruitRow{display:flex;align-items:center;gap:5px;padding:5px 0;border-bottom:1px solid #eee;font-size:13px}.adminFruitRow input{width:80px!important;margin:0!important;padding:7px!important}.adminCtrl{background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:10px;margin:8px 0}.adminCtrl label{font-size:12px;font-weight:800;display:block;margin-top:8px}
+</style></head><body>
+<header><div class="logo">FALCON <span>X</span> 🦅</div><div style="font-size:10px"><span class="liveDot" style="color:#22c55e">●</span> LIVE <span id="onlineCount" style="background:#22c55e;color:#fff;padding:1px 6px;border-radius:10px">128</span> <button onclick="logout()" style="background:#ff4757;border:none;color:#fff;padding:4px 7px;border-radius:7px;margin-left:3px;font-size:10px">Logout</button></div></header>
+<div class="ticker"><span>🔥 FalconX Jackpot Only - Login with your FalconX Account! • Tap key = Money comot wallet instantly! 🔥</span></div>
 
-<div id="jackpotPage2" class="hidden">
-<button class="btn2" onclick="showPage('home')">← Back</button>
-<div class="jackCircleWrap">
-  <h2>🎰 FALCONX FRUIT JACKPOT 🎰</h2>
-  <p style="font-size:11px;color:#fbbf24">18+ • Play Responsibly • Each Unit = 10 Pesewas</p>
-  <div class="jackPotPot"><span>💰 JACKPOT POT:</span> <b style="font-size:22px;color:#dc2626">GH₵ <span id="potAmt">12,450</span></b> <span style="font-size:11px">• Live • Growing</span></div>
-  <div style="display:flex;justify-content:space-between;font-size:13px"><span>Balance: <b>GH₵ <span id="jackBal2">0.00</span></b></span><span>Total Bet: <b style="color:#fbbf24">GH₵ <span id="totalBet2">0.00</span></b></span></div>
+<!-- JACKPOT LOGIN ONLY - NO CREATE ACCOUNT -->
+<div id="auth" class="wrap"><div class="glass" style="text-align:center"><div style="font-size:36px">🦅</div><h1 style="font-size:22px">FALCON<span style="color:#dc2626">X</span> JACKPOT</h1><p style="font-size:11px;color:#6b7280">Jackpot Side Only • 18+ • <span style="color:#22c55e">● 128 Playing</span></p><p style="font-size:11px;background:#fef3c7;padding:6px;border-radius:8px">💡 Login with your <b>FalconX Account</b><br>No account? Go FalconX App go create am there.</p>
+<div style="margin-top:10px"><input id="regName" placeholder="Your FalconX Full Name"><input id="regPin" placeholder="FalconX 4-Digit Code" maxlength="4" inputmode="numeric"><button class="btn" onclick="loginUser()">Login to Jackpot →</button></div>
+<button class="btn2" style="margin-top:8px" onclick="openAdminAuth()">🔐 Admin Login</button></div></div>
 
-  <!-- CIRCLE -->
-  <div class="circleStage" id="circleStage">
-    <button class="centerSpin" id="spinBtn2" onclick="spinCircle()">🎰<br>SPIN</button>
-  </div>
-  <p style="font-size:11px;color:#aaa">Light go run round circle • Where e stop, na winner be that</p>
+<div id="adminAuth" class="wrap hidden"><div class="glass" style="text-align:center"><h1>🔐 ADMIN</h1><input id="adminPass" type="password" placeholder="Admin Code - 1234"><button class="btn" onclick="adminLogin()">Enter Admin</button><button class="btn2" onclick="backToAuth()">← Back</button></div></div>
 
-  <!-- KEYS -->
-  <div class="keysPanel">
-    <b>🎹 LOAD YOUR KEYS - Each Press = 1 Unit (GH₵0.10) • Press + many times to load many</b>
-    <p style="font-size:11px;color:#6b7280">You fit load all 10 keys! Keyboard: Press 1-9,0 to add to that fruit</p>
-    <div id="keysList"></div>
-    <div style="display:flex;gap:6px;margin-top:8px"><button class="btn2" onclick="clearAllKeys()">🗑️ Clear Keys</button><button class="btn2" onclick="loadMaxKeys()">🔥 Load MAX All (10 each)</button></div>
-    <button style="background:linear-gradient(90deg,#f59e0b,#dc2626);color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;width:100%;margin-top:10px;font-size:16px" onclick="spinCircle()">🎰 SPIN NOW - GH₵ <span id="spinTotal2">0.00</span></button>
-    <div style="display:flex;gap:6px;margin-top:8px"><button class="btn2" onclick="openTransferModal()">🔁 Transfer</button><button class="btn2" onclick="openWithdrawModal()">💸 Withdraw</button></div>
-    <div id="jackHist2" style="margin-top:10px;font-size:12px"></div>
-  </div>
+<div id="main" class="wrap hidden">
+<div class="glass" style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:#111827;color:#fff" id="walletBar"><div><small style="font-size:10px;color:#fbbf24">🦅 FALCONX ACCOUNT • <b id="userName"></b></small><br><b style="font-size:17px">GH₵ <span id="bal">0.00</span></b> <span id="deductMsg" style="font-size:11px;color:#fca5a5;font-weight:800"></span><br><small style="font-size:9px;color:#aaa">Real wallet - Deposit to play</small></div><div style="display:flex;flex-direction:column;gap:4px"><button class="btn2" style="width:auto;padding:6px 10px;font-size:11px;background:#059669;color:#fff;border:none;font-weight:800" onclick="openDeposit()">+ Deposit</button><button class="btn2" style="width:auto;padding:6px 8px;font-size:11px" onclick="openWithdraw()">💸 Withdraw</button><button class="btn2" style="width:auto;padding:6px 8px;font-size:11px" onclick="openTransfer()">🔁 Transfer</button></div></div>
+
+<div class="machine"><h2>🎰 FALCONX FRUIT JACKPOT 🎰</h2>
+<div class="topBoxes">
+<div class="topBox winBox"><small>🏆 WINNING MONEY</small><b style="color:#059669">GH₵ <span id="winMoney">0.00</span></b><button onclick="transferWinnings()" style="background:#059669;color:#fff;border:none;padding:4px 6px;border-radius:7px;font-weight:800;font-size:10px;width:100%;margin-top:2px">Transfer → Account</button></div>
+<div class="topBox accBox"><small>💰 AMOUNT IN ACCOUNT</small><b>GH₵ <span id="jackBal">0.00</span></b><small id="lastWin" style="font-size:9px">Last Win: GH₵0.00 • <span class="liveDot" style="color:#22c55e">● LIVE</span></small></div>
 </div>
-<div class="glass" style="padding:12px;margin-top:10px"><b>🏆 Payout - Per 10 Pesewas Unit</b><p style="font-size:12px;line-height:1.7">🍒 Cherry 0.10x • 🍋 Lemon 0.20x • 🍊 Orange 0.30x • 🍇 Grape 0.50x • 🍉 Watermelon 0.80x<br>🍓 Strawberry 1x • 🥭 Mango 1.5x • 🍍 Pineapple 2x • 🍎 Apple 3x • 🍌 Banana 5x<br><i>Example: Load Banana 20 units = GH₵2.00. If Banana win, you get GH₵2.00 x 5 = GH₵10.00 + your GH₵2.00 back = GH₵12.00</i></p></div>
+<div style="font-size:10px;color:#fbbf24">POT: GH₵ <span id="potAmt">12,450</span> • <span id="jackModeLabel">NORMAL</span> • Locked: GH₵ <span id="totalBet">0.00</span> <span style="color:#fca5a5">(Deducted)</span></div>
+<div class="circleStage" id="circleStage"><button class="centerSpin" id="spinBtn" onclick="spin()">🎰<br>SPIN</button></div>
+<div style="font-size:10px;color:#fbbf24">🔴 LED - TAP KEY, LIGHT GO ON - MONEY COMOT WALLET</div>
+<div class="ledBar" id="ledBar"></div>
 </div>
 
-<div id="winPop2" class="winPop2"><div class="winBox2"><div id="winEmoji2" style="font-size:64px">🎉</div><h2 id="winTitle2" style="color:#059669">WOW YOU WON!</h2><p id="winText2" style="font-size:20px;font-weight:900"></p><p id="winSub2" style="font-size:13px;color:#6b7280"></p><button style="background:#111827;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:800;width:100%;margin-top:10px" onclick="closeWinPop2()">Play Again →</button></div></div>
+<div class="keysBox"><h3>🎹 KEYS - TAP = GH₵0.10 COMOT WALLET</h3><p style="font-size:10px;color:#6b7280;text-align:center">Tap key = -GH₵0.10 instantly • 5 Up, 5 Down</p>
+<div class="keysGrid" id="keysList"></div>
+<div style="display:flex;gap:5px;margin-top:6px"><button class="btn2" onclick="clearKeys()">🗑️ Clear - Refund</button><button class="btn2" onclick="loadMax()">🔥 MAX All</button><button style="background:linear-gradient(90deg,#f59e0b,#dc2626);color:#fff;border:none;padding:7px;border-radius:10px;font-weight:900;flex:2;font-size:13px" onclick="spin()">🎰 SPIN - Locked GH₵ <span id="spinTotal">0.00</span></button></div><div id="hist" style="margin-top:5px;font-size:11px"></div>
+</div>
+
+<div style="text-align:center;margin-top:6px"><button onclick="document.getElementById('extraInfo').style.display=document.getElementById('extraInfo').style.display==='none'?'block':'none';buildPayout();updateUI()" style="background:transparent;border:none;color:#fff;font-size:11px">▼ Show Payout & Withdrawals ▼</button><div id="extraInfo" style="display:none"><div id="payoutList" style="color:#fff;font-size:11px"></div><div id="myWd" style="color:#fff;font-size:11px"></div></div></div>
+</div>
+
+<div id="adminMain" class="wrap hidden">
+<h2>👑 Admin - FalconX Jackpot Control</h2>
+<div style="background:#111827;color:#fff;border-radius:12px;padding:10px;font-size:12px">Total in all FalconX wallets: <b>GH₵ <span id="totalWallets">0.00</span></b> • Total Won Today: <b>GH₵ <span id="wonToday">0.00</span></b> • Total Deposits Pending: <b><span id="pendingDep">0</span></b></div>
+<div class="adminCtrl"><h3 style="font-size:16px">🎛️ ADMIN - CONTROL WINNING BIG / SMALL MONEY</h3>
+<label>🎚️ WIN SIZE MODE - How big customer go win?</label><select id="winSize" onchange="setWinSize(this.value)"><option value="small">💰 SMALL - Customer win small small (GH₵0.50 - GH₵5)</option><option value="normal">⚖️ NORMAL - Balanced (GH₵1 - GH₵20)</option><option value="big">🔥 BIG - Customer win big (GH₵10 - GH₵100)</option><option value="jackpot">💎 JACKPOT - Big big win (GH₵50 - GH₵500)</option></select>
+<label>🎯 WIN CHANCE - How often customer go win? (<span id="chanceLabel">50</span>%)</label><input id="winChance" type="range" min="5" max="90" value="50" oninput="document.getElementById('chanceLabel').innerText=this.value;setWinChance(this.value)"><div style="display:flex;justify-content:space-between;font-size:10px"><span>5% - House win more</span><span>90% - Customer win more</span></div>
+<label>💰 SMALL WIN CAP - Max small win</label><input id="smallCap" type="number" value="20" onchange="setSmallCap(this.value)"><label>💎 BIG WIN CAP - Max big win</label><input id="bigCap" type="number" value="500" onchange="setBigCap(this.value)">
+<div style="display:flex;gap:6px;margin-top:8px"><button onclick="presetSmall()" style="flex:1;background:#059669;color:#fff;border:none;padding:9px;border-radius:9px;font-weight:800">💰 SET SMALL MODE<br><small>Chance 30% • Cap GH₵20</small></button><button onclick="presetBig()" style="flex:1;background:#dc2626;color:#fff;border:none;padding:9px;border-radius:9px;font-weight:800">🔥 SET BIG MODE<br><small>Chance 60% • Cap GH₵500</small></button></div>
+<p style="font-size:11px;margin-top:6px">Current: <b id="currentWinSetting">NORMAL • Chance 50% • Small Cap GH₵20 • Big Cap GH₵500</b></p>
+</div>
+<div class="adminBox"><h3>🎛️ JACKPOT ON/OFF + FORCE WINNER</h3><label><b>Jackpot ON/OFF</b></label><select id="jackEnabled" onchange="setEnabled(this.value)"><option value="on">✅ ON</option><option value="off">🚫 OFF</option></select><label><b>Winning Mode</b></label><select id="jackMode" onchange="setMode(this.value)"><option value="random">🎲 RANDOM - Fair by Chance</option><option value="force">🎯 FORCE NEXT WINNER</option></select><label><b>Force Next Winner</b></label><select id="jackForce" onchange="setForce(this.value)"><option value="-1">-- Choose --</option></select><p style="font-size:12px">Daily Limit (Max to pay today): <input id="maxWin" type="number" value="500" style="width:90px!important;display:inline-block"> <button onclick="saveMax()" style="background:#111827;color:#fff;border:none;padding:7px 11px;border-radius:8px">Save</button></p><button onclick="resetWon()" style="background:#dc2626;color:#fff;border:none;padding:10px;border-radius:10px;width:100%">🔄 Reset Won Today</button>
+<div id="adminFruitPrices"></div></div>
+<div class="glass"><b>💰 Deposit Requests (FalconX Top-Up)</b><div id="adminDep" style="font-size:12px"></div></div>
+<div class="glass"><b>💸 Withdrawal Requests</b><div id="adminWd" style="font-size:12px"></div></div>
+<div class="glass"><b>👥 FalconX Users</b><div id="adminUsers" style="font-size:12px"></div></div>
+<button class="btn2" style="background:#ff4757;color:#fff" onclick="logout()">Logout Admin</button>
+</div>
+
+<div id="winPop" class="winPop"><div class="winBox"><div id="winEmoji" style="font-size:50px">🎉</div><h2 id="winTitle" style="font-size:20px">WOW YOU WON!</h2><p id="winText" style="font-size:18px;font-weight:900"></p><p id="winSub" style="font-size:11px;color:#6b7280"></p><button class="btn" style="background:#059669" onclick="transferWinningsFromPopup()">💰 Transfer Winning To Account →</button><button class="btn" onclick="closeWin()">Play Again →</button></div></div>
+<div id="depModal" class="modal"><div class="glass" style="max-width:340px;width:100%;text-align:center"><h3>💰 Deposit to FalconX Account</h3><p style="font-size:11px">Send MoMo to <b>055-XXX-XXXX</b> then enter amount below. Admin go approve.</p><input id="depAmt" type="number" placeholder="Amount - e.g. 50"><input id="depNum" placeholder="Your MoMo Number"><button class="btn" style="background:#059669" onclick="doDeposit()">Request Deposit</button><button class="btn2" onclick="closeModal('depModal')">Cancel</button><div id="depMsg" style="font-size:12px;margin-top:6px"></div></div></div>
+<div id="wdModal" class="modal"><div class="glass" style="max-width:340px;width:100%;text-align:center"><h3>💸 Withdraw</h3><input id="wdAmt" type="number" placeholder="Amount - e.g. 50"><input id="wdNum" placeholder="MoMo Number"><input id="wdName" placeholder="Receiver Name"><button class="btn" style="background:#059669" onclick="doWithdraw()">Request Withdrawal</button><button class="btn2" onclick="closeModal('wdModal')">Cancel</button><div id="wdMsg" style="font-size:12px;margin-top:6px"></div></div></div>
+<div id="trModal" class="modal"><div class="glass" style="max-width:340px;width:100%;text-align:center"><h3>🔁 Transfer</h3><input id="trTo" placeholder="Receiver Name"><input id="trAmt" type="number" placeholder="Amount"><button class="btn" onclick="doTransfer()">Transfer Now</button><button class="btn2" onclick="closeModal('trModal')">Cancel</button></div></div>
 
 <script>
-// --- SOUND ENGINE - No file needed, phone go sing ---
-let AC=null;
-function getAC(){if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); return AC}
-function tone(freq,dur,delay,type,vol){try{let ac=getAC(),t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=freq;o.type=type||'sine';g.gain.setValueAtTime(vol||.25,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.start(t);o.stop(t+dur)}catch(e){}}
-function playSpinSong(){let notes=[523,659,784,1046,784,659,880,1046]; notes.forEach((n,i)=>tone(n,.12,i*.09,'square',.12)); setTimeout(()=>{notes.forEach((n,i)=>tone(n,.1,(i*.08),'triangle',.15))},900)}
-function playWinSong(){[523,659,784,1046,1318,1568,2093].forEach((n,i)=>tone(n,.35,i*.14,'triangle',.3)); setTimeout(()=>{[1046,1318,1568,2093].forEach((n,i)=>tone(n,.4,i*.12,'sine',.25))},1000)}
-function playLossSong(){[400,350,300,200].forEach((n,i)=>tone(n,.4,i*.22,'sawtooth',.15))}
-
-// --- CIRCLE GAME ---
-let FR2=[{e:'🍒',n:'Cherry',m:0.10},{e:'🍋',n:'Lemon',m:0.20},{e:'🍊',n:'Orange',m:0.30},{e:'🍇',n:'Grape',m:0.50},{e:'🍉',n:'Watermelon',m:0.80},{e:'🍓',n:'Strawberry',m:1.00},{e:'🥭',n:'Mango',m:1.50},{e:'🍍',n:'Pineapple',m:2.00},{e:'🍎',n:'Apple',m:3.00},{e:'🍌',n:'Banana',m:5.00}];
-let keyQty={}, spinning2=false, hist2=[], potVal=12450;
-function buildCircle(){
-  let stage=document.getElementById('circleStage');
-  // Remove old boxes
-  stage.querySelectorAll('.fruitBox').forEach(el=>el.remove());
-  FR2.forEach((f,i)=>{
-    let ang=(i*36-90)*Math.PI/180;
-    let x=150+Math.cos(ang)*118-29, y=150+Math.sin(ang)*118-29;
-    let d=document.createElement('div'); d.className='fruitBox'; d.id='cbox-'+i; d.style.left=x+'px'; d.style.top=y+'px';
-    d.innerHTML=`<span>${f.e}</span><small>${f.n} ${f.m}x</small>`;
-    stage.appendChild(d);
-  });
-  buildKeys();
-}
-function buildKeys(){
-  document.getElementById('keysList').innerHTML=FR2.map((f,i)=>{
-    let q=keyQty[i]||0;
-    return `<div class="keyRow"><span style="font-size:22px">${f.e}</span><b style="flex:1">${f.n} <span style="font-size:11px;color:#6b7280">${f.m}x</span></b><span class="keyBadge">KEY ${i===9?0:i+1}</span><button class="kBtn" onclick="addKey(${i},-1)">-</button><b style="min-width:70px;text-align:center">${q} units<br><span style="font-size:11px;color:#dc2626">GH₵ ${(q*0.10).toFixed(2)}</span></b><button class="kBtn plus" onclick="addKey(${i},1)">+</button><button class="kBtn plus" onclick="addKey(${i},5)">+5</button></div>`;
-  }).join('');
-  updateTotals2();
-}
-function addKey(i,delta){
-  if(spinning2) return;
-  keyQty[i]=Math.max(0,Math.min(990,(keyQty[i]||0)+delta));
-  if(keyQty[i]===0) delete keyQty[i];
-  tone(880,.08,0,'sine',.15); // key click sound
-  buildKeys();
-}
-function updateTotals2(){
-  let units=Object.values(keyQty).reduce((a,b)=>a+b,0);
-  let total=units*0.10;
-  document.getElementById('totalBet2').innerText=total.toFixed(2);
-  document.getElementById('spinTotal2').innerText=total.toFixed(2);
-  try{let u=fixUser(currentUser); document.getElementById('jackBal2').innerText=(u?u.balance:0).toFixed(2)}catch(e){}
-}
-function clearAllKeys(){keyQty={}; buildKeys()}
-function loadMaxKeys(){for(let i=0;i<10;i++) keyQty[i]=10; buildKeys(); tone(1046,.2,0,'triangle',.2)}
-function closeWinPop2(){document.getElementById('winPop2').classList.remove('show')}
-function showConfetti(){
-  for(let i=0;i<30;i++){let s=document.createElement('div'); s.className='confetti'; s.innerText=['🎉','🍒','🍌','💰','⭐'][Math.floor(Math.random()*5)]; s.style.left=Math.random()*100+'vw'; s.style.animationDuration=(1+Math.random()*1.5)+'s'; document.body.appendChild(s); setTimeout(()=>s.remove(),2500)}
-}
-function spinCircle(){
-  if(spinning2) return;
-  let units=Object.values(keyQty).reduce((a,b)=>a+b,0);
-  let total=units*0.10;
-  if(units===0) return alert('Load key first! Tap + for any fruit - each press = 10 pesewas');
-  let u=null; try{u=fixUser(currentUser)}catch(e){} if(!u) return alert('Login first'); if(u.balance<total) return alert('Balance low! GH₵'+u.balance.toFixed(2)+' - Need GH₵'+total.toFixed(2));
-  u.balance-=total; potVal+=total; document.getElementById('potAmt').innerText=potVal.toLocaleString();
-  spinning2=true; document.getElementById('spinBtn2').disabled=true;
-  playSpinSong();
-  let winner=Math.floor(Math.random()*10), steps=35+Math.floor(Math.random()*12), cur=0;
-  // Make light land exactly on winner: adjust steps
-  steps = steps + ((winner - (steps%10) + 10)%10);
-  let iv=setInterval(()=>{
-    document.querySelectorAll('.fruitBox').forEach(k=>k.classList.remove('glowing'));
-    let pos=cur%10; let el=document.getElementById('cbox-'+pos); if(el) el.classList.add('glowing');
-    if(cur%4===0) tone(600+pos*50,.06,0,'square',.08);
-    cur++;
-    if(cur>=steps){
-      clearInterval(iv);
-      document.querySelectorAll('.fruitBox').forEach(k=>k.classList.remove('glowing'));
-      let winEl=document.getElementById('cbox-'+winner); winEl.classList.add('glowing','winBox');
-      let f=FR2[winner], qty=keyQty[winner]||0;
-      setTimeout(()=>{
-        winEl.classList.remove('glowing','winBox');
-        if(qty>0){
-          let betAmt=qty*0.10; let winAmt=betAmt*f.m; let back=betAmt+winAmt; u.balance+=back; potVal=Math.max(1000,potVal-winAmt);
-          document.getElementById('potAmt').innerText=potVal.toLocaleString();
-          document.getElementById('winEmoji2').innerText='🎉'; document.getElementById('winTitle2').innerText='WOW YOU WON!'; document.getElementById('winTitle2').style.color='#059669';
-          document.getElementById('winText2').innerText='You Won GH₵'+back.toFixed(2);
-          document.getElementById('winSub2').innerText='Light stopped on '+f.e+' '+f.n+' • You loaded '+qty+' units (GH₵'+betAmt.toFixed(2)+') x '+f.m+' = GH₵'+winAmt.toFixed(2)+' profit + stake back';
-          document.getElementById('winPop2').classList.add('show'); playWinSong(); showConfetti();
-          hist2.unshift('✅ Won GH₵'+back.toFixed(2)+' on '+f.n);
-        } else {
-          document.getElementById('winEmoji2').innerText='😢'; document.getElementById('winTitle2').innerText='You Lost'; document.getElementById('winTitle2').style.color='#dc2626';
-          document.getElementById('winText2').innerText='You Lost GH₵'+total.toFixed(2);
-          document.getElementById('winSub2').innerText='Light stopped on '+f.e+' '+f.n+' - You no load that key. Load am next time!';
-          document.getElementById('winPop2').classList.add('show'); playLossSong();
-          hist2.unshift('❌ Lost GH₵'+total.toFixed(2)+' - Light on '+f.n);
-        }
-        keyQty={}; buildKeys(); updateTotals2(); saveDB(); updateUI(); updateTotals2();
-        document.getElementById('jackHist2').innerHTML=hist2.slice(0,5).map(h=>'<div style="padding:6px;border-bottom:1px solid #eee">'+h+'</div>').join('');
-        try{sendTelegramAlert('🎰 CIRCLE JACKPOT\n'+currentUser+' bet GH₵'+total.toFixed(2)+' - Light: '+f.n+' - '+(qty>0?'WON GH₵'+(qty*0.10+qty*0.10*f.m).toFixed(2):'LOST'))}catch(e){}
-        spinning2=false; document.getElementById('spinBtn2').disabled=false;
-      },700);
-    }
-  },85);
-}
-// Keyboard keys 1-9,0
-document.addEventListener('keydown',function(e){
-  if(document.getElementById('jackpotPage2').classList.contains('hidden')) return;
-  let map={'1':0,'2':1,'3':2,'4':3,'5':4,'6':5,'7':6,'8':7,'9':8,'0':9};
-  if(map[e.key]!==undefined) addKey(map[e.key],1);
-});
-function openJackpot2(){
-  document.getElementById('jackpotPage2').classList.remove('hidden');
-  document.getElementById('page-home').classList.add('hidden');
-  document.getElementById('page-net').classList.add('hidden');
-  document.getElementById('page-deposit').classList.add('hidden');
-  buildCircle(); updateTotals2();
-  // Pot dey grow small small to look alive
-  setInterval(()=>{potVal+=Math.random()*2; document.getElementById('potAmt').innerText=Math.floor(potVal).toLocaleString()},3000);
-}
-let _oldShow2=showPage; showPage=function(p,btn){document.getElementById('jackpotPage2').classList.add('hidden'); return _oldShow2(p,btn);};
-// Add button to Home
-setTimeout(()=>{
-  let home=document.getElementById('page-home'); if(home&&!document.getElementById('jackpotOpenBtn2')){
-    let d=document.createElement('div'); d.id='jackpotOpenBtn2'; d.style.cssText='padding:14px;margin-top:14px;text-align:center;border:3px solid #f59e0b;border-radius:18px;background:linear-gradient(135deg,#fef3c7,#fff);cursor:pointer'; d.innerHTML='<h3>🎰 FALCONX FRUIT CIRCLE JACKPOT 🍒</h3><p style="font-size:12px">Circle • Song • Keys • 10 Pesewas Per Unit • Win up to 5x</p><button style="background:linear-gradient(90deg,#f59e0b,#dc2626);color:#fff;border:none;padding:13px;border-radius:12px;font-weight:900;width:100%;margin-top:8px" onclick="openJackpot2()">🎰 PLAY NOW - TAP TO ENTER</button>'; home.prepend(d);
-  }
-},2000);
-</script> <!-- FALCONX VOICE + AUTO-SONG PATCH - PASTE AFTER JACKPOT CODE, BEFORE </body> -->
-<script>
-// --- VOICE ENGINE ---
-function speak(text, rate, pitch){
-  try{
-    if(!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    let u = new SpeechSynthesisUtterance(text);
-    u.lang='en-GB'; u.rate=rate||1.0; u.pitch=pitch||1.1; u.volume=1;
-    // Try pick female / clear voice
-    let voices = window.speechSynthesis.getVoices();
-    let v = voices.find(v=>v.name.includes('Female')||v.name.includes('Google US English'))||voices[0];
-    if(v) u.voice=v;
-    window.speechSynthesis.speak(u);
-  }catch(e){}
-}
-function speakWin(amount){
-  speak('Wow! You won! Congratulations! You won '+amount+' cedis! You are a winner! Falcon X loves you!', 1.0, 1.2);
-  // Shout again after 1.5s for extra hype
-  setTimeout(()=>{ speak('Wow! Wow! You won! Big win!', 1.1, 1.3); }, 1600);
-}
-function speakLoss(){
-  speak('Oh no, you lost. Dont give up. Try again, your luck is coming!', 0.95, 0.9);
-}
-function speakSpinStart(){
-  speak('Good luck! Spin! Spin! Spin!', 1.1, 1.1);
-}
-
-// --- AUTO-SPIN SONG - LOOP UNTIL STOP ---
-let spinLoopTimer=null, spinLoopOn=false;
-function startAutoSpinSong(){
-  stopAutoSpinSong();
-  spinLoopOn=true;
-  let notes=[523,659,784,1046,880,659,784,1046,1318,1046,880,784];
-  let i=0;
-  spinLoopTimer=setInterval(()=>{
-    if(!spinLoopOn) return;
-    tone(notes[i%notes.length], .12, 0, 'square', .14);
-    // Add drum beat every 2nd note
-    if(i%2===0) tone(120, .08, 0, 'sine', .25);
-    i++;
-  }, 110);
-}
-function stopAutoSpinSong(){
-  spinLoopOn=false;
-  if(spinLoopTimer){ clearInterval(spinLoopTimer); spinLoopTimer=null; }
-}
-
-// --- UPGRADE OLD FUNCTIONS - Override them ---
-// Save old ones if they exist
-let _oldPlayWin = window.playWinSong;
-let _oldPlayLoss = window.playLossSong;
-
-// New Win: Song + Voice + Extra celebration
-window.playWinSong = function(){
-  if(_oldPlayWin) _oldPlayWin();
-  // Extra win melody loop
-  [1568,2093,1568,2093,2637].forEach((n,i)=>tone(n,.3,i*.16,'triangle',.28));
-  // Voice go shout
-  let amt = document.getElementById('winText2') ? document.getElementById('winText2').innerText.replace(/[^0-9.]/g,'') : '';
-  speakWin(amt||'big money');
-};
-window.playLossSong = function(){
-  if(_oldPlayLoss) _oldPlayLoss();
-  speakLoss();
-};
-
-// Hook spin to start auto song + voice
-// We wrap spinCircle - if you already get spinCircle, this go upgrade am
-if(window.spinCircle){
-  let _origSpin = window.spinCircle;
-  window.spinCircle = function(){
-    // Only if not already spinning
-    if(window.spinning2) return _origSpin();
-    speakSpinStart();
-    startAutoSpinSong();
-    let res = _origSpin();
-    // Stop song after light stop - we check every 100ms if spinning don stop
-    let checker = setInterval(()=>{
-      if(!window.spinning2){ stopAutoSpinSong(); clearInterval(checker); }
-    }, 200);
-    // Safety stop after 8 sec
-    setTimeout(()=>{ stopAutoSpinSong(); clearInterval(checker); }, 8000);
-    return res;
-  };
-}
-
-// Also make fruit keys talk when you load
-let _oldAddKey = window.addKey;
-if(_oldAddKey){
-  window.addKey = function(i, delta){
-    let r = _oldAddKey(i, delta);
-    if(delta>0){
-      let names=['Cherry','Lemon','Orange','Grape','Watermelon','Strawberry','Mango','Pineapple','Apple','Banana'];
-      // Only speak sometimes to no disturb - every 5 units
-      let q = window.keyQty ? window.keyQty[i]||0 : 0;
-      if(q%5===0 && q>0) speak(names[i]+' loaded '+q+' units', 1.2, 1.1);
-    }
-    return r;
-  };
-}
-
-// Enable voice on first tap - browser need user tap first
-document.addEventListener('click', function enableVoice(){
-  try{ getAC(); if(window.speechSynthesis) window.speechSynthesis.getVoices(); }catch(e){}
-}, {once:true});
-</script> </body></html>
+let FR=[{e:'🍒',n:'Cherry',p:0.50},{e:'🍋',n:'Lemon',p:1.00},{e:'🍊',n:'Orange',p:1.50},{e:'🍇',n:'Grape',p:2.00},{e:'🍉',n:'Watermelon',p:2.50},{e:'🍓',n:'Strawberry',p:3.00},{e:'🥭',n:'Mango',p:4.00},{e:'🍍',n:'Pineapple',p:5.00},{e:'🍎',n:'Apple',p:7.00},{e:'🍌',n:'Banana',p:10.00}];
+let DB={}; try{DB=JSON.parse(localStorage.getItem('falconXDB')||localStorage.getItem('falconJackDB')||'{}')}catch(e){DB={}} if(!DB.users)DB.users={}; if(!DB.wd)DB.wd=[]; if(!DB.deposits)DB.deposits=[]; if(!DB.admin)DB.admin={enabled:true,mode:'random',force:-1,winDay:'',wonToday:0,maxWin:500,winSize:'normal',winChance:50,smallCap:20,bigCap:500}; if(!DB.prices)DB.prices=FR.map(f=>f.p);
+FR.forEach((f,i)=>f.p=DB.prices[i]||f.p);
+function save(){DB.prices=FR.map(f=>f.p); localStorage.setItem('falconXDB',JSON.stringify(DB)); localStorage.setItem('falconJackDB',JSON.stringify(DB));}
+let cur=null, keys={}, spinning=false, pot=12450, hist=[], idlePos=0, idleTimer=null;
+let AC=null; function getAC(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended')AC.resume(); return AC}
+function tone(f,d,dl,ty,v){try{let ac=getAC(),t=ac.currentTime+dl,o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=f;o.type=ty||'sine';g.gain.setValueAtTime(v||.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
+function speak(t,r,p){try{if(!('speechSynthesis' in window))return; speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(t); u.lang='en-GB'; u.rate=r||1; u.pitch=p||1.1; u.volume=1; speechSynthesis.speak(u);}catch(e){}}
+let loopT=null, loopOn=false; function startSong(){stopSong(); loopOn=true; let n=[523,659,784,1046,880,659,784,1046,1318,1046,880,784],i=0; loopT=setInterval(()=>{if(!loopOn)return; tone(n[i%n.length],.12,0,'square',.13); if(i%2===0)tone(120,.08,0,'sine',.25); i++},110)} function stopSong(){loopOn=false; if(loopT)clearInterval(loopT)}
+function winSong(){[523,659,784,1046,1318,1568,2093].forEach((n,i)=>tone(n,.35,i*.14,'triangle',.28)); setTimeout(()=>{[1046,1318,1568,2093].forEach((n,i)=>tone(n,.4,i*.12,'sine',.22))},1000)} function lossSong(){[400,350,300,200].forEach((n,i)=>tone(n,.4,i*.22,'sawtooth',.13))}
+function confetti(){for(let i=0;i<30;i++){let s=document.createElement('div'); s.className='confetti'; s.innerText=['🎉','🍒','🍌','💰','⭐'][Math.floor(Math.random()*5)]; s.style.left=Math.random()*100+'vw'; s.style.animationDuration=(1+Math.random()*1.5)+'s'; document.body.appendChild(s); setTimeout(()=>s.remove(),2500)}}
+let lastTouch=0; document.addEventListener('touchend',e=>{let now=Date.now(); if(now-lastTouch<300){e.preventDefault();} lastTouch=now;},{passive:false}); document.addEventListener('gesturestart',e=>e.preventDefault()); document.addEventListener('dblclick',e=>e.preventDefault());
+// JACKPOT LOGIN ONLY - NO CREATE ACCOUNT - Account must exist in FalconX
+function loginUser(){let n=document.getElementById('regName').value.trim(),p=document.getElementById('regPin').value.trim(); if(n.length<2)return alert('Enter your FalconX Full Name'); if(p.length!==4)return alert('Enter your FalconX 4-Digit Code'); if(!DB.users[n]){return alert('❌ No FalconX Account found for "'+n+'"\n\nGo to FalconX App and create your account there first, then come back here to play Jackpot!');} if(DB.users[n].pin!==p) return alert('Wrong code - Use your FalconX code'); cur=n; localStorage.setItem('falconJackSession',JSON.stringify({n,p})); localStorage.setItem('falconXSession',JSON.stringify({n,p})); showMain();}
+function showMain(){document.getElementById('auth').classList.add('hidden'); document.getElementById('adminAuth').classList.add('hidden'); document.getElementById('adminMain').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); document.getElementById('userName').innerText=cur; updateUI(); buildCircle(); buildKeys(); buildLedBar(); buildPayout(); startIdleGlow();}
+function updateUI(){let u=DB.users[cur]; if(!u)return; document.getElementById('bal').innerText=u.balance.toFixed(2); document.getElementById('jackBal').innerText=u.balance.toFixed(2); document.getElementById('winMoney').innerText=(u.won||0).toFixed(2); document.getElementById('myWd').innerHTML=(u.wd&&u.wd.length)?u.wd.map(w=>`<div style="padding:6px;border-bottom:1px solid #eee">${w.amt} to ${w.name} (${w.num}) - <b>${w.status}</b></div>`).join(''):'No withdrawals';}
+function flashDeduct(amt){let bar=document.getElementById('walletBar'); let msg=document.getElementById('deductMsg'); if(bar){bar.classList.remove('deductFlash'); void bar.offsetWidth; bar.classList.add('deductFlash');} if(msg){msg.innerText='-GH₵'+amt.toFixed(2); setTimeout(()=>msg.innerText='',800);}}
+function transferWinnings(){let u=DB.users[cur]; let amt=u.won||0; if(amt<=0)return alert('No Winning Money to transfer yet!'); u.balance+=amt; u.won=0; save(); updateUI(); tone(880,.15,0,'sine',.25); tone(1320,.2,.1,'sine',.25); speak('Transferred '+amt.toFixed(0)+' cedis to your account!',1,1.1); alert('✅ Transferred GH₵'+amt.toFixed(2)+' from Winning Money → FalconX Account!');}
+function transferWinningsFromPopup(){document.getElementById('winPop').classList.remove('show'); transferWinnings();}
+function logout(){localStorage.removeItem('falconJackSession'); localStorage.removeItem('falconXSession'); location.reload();}
+function openAdminAuth(){document.getElementById('auth').classList.add('hidden'); document.getElementById('adminAuth').classList.remove('hidden');} function backToAuth(){document.getElementById('adminAuth').classList.add('hidden'); document.getElementById('auth').classList.remove('hidden');}
+function adminLogin(){if(document.getElementById('adminPass').value!=='1234')return alert('Wrong code'); document.getElementById('adminAuth').classList.add('hidden'); document.getElementById('main').classList.add('hidden'); document.getElementById('adminMain').classList.remove('hidden'); buildAdmin();}
+function buildCircle(){let s=document.getElementById('circleStage'); s.querySelectorAll('.fruitBox').forEach(e=>e.remove()); FR.forEach((f,i)=>{let a=(i*36-90)*Math.PI/180,x=104+Math.cos(a)*82-21,y=104+Math.sin(a)*82-21,d=document.createElement('div'); d.className='fruitBox'; d.id='cbox-'+i; d.style.left=x+'px'; d.style.top=y+'px'; d.innerHTML=`<span>${f.e}</span><small>${f.n} ${f.p.toFixed(2)}</small>`; s.appendChild(d);});}
+function startIdleGlow(){stopIdleGlow(); idleTimer=setInterval(()=>{if(spinning)return; document.querySelectorAll('.fruitBox').forEach(b=>b.classList.remove('idleGlow')); let el=document.getElementById('cbox-'+(idlePos%10)); if(el)el.classList.add('idleGlow'); idlePos++;},350);}
+function stopIdleGlow(){if(idleTimer)clearInterval(idleTimer); document.querySelectorAll('.fruitBox').forEach(b=>b.classList.remove('idleGlow'));}
+function buildLedBar(){let bar=document.getElementById('ledBar'); if(!bar)return; bar.innerHTML=FR.map((f,i)=>{let q=keys[i]||0; return `<div class="ledItem ${q>0?'on':'off'}" onclick="clickKey(${i})"><div style="font-size:12px">${f.e}</div><div class="ledDot"></div><div class="ledCount">${q}</div></div>`}).join('');}
+function buildKeys(){document.getElementById('keysList').innerHTML=FR.map((f,i)=>{let q=keys[i]||0; return `<div class="keyCard ${q>0?'hasBet':''}"><div style="font-size:8px;font-weight:800;background:#111827;color:#fff;display:inline-block;padding:1px 5px;border-radius:5px">KEY ${i===9?0:i+1}</div><div style="font-weight:800;font-size:10px">${f.n}</div><button class="clickKey" onclick="clickKey(${i})">${f.e}<span class="qtyBadge">${q}</span></button></div>`}).join(''); updateTotals(); buildLedBar();}
+function clickKey(i,n){if(spinning)return; n=n||1; let u=DB.users[cur]; if(!u)return; if(n>0){let cost=n*0.10; if(u.balance<cost){tone(200,.2,0,'sawtooth',.2); alert('❌ FalconX Wallet low! Balance GH₵'+u.balance.toFixed(2)+' - Tap + Deposit to top up!'); return;} u.balance-=cost; pot+=cost; flashDeduct(cost);} else {u.balance+=(-n)*0.10;} keys[i]=Math.max(0,Math.min(990,(keys[i]||0)+n)); if(keys[i]===0)delete keys[i]; tone(880,.07,0,'sine',.18); save(); updateUI(); buildKeys(); buildLedBar();}
+function clearKeys(){let u=DB.users[cur]; let units=Object.values(keys).reduce((a,b)=>a+b,0); let refund=units*0.10; if(refund>0){u.balance+=refund; alert('✅ Refunded GH₵'+refund.toFixed(2)+' to FalconX wallet!');} keys={}; save(); updateUI(); buildKeys(); buildLedBar();}
+function loadMax(){let u=DB.users[cur]; let currentUnits=Object.values(keys).reduce((a,b)=>a+b,0); let needUnits=100-currentUnits; let cost=needUnits*0.10; if(u.balance<cost){alert('❌ Wallet low! Need GH₵'+cost.toFixed(2)+' to MAX All. Balance GH₵'+u.balance.toFixed(2)); return;} u.balance-=cost; pot+=cost; flashDeduct(cost); for(let i=0;i<10;i++)keys[i]=10; save(); updateUI(); buildKeys(); buildLedBar();}
+function updateTotals(){let u=Object.values(keys).reduce((a,b)=>a+b,0),t=u*0.10; document.getElementById('totalBet').innerText=t.toFixed(2); document.getElementById('spinTotal').innerText=t.toFixed(2);}
+function buildPayout(){document.getElementById('payoutList').innerHTML=FR.map(f=>`${f.e} ${f.n}: <b>${f.p.toFixed(2)}</b>`).join(' • ');}
+function calcWinAmount(baseQty, basePrice){let a=DB.admin; let raw=baseQty*basePrice; if(a.winSize==='small')raw=Math.min(raw, a.smallCap, 5); if(a.winSize==='normal')raw=Math.min(raw, 20); if(a.winSize==='big')raw=Math.min(raw*1.5, a.bigCap); if(a.winSize==='jackpot')raw=Math.min(raw*2.5, a.bigCap); return Math.max(0.10, Math.round(raw*100)/100);}
+function spin(){if(spinning)return; if(!DB.admin.enabled){alert('🚫 Jackpot OFF'); return;} let today=new Date().toDateString(); if(DB.admin.winDay!==today){DB.admin.winDay=today; DB.admin.wonToday=0; save();} if(DB.admin.wonToday>=DB.admin.maxWin){alert('Daily limit reached - Admin don set max for today'); return;} let units=Object.values(keys).reduce((a,b)=>a+b,0), total=units*0.10; if(units===0)return alert('Tap any KEY first! Each tap = GH₵0.10 deducted from FalconX wallet!'); let u=DB.users[cur]; document.getElementById('potAmt').innerText=Math.floor(pot).toLocaleString(); spinning=true; stopIdleGlow(); document.getElementById('spinBtn').disabled=true; speak('Good luck! Spin!',1.1,1.1); startSong(); let willWin=false; if(DB.admin.mode==='force'&&DB.admin.force>=0)willWin=true; else willWin=(Math.random()*100 < DB.admin.winChance); let winner; if(DB.admin.mode==='force'&&DB.admin.force>=0)winner=DB.admin.force; else if(willWin){let loaded=Object.keys(keys).map(Number); winner=loaded[Math.floor(Math.random()*loaded.length)];} else {let unloaded=FR.map((_,i)=>i).filter(i=>!keys[i]); winner=unloaded.length?unloaded[Math.floor(Math.random()*unloaded.length)]:Math.floor(Math.random()*10);} let steps=35+Math.floor(Math.random()*12); steps+=((winner-(steps%10)+10)%10); let curPos=0; let iv=setInterval(()=>{document.querySelectorAll('.fruitBox').forEach(k=>k.classList.remove('glowing')); let el=document.getElementById('cbox-'+(curPos%10)); if(el)el.classList.add('glowing'); if(curPos%4===0)tone(600+(curPos%10)*50,.06,0,'square',.08); curPos++; if(curPos>=steps){clearInterval(iv); document.querySelectorAll('.fruitBox').forEach(k=>k.classList.remove('glowing')); let winEl=document.getElementById('cbox-'+winner); winEl.classList.add('glowing'); setTimeout(()=>{winEl.classList.remove('glowing'); stopSong(); let f=FR[winner], qty=keys[winner]||0; if(qty>0&&willWin){let winAmt=calcWinAmount(qty, f.p); if(DB.admin.wonToday+winAmt>DB.admin.maxWin)winAmt=Math.max(0.10, DB.admin.maxWin-DB.admin.wonToday); u.won=(u.won||0)+winAmt; DB.admin.wonToday+=winAmt; pot=Math.max(1000,pot-winAmt); document.getElementById('potAmt').innerText=Math.floor(pot).toLocaleString(); document.getElementById('lastWin').innerText='Last Win: GH₵'+winAmt.toFixed(2)+' • ● LIVE'; document.getElementById('winEmoji').innerText='🎉'; document.getElementById('winTitle').innerText=DB.admin.winSize==='big'||DB.admin.winSize==='jackpot'?'🔥 BIG WIN!':'WOW YOU WON!'; document.getElementById('winTitle').style.color='#059669'; document.getElementById('winText').innerText='You Won GH₵'+winAmt.toFixed(2); document.getElementById('winSub').innerText='Light stopped on '+f.e+' '+f.n+' • '+qty+' taps × GH₵'+f.p.toFixed(2)+' = GH₵'+winAmt.toFixed(2)+' • Mode: '+DB.admin.winSize.toUpperCase()+' • E don enter Winning Money.'; document.getElementById('winPop').classList.add('show'); winSong(); confetti(); speak('Wow! You won '+winAmt.toFixed(0)+' cedis! Transfer am!',1,1.2); hist.unshift('✅ Won GH₵'+winAmt.toFixed(2)+' on '+f.n+' ['+DB.admin.winSize+']');}else{document.getElementById('winEmoji').innerText='😢'; document.getElementById('winTitle').innerText='You Lost'; document.getElementById('winTitle').style.color='#dc2626'; document.getElementById('winText').innerText='You Lost GH₵'+total.toFixed(2)+' (Already deducted)'; document.getElementById('winSub').innerText='Light stopped on '+f.e+' '+f.n+' - Your GH₵'+total.toFixed(2)+' don go.'; document.getElementById('winPop').classList.add('show'); lossSong(); speak('Oh no, you lost. Try again!',0.95,0.9); hist.unshift('❌ Lost GH₵'+total.toFixed(2)+' - '+f.n);} keys={}; buildKeys(); buildLedBar(); save(); updateUI(); document.getElementById('hist').innerHTML=hist.slice(0,5).map(h=>'<div style="padding:3px;border-bottom:1px solid #eee">'+h+'</div>').join(''); spinning=false; document.getElementById('spinBtn').disabled=false; startIdleGlow(); },700); }},85);}
+function closeWin(){document.getElementById('winPop').classList.remove('show');}
+document.addEventListener('keydown',e=>{if(document.getElementById('main').classList.contains('hidden'))return; let m={'1':0,'2':1,'3':2,'4':3,'5':4,'6':5,'7':6,'8':7,'9':8,'0':9}; if(m[e.key]!==undefined)clickKey(m[e.key],1);});
+function openDeposit(){document.getElementById('depModal').classList.add('show');} function openWithdraw(){document.getElementById('wdModal').classList.add('show');} function openTransfer(){document.getElementById('trModal').classList.add('show');} function closeModal(id){document.getElementById(id).classList.remove('show');}
+function doDeposit(){let amt=parseFloat(document.getElementById('depAmt').value),num=document.getElementById('depNum').value.trim(); if(!amt||amt<1||!num)return alert('Enter amount (min GH₵1) + MoMo number'); let d={id:Date.now(),user:cur,amt,num,status:'PENDING',time:new Date().toLocaleString()}; DB.deposits.unshift(d); let u=DB.users[cur]; if(!u.deposits)u.deposits=[]; u.deposits.unshift(d); save(); document.getElementById('depMsg').innerHTML='✅ Deposit request sent! GH₵'+amt+' - Wait for Admin to approve. Send MoMo to 055-XXX-XXXX';}
+function doWithdraw(){let amt=parseFloat(document.getElementById('wdAmt').value),num=document.getElementById('wdNum').value.trim(),name=document.getElementById('wdName').value.trim(); if(!amt||!num||!name)return alert('Fill all'); let u=DB.users[cur]; if(u.balance<amt)return alert('Balance low! Transfer Winning Money first!'); u.balance-=amt; let w={id:Date.now(),user:cur,amt,num,name,status:'PENDING',time:new Date().toLocaleString()}; DB.wd.unshift(w); if(!u.wd)u.wd=[]; u.wd.unshift(w); save(); updateUI(); document.getElementById('wdMsg').innerHTML='✅ Sent! GH₵'+amt+' to '+name;}
+function doTransfer(){let to=document.getElementById('trTo').value.trim(),amt=parseFloat(document.getElementById('trAmt').value); if(!to||!amt)return alert('Enter name + amount'); let u=DB.users[cur]; if(u.balance<amt)return alert('Balance low!'); if(!DB.users[to]){alert('❌ No FalconX Account for "'+to+'" - Dem must create for FalconX App first!'); return;} u.balance-=amt; DB.users[to].balance+=amt; save(); updateUI(); closeModal('trModal'); alert('✅ Transferred GH₵'+amt+' to '+to+' (FalconX)');}
+function setWinSize(v){DB.admin.winSize=v; save(); buildAdmin(); alert('Win Size set to: '+v.toUpperCase());}
+function setWinChance(v){DB.admin.winChance=parseInt(v); save(); updateWinSettingLabel();}
+function updateWinSettingLabel(){let el=document.getElementById('currentWinSetting'); if(el)el.innerText=(DB.admin.winSize||'normal').toUpperCase()+' • Chance '+DB.admin.winChance+'% • Small Cap GH₵'+DB.admin.smallCap+' • Big Cap GH₵'+DB.admin.bigCap;}
+function setSmallCap(v){DB.admin.smallCap=parseFloat(v)||20; save(); updateWinSettingLabel();}
+function setBigCap(v){DB.admin.bigCap=parseFloat(v)||500; save(); updateWinSettingLabel();}
+function presetSmall(){DB.admin.winSize='small'; DB.admin.winChance=30; DB.admin.smallCap=20; DB.admin.bigCap=100; save(); buildAdmin(); alert('✅ SMALL MODE ON');}
+function presetBig(){DB.admin.winSize='big'; DB.admin.winChance=60; DB.admin.smallCap=20; DB.admin.bigCap=500; save(); buildAdmin(); alert('🔥 BIG MODE ON');}
+function buildAdmin(){let sel=document.getElementById('jackForce'); sel.innerHTML='<option value="-1">-- Choose --</option>'+FR.map((f,i)=>`<option value="${i}">${f.e} ${f.n}</option>`).join(''); document.getElementById('jackEnabled').value=DB.admin.enabled?'on':'off'; document.getElementById('jackMode').value=DB.admin.mode; document.getElementById('jackForce').value=DB.admin.force; document.getElementById('maxWin').value=DB.admin.maxWin; document.getElementById('wonToday').innerText=DB.admin.wonToday.toFixed(2); document.getElementById('winSize').value=DB.admin.winSize||'normal'; document.getElementById('winChance').value=DB.admin.winChance||50; document.getElementById('chanceLabel').innerText=DB.admin.winChance||50; document.getElementById('smallCap').value=DB.admin.smallCap||20; document.getElementById('bigCap').value=DB.admin.bigCap||500; updateWinSettingLabel(); document.getElementById('jackModeLabel').innerText=(DB.admin.winSize||'normal').toUpperCase(); let totalW=Object.values(DB.users).reduce((a,u)=>a+(u.balance||0)+(u.won||0),0); document.getElementById('totalWallets').innerText=totalW.toFixed(2); document.getElementById('pendingDep').innerText=DB.deposits.filter(d=>d.status==='PENDING').length; document.getElementById('adminFruitPrices').innerHTML='<h4 style="margin-top:10px">💰 WIN PRICE PER FRUIT</h4>'+FR.map((f,i)=>`<div class="adminFruitRow"><span>${f.e}</span><b style="flex:1">${f.n}</b><span>GH₵</span><input id="pf-${i}" type="number" step="0.10" value="${f.p}"><button onclick="saveFruit(${i})" style="background:#059669;color:#fff;border:none;padding:6px 8px;border-radius:6px;font-weight:800">Save</button></div>`).join('')+'<button onclick="saveAllFruits()" style="background:#f59e0b;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:800;width:100%;margin-top:6px">💾 Save ALL</button>'; document.getElementById('adminDep').innerHTML=DB.deposits.length?DB.deposits.map((d,i)=>`<div style="padding:8px;border-bottom:1px solid #eee"><b>${d.user}</b> GH₵${d.amt} from ${d.num} - <b>${d.status}</b><br>${d.status==='PENDING'?`<button onclick="approveDep(${i})" style="background:#059669;color:#fff;border:none;padding:6px 10px;border-radius:6px">✅ Approve</button> <button onclick="rejectDep(${i})" style="background:#dc2626;color:#fff;border:none;padding:6px 10px;border-radius:6px">❌ Reject</button>`:''}</div>`).join(''):'No deposits'; document.getElementById('adminWd').innerHTML=DB.wd.length?DB.wd.map((w,i)=>`<div style="padding:8px;border-bottom:1px solid #eee"><b>${w.user}</b> GH₵${w.amt} to ${w.name} (${w.num}) - <b>${w.status}</b><br>${w.status==='PENDING'?`<button onclick="approveWd(${i})" style="background:#059669;color:#fff;border:none;padding:6px 10px;border-radius:6px">✅ Approve</button> <button onclick="rejectWd(${i})" style="background:#dc2626;color:#fff;border:none;padding:6px 10px;border-radius:6px">❌ Reject</button>`:''}</div>`).join(''):'No withdrawals'; document.getElementById('adminUsers').innerHTML=Object.keys(DB.users).map(n=>`<div style="padding:6px;border-bottom:1px solid #eee"><b>${n}</b> - Wallet GH₵${(DB.users[n].balance||0).toFixed(2)} • Won GH₵${(DB.users[n].won||0).toFixed(2)} <button onclick="creditUser('${n}')" style="background:#111827;color:#fff;border:none;padding:5px 8px;border-radius:6px">+ GH₵10</button> <button onclick="deductUser('${n}')" style="background:#dc2626;color:#fff;border:none;padding:5px 8px;border-radius:6px">- GH₵10</button></div>`).join('');}
+function setEnabled(v){DB.admin.enabled=(v==='on'); save(); alert(DB.admin.enabled?'✅ ON':'🚫 OFF');} function setMode(v){DB.admin.mode=v; save(); buildAdmin();} function setForce(v){DB.admin.force=parseInt(v); save(); alert('Next winner: '+(FR[DB.admin.force]?.n||'None'));} function saveMax(){DB.admin.maxWin=parseFloat(document.getElementById('maxWin').value)||500; save(); alert('Max saved');} function resetWon(){DB.admin.wonToday=0; save(); buildAdmin();}
+function saveFruit(i){let v=parseFloat(document.getElementById('pf-'+i).value); if(!v||v<=0)return alert('Enter price'); FR[i].p=v; save(); buildKeys(); buildPayout(); alert('✅ '+FR[i].n+' = GH₵'+v.toFixed(2));} function saveAllFruits(){FR.forEach((f,i)=>{let v=parseFloat(document.getElementById('pf-'+i).value); if(v)FR[i].p=v;}); save(); buildKeys(); buildPayout(); alert('✅ All saved!');}
+function approveDep(i){let d=DB.deposits[i]; d.status='APPROVED'; let u=DB.users[d.user]; u.balance+=d.amt; let ud=u.deposits.find(x=>x.id===d.id); if(ud)ud.status='APPROVED'; save(); buildAdmin(); alert('✅ Approved GH₵'+d.amt+' to '+d.user+'!');} function rejectDep(i){let d=DB.deposits[i]; d.status='REJECTED'; let u=DB.users[d.user]; let ud=u.deposits.find(x=>x.id===d.id); if(ud)ud.status='REJECTED'; save(); buildAdmin(); alert('❌ Rejected');}
+function approveWd(i){let w=DB.wd[i]; w.status='APPROVED'; let u=DB.users[w.user]; let uw=u.wd.find(x=>x.id===w.id); if(uw)uw.status='APPROVED'; save(); buildAdmin(); alert('✅ Approved '+w.user);} function rejectWd(i){let w=DB.wd[i]; w.status='REJECTED'; let u=DB.users[w.user]; u.balance+=w.amt; let uw=u.wd.find(x=>x.id===w.id); if(uw)uw.status='REJECTED'; save(); buildAdmin(); alert('❌ Rejected');} function creditUser(n){DB.users[n].balance+=10; save(); buildAdmin(); alert('Credited '+n+' GH₵10');} function deductUser(n){DB.users[n].balance=Math.max(0,DB.users[n].balance-10); save(); buildAdmin(); alert('Deducted '+n+' GH₵10');}
+try{let s=JSON.parse(localStorage.getItem('falconXSession')||localStorage.getItem('falconJackSession')||'null'); if(s&&DB.users[s.n]&&DB.users[s.n].pin===s.p){cur=s.n; showMain();}}catch(e){}
+setInterval(()=>{pot+=Math.random()*2; let el=document.getElementById('potAmt'); if(el)el.innerText=Math.floor(pot).toLocaleString();},3000);
+setInterval(()=>{let el=document.getElementById('onlineCount'); if(el)el.innerText=Math.floor(110+Math.random()*60);},4000);
+document.addEventListener('click',()=>{try{getAC();}catch(e){}},{once:true});
+</script></body></html></body></html>
