@@ -144,4 +144,74 @@ setInterval(()=>{updateLiveFeed();if(currentUser)updateUI()},3000);
 setInterval(()=>{checkAutoCredits();checkNewDeposits()},3000);
 setInterval(()=>{loadCloud();checkNewDeposits()},4000);
 setInterval(()=>{if(currentUser){trackOnline('Still online');loadCloud()}},30000);
+</script><!-- FALCONX FRUIT JACKPOT + WITHDRAW + TRANSFER - PASTE BEFORE </body> -->
+<style>
+.jackBtn{background:#111827;color:#fff;border:none;padding:12px;border-radius:12px;font-weight:800;width:100%;margin-top:8px}
+.jackGold{background:linear-gradient(90deg,#f59e0b,#ef4444)!important}
+.fruitGrid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:8px;margin:12px 0}
+.fruitKey{background:#fff;border:2px solid #e5e7eb;border-radius:14px;padding:10px 4px;text-align:center;cursor:pointer;position:relative}
+.fruitKey.active{border-color:#f59e0b;background:#fef3c7}
+.fruitKey.glowing{border-color:#f59e0b!important;background:#fde68a!important;box-shadow:0 0 20px #f59e0b,0 0 40px #f59e0b;transform:scale(1.08)}
+.fruitKey .amt{font-size:11px;font-weight:800;color:#dc2626}
+.winPop{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.winPop.show{display:flex}
+.winBox{background:#fff;border:4px solid #f59e0b;border-radius:22px;padding:24px;text-align:center;max-width:380px;width:100%;box-shadow:0 0 40px #f59e0b,0 0 80px #f59e0b;animation:pop .4s}
+@keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.betCtrl{display:flex;gap:6px;align-items:center;margin:8px 0}
+.betCtrl button{flex:1;background:#f3f4f6;border:1px solid #e5e7eb;padding:10px;border-radius:10px;font-weight:800}
+</style>
+
+<!-- JACKPOT PAGE - Add button to open am from Home -->
+<div id="jackpotPage" class="hidden">
+  <button class="btn2" onclick="showPage('home')">← Back to Home</button>
+  <div class="glass" style="padding:16px;text-align:center;margin-top:10px;border:2px solid #f59e0b">
+    <h2>🎰 FALCONX FRUIT JACKPOT 🍒</h2>
+    <p style="font-size:12px;color:#6b7280">18+ Only • Play Responsibly • Use Your Balance</p>
+    <div style="display:flex;justify-content:space-between;margin-top:10px"><span>Game Balance:</span><b style="font-size:20px">GH₵ <span id="jackBal">0.00</span></b></div>
+    <p style="font-size:12px">Balance = Your FalconX Wallet Balance</p>
+    <div class="betCtrl"><button onclick="changeBet(-5)">-5</button><button onclick="changeBet(-1)">-1</button><b>Bet: GH₵ <span id="curBet">5</span></b><button onclick="changeBet(1)">+1</button><button onclick="changeBet(5)">+5</button></div>
+    <p style="font-size:12px">Tap fruit to load bet (GH₵1 - GH₵99 per key). Tap again to remove.</p>
+    <div class="fruitGrid" id="fruitGrid"></div>
+    <div style="display:flex;justify-content:space-between"><span>Total Bet:</span><b>GH₵ <span id="totalBet">0</span></b></div>
+    <button class="jackBtn jackGold" onclick="spinJackpot()">🎰 SPIN NOW - GH₵ <span id="spinTotal">0</span></button>
+    <button class="jackBtn" onclick="clearBets()">🗑️ Clear All Bets</button>
+    <div style="display:flex;gap:6px;margin-top:8px"><button class="btn2" onclick="openTransferModal()">🔁 Transfer Balance</button><button class="btn2" onclick="openWithdrawModal()">💸 Withdraw</button></div>
+    <div id="jackHistory" style="text-align:left;margin-top:12px;font-size:13px"></div>
+  </div>
+  <div class="glass" style="padding:12px;margin-top:10px"><b>🏆 Payout Table</b><p style="font-size:12px;line-height:1.8">🍒 Cherry 0.10x • 🍋 Lemon 0.20x • 🍊 Orange 0.30x • 🍇 Grape 0.50x • 🍉 Watermelon 0.80x<br>🍓 Strawberry 1.00x • 🥭 Mango 1.50x • 🍍 Pineapple 2.00x • 🍎 Apple 3.00x • 🍌 Banana 5.00x<br><i>Example: Bet GH₵10 on Banana, Banana win = GH₵10 x 5 = GH₵50</i></p></div>
+</div>
+
+<!-- WIN / LOSS POPUP -->
+<div id="winPop" class="winPop"><div class="winBox"><div id="winEmoji" style="font-size:60px">🎉</div><h2 id="winTitle">WOW YOU WON!</h2><p id="winText" style="font-size:18px;font-weight:800"></p><p id="winSub" style="font-size:13px;color:#6b7280"></p><button class="jackBtn jackGold" onclick="closeWinPop()">Continue Playing →</button></div></div>
+
+<!-- TRANSFER MODAL -->
+<div id="transferModal" class="modal"><div class="glass" style="padding:20px;max-width:400px;width:100%;text-align:center"><h3>🔁 Transfer Balance</h3><input id="trTo" placeholder="Receiver Name - e.g. Kwame"><input id="trAmt" type="number" placeholder="Amount - e.g. 20"><button class="btn" onclick="doTransfer()">Transfer Now</button><button class="btn2" onclick="closeModalById('transferModal')">Cancel</button></div></div>
+
+<!-- WITHDRAW MODAL -->
+<div id="withdrawModal" class="modal"><div class="glass" style="padding:20px;max-width:400px;width:100%;text-align:center"><h3>💸 Withdraw</h3><p style="font-size:12px">Admin go approve in few mins. Send to MoMo.</p><input id="wdAmt" type="number" placeholder="Amount to Withdraw - e.g. 50"><input id="wdNum" placeholder="MoMo Number - e.g. 0551234567"><input id="wdName" placeholder="Receiver Name - e.g. Ama Mensah"><button class="btn" style="background:#059669" onclick="doWithdraw()">Request Withdrawal</button><button class="btn2" onclick="closeModalById('withdrawModal')">Cancel</button><div id="wdMsg" style="font-size:13px;margin-top:8px"></div></div></div>
+
+<script>
+let FRUITS=[{e:'🍒',n:'Cherry',m:0.10},{e:'🍋',n:'Lemon',m:0.20},{e:'🍊',n:'Orange',m:0.30},{e:'🍇',n:'Grape',m:0.50},{e:'🍉',n:'Watermelon',m:0.80},{e:'🍓',n:'Strawberry',m:1.00},{e:'🥭',n:'Mango',m:1.50},{e:'🍍',n:'Pineapple',m:2.00},{e:'🍎',n:'Apple',m:3.00},{e:'🍌',n:'Banana',m:5.00}];
+let curBet=5, bets={}, isSpinning=false, jackHist=[];
+function renderFruits(){document.getElementById('fruitGrid').innerHTML=FRUITS.map((f,i)=>`<div class="fruitKey" id="fruit-${i}" onclick="toggleFruit(${i})"><div style="font-size:28px">${f.e}</div><b style="font-size:11px">${f.n}</b><br><small>${f.m}x - GH₵${(f.m*100).toFixed(0)} per 100</small><br><span class="amt">${bets[i]?'Bet: GH₵'+bets[i]:'Tap to Bet'}</span></div>`).join('');updateJackBal()}
+function toggleFruit(i){if(isSpinning) return; if(bets[i]){delete bets[i]}else{bets[i]=curBet} renderFruits(); updateTotal()}
+function changeBet(d){curBet=Math.max(1,Math.min(99,curBet+d)); document.getElementById('curBet').innerText=curBet}
+function updateTotal(){let t=Object.values(bets).reduce((a,b)=>a+b,0); document.getElementById('totalBet').innerText=t; document.getElementById('spinTotal').innerText=t}
+function updateJackBal(){let u=null; try{u=fixUser(currentUser)}catch(e){} let bal=u?u.balance:0; document.getElementById('jackBal').innerText=bal.toFixed(2)}
+function clearBets(){bets={}; renderFruits(); updateTotal()}
+function closeModalById(id){document.getElementById(id).classList.remove('show')}
+function openTransferModal(){document.getElementById('transferModal').classList.add('show')}
+function openWithdrawModal(){document.getElementById('withdrawModal').classList.add('show')}
+function doTransfer(){let to=document.getElementById('trTo').value.trim(), amt=parseFloat(document.getElementById('trAmt').value); if(!to||!amt) return alert('Enter name + amount'); let u=fixUser(currentUser); if(u.balance<amt) return alert('Balance low!'); u.balance-=amt; let recv=null; try{recv=fixUser(to)}catch(e){} if(recv){recv.balance+=amt} saveDB(); updateUI(); updateJackBal(); closeModalById('transferModal'); alert('✅ Transferred GH₵'+amt+' to '+to); try{sendTelegramAlert('🔁 TRANSFER\n'+currentUser+' transferred GH₵'+amt+' to '+to)}catch(e){}}
+function doWithdraw(){let amt=parseFloat(document.getElementById('wdAmt').value), num=document.getElementById('wdNum').value.trim(), name=document.getElementById('wdName').value.trim(); if(!amt||!num||!name) return alert('Fill amount + number + receiver name'); let u=fixUser(currentUser); if(u.balance<amt) return alert('Balance low! GH₵'+u.balance.toFixed(2)); u.balance-=amt; ensureDB(); let wd={id:Date.now(),user:currentUser,amt,num,name,status:'PENDING',time:new Date().toLocaleString()}; if(!DB.withdrawals) DB.withdrawals=[]; DB.withdrawals.unshift(wd); u.withdrawals=u.withdrawals||[]; u.withdrawals.unshift(wd); saveDB(); updateUI(); updateJackBal(); document.getElementById('wdMsg').innerHTML='✅ Withdrawal Request Sent! GH₵'+amt+' to '+name+' ('+num+') - Admin go approve soon.'; try{sendTelegramAlert('💸 WITHDRAW REQUEST\n'+currentUser+' wants GH₵'+amt+'\nTo: '+name+' - '+num)}catch(e){}}
+function showWinPop(win, amt, fruit){let p=document.getElementById('winPop'); document.getElementById('winEmoji').innerText=win?'🎉':'😢'; document.getElementById('winTitle').innerText=win?'WOW YOU WON!':'You Lost'; document.getElementById('winTitle').style.color=win?'#059669':'#dc2626'; document.getElementById('winText').innerText=win?'You Won GH₵'+amt.toFixed(2):'You Lost GH₵'+amt.toFixed(2); document.getElementById('winSub').innerText='Light stopped on '+fruit.e+' '+fruit.n+' - '+fruit.m+'x'; p.classList.add('show')}
+function closeWinPop(){document.getElementById('winPop').classList.remove('show')}
+function spinJackpot(){if(isSpinning) return; let total=Object.values(bets).reduce((a,b)=>a+b,0); if(total===0) return alert('Tap a fruit to load bet first!'); let u=fixUser(currentUser); if(u.balance<total) return alert('Balance low! GH₵'+u.balance.toFixed(2)+' - Need GH₵'+total+' Deposit first.'); u.balance-=total; isSpinning=true; let steps=25+Math.floor(Math.random()*15), cur=0, winner=Math.floor(Math.random()*10); let interval=setInterval(()=>{ document.querySelectorAll('.fruitKey').forEach(k=>k.classList.remove('glowing')); let pos=cur%10; document.getElementById('fruit-'+pos).classList.add('glowing'); cur++; if(cur>=steps){ clearInterval(interval); document.querySelectorAll('.fruitKey').forEach(k=>k.classList.remove('glowing')); let winFruit=FRUITS[winner]; document.getElementById('fruit-'+winner).classList.add('glowing'); setTimeout(()=>{ document.getElementById('fruit-'+winner).classList.remove('glowing'); let betOnWinner=bets[winner]||0; if(betOnWinner>0){ let winAmt=betOnWinner*winFruit.m; // Win = bet * multiplier, plus return? We give winAmt + bet back = total return
+ let totalReturn=winAmt+betOnWinner; u.balance+=totalReturn; jackHist.unshift('✅ Won GH₵'+totalReturn.toFixed(2)+' on '+winFruit.n); showWinPop(true, totalReturn, winFruit); } else { jackHist.unshift('❌ Lost GH₵'+total+' - Light on '+winFruit.n); showWinPop(false, total, winFruit); } bets={}; renderFruits(); updateTotal(); saveDB(); updateUI(); updateJackBal(); document.getElementById('jackHistory').innerHTML=jackHist.slice(0,5).map(h=>'<div style="padding:6px;border-bottom:1px solid #eee">'+h+'</div>').join(''); try{sendTelegramAlert('🎰 JACKPOT PLAY\n'+currentUser+' played GH₵'+total+' - Light: '+winFruit.n+' - '+(betOnWinner>0?'WON GH₵'+(betOnWinner*winFruit.m+betOnWinner).toFixed(2):'LOST'))}catch(e){} isSpinning=false; },500); } },90);}
+// Add Jackpot button to Home - call this after login
+function addJackpotBtn(){let home=document.getElementById('page-home'); if(!home||document.getElementById('jackpotOpenBtn')) return; let d=document.createElement('div'); d.id='jackpotOpenBtn'; d.className='glass'; d.style.cssText='padding:14px;margin-top:14px;text-align:center;border:2px solid #f59e0b;cursor:pointer'; d.innerHTML='<h3>🎰 FALCONX FRUIT JACKPOT 🍒</h3><p style="font-size:12px">Win up to 5x Your Bet! Tap to Play →</p><button class="jackBtn jackGold" onclick="openJackpot()">🎰 Play Jackpot Now</button>'; home.prepend(d);}
+function openJackpot(){document.getElementById('jackpotPage').classList.remove('hidden'); document.getElementById('page-home').classList.add('hidden'); document.getElementById('page-net').classList.add('hidden'); document.getElementById('page-deposit').classList.add('hidden'); renderFruits(); updateTotal(); updateJackBal(); window.scrollTo(0,0);}
+// Hook into showPage so Back works
+let _oldShowPage=showPage; showPage=function(p,btn){document.getElementById('jackpotPage').classList.add('hidden'); return _oldShowPage(p,btn);};
+setTimeout(()=>{addJackpotBtn(); renderFruits()},2000);
 </script></body></html>
