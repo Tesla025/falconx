@@ -36,171 +36,8 @@ header{padding:12px 14px;display:flex;justify-content:space-between;align-items:
 .jpFruit{position:absolute;width:44px;height:44px;background:#fff;border:2px solid #d1d5db;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;color:#111;box-shadow:0 2px 6px rgba(0,0,0,.45);transition:transform .12s ease,border-color .12s ease,background .12s ease}
 .jpFruit small{font-size:7px;font-weight:800;line-height:1.1}
 .jpFruit.glowing{border-color:#f59e0b!important;background:#fde68a!important;transform:scale(1.2)!important;z-index:5}
-.jpFruit.idleGlow{border-color:#22c55e!important;background:#dcfce7!important;transform:scale(1.1);z-index:function jpSpin(){
-    unlockSound();
-
-    if(jpSpinning)return;
-    if(!currentUser)return alert('Login first');
-
-    let cfg=jpCfg();
-
-    if(!cfg.enabled)return alert('🚫 Jackpot OFF');
-
-    let today=new Date().toDateString();
-
-    if(cfg.winDay!==today){
-        cfg.winDay=today;
-        cfg.wonToday=0;
-    }
-
-    if(cfg.wonToday>=cfg.maxWin)return alert('Daily limit reached');
-
-    let units=Object.values(jpKeys).reduce((a,b)=>a+b,0);
-    let total=units*0.10;
-
-    if(units===0)return alert('Tap any KEY first!');
-
-    let u=jpUser();
-
-    jpSpinning=true;
-    jpIdleStop();
-
-    document.getElementById('jpSpinBtn').disabled=true;
-
-    playTone(880,.4,0,'square',.45);
-
-    let totalItems=JP_FR.length;
-
-    let keyed=JP_FR.map((f,i)=>({f,i})).filter(x=>!x.f.noKey);
-
-    let noKeyIndices=JP_FR.map((f,i)=>({f,i}))
-        .filter(x=>x.f.noKey)
-        .map(x=>x.i);
-
-    let winner;
-    let willWin=false;
-
-    const allKeysSelected=keyed.every(({i})=>(jpKeys[i]||0)>0);
-
-    const loaded=keyed.map(({i})=>i)
-        .filter(i=>(jpKeys[i]||0)>0);
-
-    // FIX: Selecting all 10 keys guarantees a win.
-    // Admin force mode cannot override this rule.
-    if(allKeysSelected && loaded.length===keyed.length){
-        willWin=true;
-        winner=loaded[Math.floor(Math.random()*loaded.length)];
-    }
-    else if(cfg.mode==='force' && cfg.force>=0 && cfg.force<totalItems){
-        winner=cfg.force;
-        willWin=!JP_FR[winner].noKey && ((jpKeys[winner]||0)>0);
-    }
-    else{
-        willWin=Math.random()*100<cfg.winChance;
-
-        if(willWin && loaded.length){
-            winner=loaded[Math.floor(Math.random()*loaded.length)];
-        }
-        else if(willWin){
-            willWin=false;
-            winner=noKeyIndices.length
-                ?noKeyIndices[Math.floor(Math.random()*noKeyIndices.length)]
-                :Math.floor(Math.random()*totalItems);
-        }
-        else{
-            let unl=keyed.map(({i})=>i)
-                .filter(i=>!jpKeys[i])
-                .concat(noKeyIndices);
-
-            winner=unl.length
-                ?unl[Math.floor(Math.random()*unl.length)]
-                :Math.floor(Math.random()*totalItems);
-        }
-    }
-
-    let steps=35+Math.floor(Math.random()*12);
-
-    steps+=((winner-(steps%totalItems)+totalItems)%totalItems);
-
-    let pos=0;
-
-    let iv=setInterval(()=>{
-        document.querySelectorAll('.jpFruit').forEach(k=>k.classList.remove('glowing'));
-
-        let el=document.getElementById('jpbox-'+(pos%totalItems));
-
-        if(el)el.classList.add('glowing');
-
-        spinTick(pos%totalItems);
-
-        pos++;
-
-        if(pos>=steps){
-            clearInterval(iv);
-
-            document.querySelectorAll('.jpFruit').forEach(k=>k.classList.remove('glowing'));
-
-            let wEl=document.getElementById('jpbox-'+winner);
-
-            if(wEl)wEl.classList.add('glowing');
-
-            setTimeout(()=>{
-                if(wEl)wEl.classList.remove('glowing');
-
-                let f=JP_FR[winner];
-                let qty=jpKeys[winner]||0;
-
-                if(!f.noKey && qty>0 && willWin){
-                    let winAmt=jpCalc(qty,f.p);
-
-                    if(cfg.wonToday+winAmt>cfg.maxWin){
-                        winAmt=Math.max(0.10,cfg.maxWin-cfg.wonToday);
-                    }
-
-                    u.won=(u.won||0)+winAmt;
-                    cfg.wonToday+=winAmt;
-
-                    jpPot=Math.max(1000,jpPot-winAmt);
-                    cfg.pot=jpPot;
-
-                    document.getElementById('jpLast').innerText='Last Win: GH₵'+winAmt.toFixed(2);
-
-                    jpHist.unshift('✅ Won GH₵'+winAmt.toFixed(2)+' on '+f.n);
-
-                    logActivity('🎰 WIN: '+currentUser+' GH₵'+winAmt.toFixed(2),'info');
-
-                    sendTelegramAlert('🎰 JACKPOT WIN!\n'+currentUser+' won GH₵'+winAmt.toFixed(2));
-
-                    showJackpotPopup(true,winAmt,f.e+' '+f.n);
-                }
-                else{
-                    jpHist.unshift('❌ Lost GH₵'+total.toFixed(2)+' - '+f.n+(f.noKey?' (No Key)':''));
-
-                    showJackpotPopup(false,total,f.e+' '+f.n+(f.noKey?' • No Key':''));
-                }
-
-                jpKeys={};
-
-                jpBuildKeys();
-
-                saveDB();
-
-                updateUI();
-
-                document.getElementById('jpHist').innerHTML=jpHist.slice(0,5)
-                    .map(h=>'<div style="padding:3px;border-bottom:1px solid rgba(255,255,255,.15)">'+h+'</div>')
-                    .join('');
-
-                jpSpinning=false;
-
-                document.getElementById('jpSpinBtn').disabled=false;
-
-                jpIdleStart();
-
-            },700);
-        }
-    },85);
-}
+.jpFruit.idleGlow{border-color:#22c55e!important;background:#dcfce7!important;transform:scale(1.1);z-index:4}
+.jackSpin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:82px;height:82px;border-radius:50%;background:radial-gradient(circle,#fbbf24,#dc2626);border:3px solid #fff;color:#fff;font-weight:900;font-size:12px;z-index:6;box-shadow:0 0 16px rgba(220,38,38,.7)}
 .jackLed{background:#111;border:2px solid #374151;border-radius:10px;padding:5px 3px;margin:6px 0;display:grid;grid-template-columns:repeat(10,1fr);gap:2px}
 .jackLed>div{text-align:center;cursor:pointer;padding:2px 0;border-radius:6px}
 .jackLed .dot{width:8px;height:8px;border-radius:3px;background:#374151;margin:2px auto}
@@ -208,117 +45,9 @@ header{padding:12px 14px;display:flex;justify-content:space-between;align-items:
 .jackLed .cnt{font-size:9px;font-weight:900;color:#fff;background:#dc2626;border-radius:6px;padding:1px 3px;display:inline-block;min-width:16px}
 .jackLed .off .cnt{background:#27272a;color:#a1a1aa}
 .jackKeys{display:block;background:rgba(255,255,255,.11);border:2px solid #fbbf24;border-radius:16px;padding:10px 7px;margin-top:8px}
-./* JACKPOT KEYS - COMPACT HORIZONTAL LAYOUT */
-.jackGrid{
-    display:grid!important;
-    grid-template-columns:repeat(10,minmax(0,1fr))!important;
-    gap:3px!important;
-    margin-top:8px;
-    width:100%;
-    overflow:visible!important;
-}
-
-.jpKey{
-    display:flex!important;
-    flex-direction:column;
-    align-items:center;
-    justify-content:space-between;
-    min-width:0!important;
-    min-height:55px!important;
-    padding:4px 1px!important;
-    background:#fff;
-    border:1px solid #111827;
-    border-radius:7px;
-    text-align:center;
-    color:#111;
-}
-
-.jpKey.hasBet{
-    border-color:#f59e0b;
-    background:#fef3c7;
-}
-
-.jpKey .keyBadge{
-    font-size:6px!important;
-    font-weight:900;
-    padding:2px 2px!important;
-    border-radius:4px;
-    background:#111827;
-    color:#fbbf24;
-    white-space:nowrap;
-}
-
-.jpKey .keyName{
-    font-size:7px!important;
-    font-weight:800;
-    color:#111;
-    margin-top:2px;
-    line-height:1;
-    white-space:nowrap;
-}
-
-.jpKey button.jpTapBtn{
-    display:flex!important;
-    align-items:center;
-    justify-content:center;
-    width:25px!important;
-    height:25px!important;
-    min-height:25px!important;
-    padding:0!important;
-    margin-top:3px;
-    border-radius:6px;
-    background:#111827;
-    border:1px solid #f59e0b;
-    font-size:14px!important;
-    position:relative;
-}
-
-.jpKey .qb{
-    position:absolute;
-    top:-6px;
-    right:-6px;
-    background:#dc2626;
-    color:#fff;
-    font-size:7px;
-    font-weight:900;
-    padding:1px 3px;
-    border-radius:10px;
-    min-width:12px;
-    border:1px solid #fff;
-}
-
-/* Small screens */
-@media(max-width:380px){
-    .jackGrid{
-        gap:2px!important;
-    }
-
-    .jpKey{
-        min-height:50px!important;
-    }
-
-    .jpKey .keyName{
-        font-size:6px!important;
-    }
-
-    .jpKey button.jpTapBtn{
-        width:22px!important;
-        height:22px!important;
-        min-height:22px!important;
-        font-size:12px!important;
-    }
-}
-.jpKey{display:flex!important;flex-direction:column;align-items:center;justify-content:space-between;background:#fff;border:2px solid #111827;border-radius:11px;padding:5px 2px;text-align:center;min-height:70px;color:#111;box-shadow:0 2px 6px rgba(0,0,0,.35)}
-.jpKey.hasBet{border-color:#f59e0b;background:#fef3c7;box-shadow:0 0 10px rgba(245,158,11,.45)}
-.jpKey .keyBadge{font-size:8px;font-weight:900;background:#111827;color:#fbbf24;display:inline-block;padding:1px 6px;border-radius:6px;letter-spacing:.3px}
-.jpKey .keyName{font-weight:800;font-size:10px;color:#111;margin-top:1px}
-.jpKey button.jpTapBtn{display:inline-flex!important;align-items:center;justify-content:center;width:38px;height:38px;min-height:38px;border-radius:10px;background:#111827;border:2px solid #f59e0b;font-size:19px;position:relative;margin-top:2px}
-.jpKey .qb{position:absolute;top:-6px;right:-6px;background:#dc2626;color:#fff;font-size:9px;font-weight:900;padding:1px 4px;border-radius:10px;min-width:16px;border:1px solid #fff}
-</style></head><body>
-<header><div class="logo" onclick="secretTap()">FALCON <span>X</span> 🦅</div><div style="font-size:12px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end"><span class="liveDot" style="color:#22c55e">●</span> <span id="syncBadge" style="background:#00c853;color:#fff;font-size:10px;padding:2px 7px;border-radius:10px">☁️ LIVE</span> <span id="onlineBadge" style="background:rgba(0,229,255,.18);border:1px solid #00e5ff;color:#00e5ff;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:800">🟢 14 online</span> <button onclick="toggleSound()" id="soundBtn" style="background:#00e5ff;color:#000;border:none;padding:4px 8px;border-radius:8px;font-weight:800">🔊 ON</button> <button class="notifBell" onclick="openNotifs()">🔔 <span class="notifCount" id="notifCount" style="display:none">0</span></button></div></header>
-<div class="ticker"><span>🚀 FALCONX LIVE - Instant taps, real-time cloud sync & jackpot keys ready • Invite a friend, earn GH₵1.00!</span></div>
-
-<div id="auth" class="wrap"><div class="card" style="text-align:center"><div style="font-size:40px">🦅</div><h1>FALCON <span style="color:#00e5ff">X</span></h1><p style="font-size:13px;color:#aaa">Data + Jackpot • One Wallet</p>
+.jackGrid{display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:3px!important;margin-top:6px;width:100%;overflow:visible!important}.jpKey{display:flex!important;flex-direction:column;align-items:center;justify-content:space-between;background:#fff;border:1px solid #111827;border-radius:7px;padding:4px 1px;text-align:center;min-width:0!important;min-height:55px!important;color:#111;box-shadow:0 2px 6px rgba(0,0,0,.35)}.jpKey.hasBet{border-color:#f59e0b;background:#fef3c7;box-shadow:0 0 8px rgba(245,158,11,.4)}.jpKey .keyBadge{font-size:6px!important;font-weight:900;background:#111827;color:#fbbf24;display:inline-block;padding:2px 2px!important;border-radius:4px;white-space:nowrap}.jpKey .keyName{font-weight:800;font-size:7px!important;color:#111;margin-top:2px;line-height:1;white-space:nowrap}.jpKey button.jpTapBtn{display:inline-flex!important;align-items:center;justify-content:center;width:25px!important;height:25px!important;min-height:25px!important;padding:0!important;border-radius:6px;background:#111827;border:1px solid #f59e0b;font-size:14px!important;position:relative;margin-top:3px}.jpKey .qb{position:absolute;top:-6px;right:-6px;background:#dc2626;color:#fff;font-size:7px;font-weight:900;padding:1px 3px;border-radius:10px;min-width:12px;border:1px solid #fff}@media(max-width:380px){.jackGrid{gap:2px!important}.jpKey{min-height:50px!important}.jpKey .keyName{font-size:6px!important}.jpKey button.jpTapBtn{width:22px!important;height:22px!important;min-height:22px!important;font-size:12px!important}}
+</style></head><body> 
+ id="auth" class="wrap"><div class="card" style="text-align:center"><div style="font-size:40px">🦅</div><h1>FALCON <span style="color:#00e5ff">X</span></h1><p style="font-size:13px;color:#aaa">Data + Jackpot • One Wallet</p>
 <div id="refInviteBanner" style="display:none;background:linear-gradient(90deg,#00c853,#06b6d4);padding:10px;border-radius:12px;font-size:13px;font-weight:800;margin:10px 0">🎁 You were invited by <span id="refInviteName"></span>! Register to join!</div>
 <div class="authTab"><button id="tabLogin" class="active" onclick="switchAuth('login')">🔑 Login</button><button id="tabCreate" onclick="switchAuth('create')">✨ Create Account</button></div>
 <div id="loginForm"><input id="regName" placeholder="Your Full Name"><input id="regPin" type="password" placeholder="Your 4-Digit Code" maxlength="4" inputmode="numeric"><button class="btn" onclick="unlockSound();loginUser()">Login → 🚀</button></div>
@@ -380,7 +109,7 @@ header{padding:12px 14px;display:flex;justify-content:space-between;align-items:
 <div id="adminTab-orders"><div class="card"><h3>📦 Customer Data Purchase Orders</h3><div style="display:flex;gap:6px;margin:8px 0"><button class="btn2" onclick="filterOrders('ALL')" id="fALL" style="background:#7c3aed">All</button><button class="btn2" onclick="filterOrders('PROCESSING')" id="fPROCESSING">🟡 Pending</button><button class="btn2" onclick="filterOrders('COMPLETED')" id="fCOMPLETED">✅ Completed</button><button class="btn2" onclick="filterOrders('REFUNDED')" id="fREFUNDED">↩️ Refunded</button></div><div id="adminOrders" style="font-size:12px"></div></div></div>
 <div id="adminTab-referrals" class="hidden"><div class="card" style="border-color:#00c853"><h3>🎁 Referral System - GH₵1 per Registration</h3><div id="adminReferrals" style="font-size:12px"></div></div><div class="card"><h3>🏆 Top Referrers</h3><div id="adminRefLeaderboard" style="font-size:12px"></div></div></div>
 <div id="adminTab-customers" class="hidden"><div class="card" style="border-color:#ef4444"><h3>🚨 Unusual Activity</h3><div id="adminFlags" style="font-size:12px"></div></div><div class="card"><h3>👥 All Customers</h3><div id="adminCustomers" style="font-size:12px"></div></div></div>
-<div id="adminTab-wallet" class="hidden"><div class="card" style="border-color:#00c853"><h3>💳 Credit Customer</h3><select id="creditUser"></select><input id="creditAmt" type="number" placeholder="Amount e.g. 10"><input id="creditReason" placeholder="Reason e.g. Bonus"><button class="btn" style="background:#00c853" onclick="creditCustomerAmount()">✅ + Credit Customer</button></div><div class="card" style="border-color:#ef4444"><h3>➖ Deduct Customer - Bad Activity</h3><select id="deductUser"></select><input id="deductAmt" type="number" placeholder="Amount e.g. 20"><input id="deductReason" placeholder="Reason - e.g. Fake proof"><button class="btn" style="background:#ef4444" onclick="deductCustomerAmount()">➖ - Deduct Customer</button></div><div class="card"><h3>📜 Wallet History</h3><div id="walletHistory" style="font-size:12px"></div></div></div>
+<div id="adminTab-wallet" class="hidden"><div class="card" style="border-color:#00c853"><h3>💳 Credit Customer</h3><select id="creditUser"></select><input id="creditAmt" type="number" placeholder="Amount e.g. 10"><input id="creditReason" placeholder="Reason e.g. Bonus"><button class="btn" style="background:#00c853" onclick="creditCustomerAmount()">✅ + Credit Customer</button></div><div class="card" style="border-color:#ef4444"><h3>➖ Deduct Customer - Bad Activity</h3><select id="deductUser"></select><input id="deductAmt" type="number" placeholder="Amount e.g. 20"><input id="deductReason" placeholder="Reason - e.g. Fake proof"><button class="btn" style="background:#ef4444" onclick="deductCustomerAmount()">➖ - Deduct Customer</button></div><v class="card"><h3>📜 Wallet History</h3><div id="walletHistory" style="font-size:12px"></div></div></div>
 <div id="adminTab-deposits" class="hidden"><div class="card"><b>💰 Deposits - Proof Images 🖼️ <span id="depCountAdmin"></span></b><div id="adminDeposits" style="font-size:12px"></div></div></div>
 <div id="adminTab-withdraw" class="hidden"><div class="card"><b>💸 Withdrawals</b><div id="adminWd" style="font-size:12px"></div></div></div>
 <div id="adminTab-notify" class="hidden"><div class="card"><h3>🔔 Send Notification</h3><select id="notifUser"></select><input id="notifMsg" placeholder="Type message"><button class="btn" onclick="sendNotif()">📩 Send to Customer</button><button class="btn2" onclick="sendBroadcast()" style="background:#7c3aed;margin-top:6px">📣 Send to ALL</button><div id="notifStatus" style="font-size:12px"></div></div></div>
@@ -440,7 +169,8 @@ function toggleSound(){soundOn=!soundOn;if(soundOn){unlockSound();playTone(880,.
 document.addEventListener('touchstart',()=>{unlockSound();},{passive:true});document.addEventListener('click',()=>{unlockSound();});
 function playTone(f,d,dl,ty,v){if(!soundOn)return;try{let ac=getAC();if(!ac)return;let t=ac.currentTime+(dl||0),o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.setValueAtTime(f,t);o.type=ty||'sine';g.gain.setValueAtTime(v||.35,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d);}catch(e){}}
 function clickSound(){unlockSound();playTone(1200,.08,0,'square',.35);}function spinTick(n){unlockSound();playTone(700+n*60,.06,0,'square',.3);}function winSound(){unlockSound();[523,659,784,1046,1318,1568,2093].forEach((n,i)=>playTone(n,.4,i*.12,'triangle',.4));}function lossSound(){unlockSound();[400,350,300,200].forEach((n,i)=>playTone(n,.35,i*.15,'sawtooth',.25));}
-function makeDraggable(el){if(!el)return;let drag=false,sx=0,sy=0,sl=0,st=0;function start(e){drag=true;let t=e.touches?e.touches[0]:e;sx=t.clientX;sy=t.clientY;sl=el.offsetLeft;st=el.offsetTop;}function move(e){if(!drag)return;let t=e.touches?e.touches[0]:e;let dx=t.clientX-sx,dy=t.clientY-sy;let nx=Math.max(0,Math.min(window.innerWidth-el.offsetWidth,sl+dx)),ny=Math.max(50,Math.min(window.innerHeight-el.offsetHeight-10,st+dy));el.style.left=nx+'px';el.style.top=ny+'px';el.style.right='auto';el.style.bottom='auto';if(e.touches)e.preventDefault();}function end(){drag=false;}el.addEventListener('mousedown',start);document.addEventListener('mousemove',move);document.addEventListener('mouseup',end);el.addEventListener('touchstart',start,{passive:true});document.addEventListener('touchmove',move,{passive:false});document.addEventListener('touchend',end);}
+function makeDraggabl 
+   e(el){if(!el)return;let drag=false,sx=0,sy=0,sl=0,st=0;function start(e){drag=true;let t=e.touches?e.touches[0]:e;sx=t.clientX;sy=t.clientY;sl=el.offsetLeft;st=el.offsetTop;}function move(e){if(!drag)return;let t=e.touches?e.touches[0]:e;let dx=t.clientX-sx,dy=t.clientY-sy;let nx=Math.max(0,Math.min(window.innerWidth-el.offsetWidth,sl+dx)),ny=Math.max(50,Math.min(window.innerHeight-el.offsetHeight-10,st+dy));el.style.left=nx+'px';el.style.top=ny+'px';el.style.right='auto';el.style.bottom='auto';if(e.touches)e.preventDefault();}function end(){drag=false;}el.addEventListener('mousedown',start);document.addEventListener('mousemove',move);document.addEventListener('mouseup',end);el.addEventListener('touchstart',start,{passive:true});document.addEventListener('touchmove',move,{passive:false});document.addEventListener('touchend',end);}
 setTimeout(()=>{makeDraggable(document.getElementById('aiFloat'));makeDraggable(document.getElementById('waFloat'));},500);
 const GH_NAMES=[{n:'Ama S.',c:'Accra',e:'👩🏾'},{n:'Kwame M.',c:'Kumasi',e:'👨🏾'},{n:'Yaw O.',c:'Takoradi',e:'👨🏾'},{n:'Esi A.',c:'Cape Coast',e:'👩🏾'},{n:'Kofi B.',c:'Tamale',e:'👨🏾'}];
 let liveTimer=null;function showLivePopup(){let p=GH_NAMES[Math.floor(Math.random()*GH_NAMES.length)];let gb=[1,2,5,10][Math.floor(Math.random()*4)];let net=['MTN','Telecel','AirtelTigo'][Math.floor(Math.random()*3)];let el=document.getElementById('livePopup');if(!el)return;document.getElementById('livePopupTitle').innerText='🔥 '+p.n+' bought '+gb+'GB '+net;document.getElementById('livePopupSub').innerText=p.c+' • '+(Math.floor(Math.random()*4+1))+'m ago • ✅';document.getElementById('liveAva').innerText=p.e;el.classList.add('show');if(liveTimer)clearTimeout(liveTimer);liveTimer=setTimeout(()=>{el.classList.remove('show');},5500);}
@@ -477,7 +207,9 @@ async function syncOrderStatus(manual){if(!currentUser||isCheckingOrderStatus)re
 function manualCheckOrderStatus(){syncOrderStatus(true);}
 setInterval(()=>{if(currentUser)syncOrderStatus(false);},3000);
 function pulseBadge(){let b=document.getElementById('syncBadge');if(!b)return;b.classList.remove('syncFlash');void b.offsetWidth;b.classList.add('syncFlash');}
-function refreshOnlineCounter(){let el=document.getElementById('onlineBadge');if(!el)return;let base=12+Object.keys(DB.users||{}).length;let jitter=Math.floor(Math.random()*5);el.innerText='🟢 '+(base+jitter)+' online';}
+function refreshOnlineCounter(){let el=document.getElementById('online
+                                                               
+adge');if(!el)return;let base=12+Object.keys(DB.users||{}).length;let jitter=Math.floor(Math.random()*5);el.innerText='🟢 '+(base+jitter)+' online';}
 async function loadCloud(){if(!FIREBASE_URL||isSyncing||isSaving)return;isSyncing=true;try{let r=await fetch(FIREBASE_URL+'/falcon.json?x='+Date.now());let cloud=await r.json();pulseBadge();refreshOnlineCounter();ensureJackpotRendered();if(cloud){let hasAdminUpdate=(cloud.adminVersion||0)>(DB.adminVersion||0);let hasNewer=(cloud._v||0)>(DB._v||0);if(hasAdminUpdate||hasNewer){let oldUnread=(DB.notifications?.[currentUser]||[]).filter(x=>!x.read).length;let oldBal=currentUser?DB.users?.[currentUser]?.balance:0;DB=cloud;prices=DB.prices||prices;ensureDB();if(DB.jackpot&&typeof DB.jackpot.pot==='number')jpPot=DB.jackpot.pot;if(DB.jackpot&&DB.jackpot.fruitPrices){JP_FR.forEach((f,i)=>{if(!f.noKey&&DB.jackpot.fruitPrices[i])f.p=DB.jackpot.fruitPrices[i];});}localStorage.setItem('falconDB',JSON.stringify(DB));if(currentUser){let notifs=DB.notifications?.[currentUser]||[];let unread=notifs.filter(x=>!x.read);if(unread.length>oldUnread){alert('🔔 NEW NOTIFICATION FROM ADMIN!\n\n'+unread[0].msg);openNotifs();}let newBal=DB.users?.[currentUser]?.balance||0;if(newBal>oldBal&&oldBal>0&&Math.abs((newBal-oldBal)-REF_REWARD)<0.01){document.getElementById('refRewardText').innerText='GH₵'+(newBal-oldBal).toFixed(2)+' credited!';document.getElementById('refRewardModal').classList.add('show');}updateUI();updateReferralUI();if(!document.getElementById('page-net').classList.contains('hidden'))openNet(currentNet);jpBuildCircle();jpBuildKeys();jpSync();let me=DB.users[currentUser];if(me&&me.suspended){alert('🚫 Suspended!');logout();}}if(!document.getElementById('adminMain').classList.contains('hidden'))buildAdmin();}}}catch(e){pulseBadge();ensureJackpotRendered();}isSyncing=false;}
 function forceSync(){adminSave('Force Sync');ensureJackpotRendered();setTimeout(()=>{loadCloud();syncOrderStatus(true);alert('✅ Pushed!');},500);}
 setInterval(loadCloud,4000);
@@ -506,7 +238,8 @@ function showPricing(){let c=document.getElementById('pricingCard');c.style.disp
 function openMenu(){updateUI();document.getElementById('menuPop').classList.add('show');clickSound();}
 function goMenu(p){closeMenu();showPage(p);}function goMenuNet(net){closeMenu();openNet(net);}function goMenuAI(){closeMenu();toggleAI();}function goMenuWhatsApp(){closeMenu();window.open('https://wa.me/233547065660','_blank');}
 function showPage(p){['home','net','deposit','withdraw','jackpot','referral'].forEach(x=>{let el=document.getElementById('page-'+x);if(el)el.classList.add('hidden');});let el=document.getElementById('page-'+p);if(el)el.classList.remove('hidden');if(p==='referral'){updateReferralUI();}if(p==='jackpot'){if(!currentUser)return alert('Login first');unlockSound();ensureJackpotRendered();jpSync();jpIdleStart();document.getElementById('jpPayout').innerHTML='Payouts: '+JP_FR.filter(f=>!f.noKey).map(f=>f.e+' '+f.n+' GH₵'+f.p.toFixed(2)).join(' • ')+' • '+JP_FR.filter(f=>f.noKey).map(f=>f.e+' '+f.n+' (NO KEY = LOSS)').join(' • ');}if(currentUser)logActivity('👀 '+currentUser+' viewed '+p,'info');}
-function openNet(net){currentNet=net;selected=null;showPage('net');document.getElementById('netTitle').innerText=net+' Bundles ⚡';document.getElementById('bundles').innerHTML=(prices[net]||[]).map((b,i)=>{let out=b.out;return '<div class="bundle '+(out?'out':'')+'" onclick="'+(out?'alert(\'🔴 OUT OF STOCK\')':'selectBundle('+i+',this)')+'"><div><b>'+b.s+' '+net+'</b><br><small style="color:'+(out?'#ff4757':'#00ff9d')+'">'+(out?'🔴 OUT OF STOCK':'🟢 In Stock')+'</small></div><div class="price">GH₵ '+b.p+'</div></div>';}).join('');}
+function openNet(net){currentNet=net;selected=null;showPage('net');document.getElementById('netTitle').innerText=net+' Bundles ⚡';document.getElementById('bundles').innerHTML=(prices[net]||[]).map((b,i)=>{let out
+ =b.out;return '<div class="bundle '+(out?'out':'')+'" onclick="'+(out?'alert(\'🔴 OUT OF STOCK\')':'selectBundle('+i+',this)')+'"><div><b>'+b.s+' '+net+'</b><br><small style="color:'+(out?'#ff4757':'#00ff9d')+'">'+(out?'🔴 OUT OF STOCK':'🟢 In Stock')+'</small></div><div class="price">GH₵ '+b.p+'</div></div>';}).join('');}
 function selectBundle(i,el){let b=prices[currentNet][i];if(b.out)return alert('🔴 OUT OF STOCK');selected=b;document.querySelectorAll('.bundle').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');document.getElementById('buyModalTitle').innerText=selected.s+' '+currentNet;document.getElementById('buyModalPrice').innerText='GH₵ '+selected.p;document.getElementById('buyModalBal').innerText=(fixUser(currentUser)?.balance||0).toFixed(2);document.getElementById('buyModal').classList.add('show');clickSound();}
 function confirmBuyFromPopup(){try{if(!currentUser)return alert('Login first');if(!selected)return alert('Tap bundle first');if(selected.out)return alert('🔴 OUT OF STOCK');let num=(document.getElementById('buyModalNumber').value||'').trim();if(!/^[0-9]{10}$/.test(num))return alert('Enter 10-digit number');let u=fixUser(currentUser);if(u.suspended)return alert('🚫 Suspended');if(u.balance<selected.p){closeBuyModal();alert('Balance low!');showPage('deposit');return;}u.balance=Math.round((u.balance-selected.p)*100)/100;let order={id:Date.now(),user:currentUser,text:selected.s+' '+currentNet+' to '+num+' - GH₵'+selected.p,price:selected.p,status:'PROCESSING',net:currentNet,bundle:selected.s,number:num,time:new Date().toLocaleString()};u.orders.unshift(order);DB.orders.unshift(order);logActivity('📦 Purchase: '+currentUser+' bought '+order.text,'info');sendTelegramAlert('📦 NEW PURCHASE!\n'+currentUser+' bought '+order.text);saveDB();updateUI();closeBuyModal();document.getElementById('buyModalNumber').value='';playTone(880,.3,0,'square',.4);alert('✅ Purchase Placed! '+order.text+'\nStatus: PROCESSING 🟡');}catch(e){alert(e.message);}}
 function clearDepositForm(){document.getElementById('depAmt').value='';document.getElementById('depName').value='';document.getElementById('proofFile').value='';document.getElementById('proofStatus').innerText='❌ No proof image yet';let pv=document.getElementById('proofPreview');pv.style.display='none';pv.src='';document.getElementById('depStatus').innerHTML='';}
@@ -537,9 +270,8 @@ let opts=names.map(n=>'<option value="'+n+'">'+n+' - GH₵'+(DB.users[n].balance
 document.getElementById('adminCustomers').innerHTML=names.map(n=>{let u=DB.users[n];return '<div style="padding:8px;border-bottom:1px solid rgba(255,255,255,.15)"><b>'+n+' '+(u.suspended?'🚫 SUSPENDED':'✅')+'</b> - GH₵'+(u.balance||0).toFixed(2)+' • Ref GH₵'+(u.refEarned||0).toFixed(2)+' ('+(u.refCount||0)+' invites)'+(u.referredBy?' • Invited by '+u.referredBy:'')+'<br><button onclick="document.getElementById(\'creditUser\').value=\''+n+'\';switchAdminTab(\'wallet\')" style="background:#00c853;border:none;color:#fff;padding:6px 10px;border-radius:8px">💳 Credit</button> <button onclick="toggleSuspend(\''+n+'\')" style="background:'+(u.suspended?'#00c853':'#ef4444')+';border:none;color:#fff;padding:6px 10px;border-radius:8px">'+(u.suspended?'✅ Unsuspend':'🚫 Suspend')+'</button></div>';}).join('')||'No customers';
 document.getElementById('walletHistory').innerHTML=(DB.walletHistory||[]).slice(0,10).map(h=>'<div style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1)"><b style="color:'+(h.type==='CREDIT'?'#00c853':'#ff4757')+'">'+h.type+' GH₵'+h.amt+'</b> → '+h.user+' • '+h.reason+'<br><small>'+h.time+'</small></div>').join('')||'No history';
 document.getElementById('fruitPriceList').innerHTML=JP_FR.map((f,i)=>f.noKey?'<div style="display:flex;align-items:center;gap:6px;padding:5px 0;opacity:.7"><span>'+f.e+'</span><b style="flex:1">'+f.n+'</b><small style="color:#ff4757">NO KEY (LOSS)</small></div>':'<div style="display:flex;align-items:center;gap:6px;padding:5px 0"><span>'+f.e+'</span><b style="flex:1">'+f.n+'</b><span>GH₵</span><input id="fruit-'+i+'" type="number" step="0.10" value="'+f.p+'" style="width:80px!important;margin:0!important"></div>').join('');
-document.getElementById('dataPriceList').innerHTML=Object.keys(prices).map(net=>'<div style="margin:8px 0"><b>'+net+'</b>'+prices[net].map((b,i)=>'<div style="display:flex;align-items:center;gap:6px;padding:4px 0"><span style="flex:1">'+b.s+' '+(b.out?'🔴 OUT':'🟢')+'</span><span>GH₵</span><input type="number" step="0.10" value="'+b.p+'" onchange="updateDataPrice(\''+net+'\','+i+',this.value)" style="width:70px!important;margin:0!important"><button onclick="toggleOutOfStock(\''+net+'\','+i+')" style="background:'+(b.out?'#00c853':'#ef4444')+';border:none;color:#fff;padding:6px 8px;border-radius:6px">'+(b.out?'🟢 IN':'🔴 OUT')+'</button></div>').join('')+'</div>').join('');
-document.getElementById('depCountAdmin').innerText='('+(DB.deposits||[]).length+' total)';
-document.getElementById('adminDeposits').innerHTML=(DB.deposits||[]).length?(DB.deposits||[]).map(d=>'<div style="padding:10px;border-bottom:1px solid rgba(255,255,255,.15);display:flex;gap:10px"><div style="flex:1"><b>'+d.user+'</b> ('+(d.senderName||d.user)+')<br>GH₵'+d.amt+' - <b>'+d.status+'</b><br><small>'+d.time+'</small></div>'+(d.proof?'<img src="'+d.proof+'" class="proofThumb" onclick="openProofModal(\''+d.id+'\')">':'<div>❌</div>')+'</div>').join(''):'No deposits';
+document.getElementById('dataPriceList').innerHTML=Object.keys(prices).map(net=>'<div style="margin:8px 0"><b>'+net+'</b>'+prices[net].map((b,i)=>'<div style="display:flex;align-items:center;gap:6px;padding:4px 0"><span style="flex:1">'+b.s+' '+(b.out?'🔴 OUT':'🟢')+'</span><span>GH₵</span><input type="number" step="0.10" value="'+b.p+'" onchange="updateDataPrice(\''+net+'\','+i+                                                                                                                                                                                     
+its').innerHTML=(DB.deposits||[]).length?(DB.deposits||[]).map(d=>'<div style="padding:10px;border-bottom:1px solid rgba(255,255,255,.15);display:flex;gap:10px"><div style="flex:1"><b>'+d.user+'</b> ('+(d.senderName||d.user)+')<br>GH₵'+d.amt+' - <b>'+d.status+'</b><br><small>'+d.time+'</small></div>'+(d.proof?'<img src="'+d.proof+'" class="proofThumb" onclick="openProofModal(\''+d.id+'\')">':'<div>❌</div>')+'</div>').join(''):'No deposits';
 document.getElementById('adminWd').innerHTML=(DB.wd||[]).map((w,i)=>'<div style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1)"><b>'+w.user+'</b> GH₵'+w.amt+' to '+w.name+' - <b>'+w.status+'</b> '+(w.status==='PENDING'?'<button onclick="approveWd('+i+')" style="background:#00c853;border:none;color:#fff;padding:6px 10px;border-radius:8px">✅ Approve</button> <button onclick="rejectWd('+i+')" style="background:#ef4444;border:none;color:#fff;padding:6px 10px;border-radius:8px">❌ Reject</button>':'')+'</div>').join('')||'No withdrawals';
 let sel=document.getElementById('jpAdminForce');if(sel){sel.innerHTML='<option value="-1">-- Random --</option>'+JP_FR.map((f,i)=>'<option value="'+i+'">'+f.e+' '+f.n+(f.noKey?' (NO KEY - LOSS)':'')+'</option>').join('');sel.value=(DB.jackpot.force!=null?String(DB.jackpot.force):'-1');}document.getElementById('jpAdminMode').value=DB.jackpot.mode||'random';document.getElementById('jpAdminSize').value=DB.jackpot.winSize||'normal';document.getElementById('jpAdminChance').value=DB.jackpot.winChance!=null?DB.jackpot.winChance:50;document.getElementById('jpAdminSmall').value=DB.jackpot.smallCap!=null?DB.jackpot.smallCap:20;document.getElementById('jpAdminBig').value=DB.jackpot.bigCap!=null?DB.jackpot.bigCap:500;document.getElementById('jpAdminMax').value=DB.jackpot.maxWin!=null?DB.jackpot.maxWin:500;document.getElementById('jpAdminPot').value=Math.floor(jpPot);document.getElementById('jpAdminEnabled').value=(DB.jackpot.enabled===false?'off':'on');document.getElementById('jpAdminWonTop').innerText=(DB.jackpot.wonToday||0).toFixed(2);}
 function adminCredit(n){document.getElementById('creditUser').value=n;switchAdminTab('wallet');}
@@ -566,10 +298,11 @@ function jpTransfer(){unlockSound();if(!currentUser)return alert('Login first');
 function jpCalc(qty,price){let a=jpCfg(),raw=qty*price;if(a.winSize==='small')raw=Math.min(raw,a.smallCap,5);if(a.winSize==='normal')raw=Math.min(raw,20);if(a.winSize==='big')raw=Math.min(raw*1.5,a.bigCap);if(a.winSize==='jackpot')raw=Math.min(raw*2.5,a.bigCap);return Math.max(0.10,Math.round(raw*100)/100);}
 function jpIdleStart(){jpIdleStop();ensureJackpotRendered();let totalItems=JP_FR.length;jpIdleT=setInterval(()=>{if(jpSpinning)return;document.querySelectorAll('.jpFruit').forEach(b=>b.classList.remove('idleGlow'));let el=document.getElementById('jpbox-'+(jpIdle%totalItems));if(el)el.classList.add('idleGlow');jpIdle++;},350);}
 function jpIdleStop(){if(jpIdleT)clearInterval(jpIdleT);document.querySelectorAll('.jpFruit').forEach(b=>b.classList.remove('idleGlow'));}
-function jpSpin(){unlockSound();if(jpSpinning)return;if(!currentUser)return alert('Login first');let cfg=jpCfg();if(!cfg.enabled)return alert('🚫 Jackpot OFF');let today=new Date().toDateString();if(cfg.winDay!==today){cfg.winDay=today;cfg.wonToday=0;}if(cfg.wonToday>=cfg.maxWin)return alert('Daily limit reached');let units=Object.values(jpKeys).reduce((a,b)=>a+b,0),total=units*0.10;if(units===0)return alert('Tap any KEY first!');let u=jpUser();jpSpinning=true;jpIdleStop();document.getElementById('jpSpinBtn').disabled=true;playTone(880,.4,0,'square',.45);let totalItems=JP_FR.length;let keyed=JP_FR.map((f,i)=>({f,i})).filter(x=>!x.f.noKey);let noKeyIndices=JP_FR.map((f,i)=>({f,i})).filter(x=>x.f.noKey).map(x=>x.i);let winner;let willWin=false;if(cfg.mode==='force'&&cfg.force>=0&&cfg.force<totalItems){winner=cfg.force;willWin=!JP_FR[winner].noKey&&((jpKeys[winner]||0)>0);}else{const allKeysSelected=keyed.every(({i})=>(jpKeys[i]||0)>0);willWin=allKeysSelected||(Math.random()*100<cfg.winChance);if(willWin){let loaded=Object.keys(jpKeys).map(Number).filter(idx=>!JP_FR[idx]?.noKey&&(jpKeys[idx]||0)>0);if(loaded.length){winner=loaded[Math.floor(Math.random()*loaded.length)];}else{willWin=false;winner=noKeyIndices.length?noKeyIndices[Math.floor(Math.random()*noKeyIndices.length)]:Math.floor(Math.random()*totalItems);}}else{let unl=keyed.map(({i})=>i).filter(i=>!jpKeys[i]).concat(noKeyIndices);winner=unl.length?unl[Math.floor(Math.random()*unl.length)]:Math.floor(Math.random()*totalItems);}}let steps=35+Math.floor(Math.random()*12);steps+=((winner-(steps%totalItems)+totalItems)%totalItems);let pos=0;let iv=setInterval(()=>{document.querySelectorAll('.jpFruit').forEach(k=>k.classList.remove('glowing'));let el=document.getElementById('jpbox-'+(pos%totalItems));if(el)el.classList.add('glowing');spinTick(pos%totalItems);pos++;if(pos>=steps){clearInterval(iv);document.querySelectorAll('.jpFruit').forEach(k=>k.classList.remove('glowing'));let wEl=document.getElementById('jpbox-'+winner);if(wEl)wEl.classList.add('glowing');setTimeout(()=>{if(wEl)wEl.classList.remove('glowing');let f=JP_FR[winner],qty=jpKeys[winner]||0;if(!f.noKey&&qty>0&&willWin){let winAmt=jpCalc(qty,f.p);if(cfg.wonToday+winAmt>cfg.maxWin)winAmt=Math.max(0.10,cfg.maxWin-cfg.wonToday);u.won=(u.won||0)+winAmt;cfg.wonToday+=winAmt;jpPot=Math.max(1000,jpPot-winAmt);cfg.pot=jpPot;document.getElementById('jpLast').innerText='Last Win: GH₵'+winAmt.toFixed(2);jpHist.unshift('✅ Won GH₵'+winAmt.toFixed(2)+' on '+f.n);logActivity('🎰 WIN: '+currentUser+' GH₵'+winAmt.toFixed(2),'info');sendTelegramAlert('🎰 JACKPOT WIN!\n'+currentUser+' won GH₵'+winAmt.toFixed(2));showJackpotPopup(true,winAmt,f.e+' '+f.n);}else{jpHist.unshift('❌ Lost GH₵'+total.toFixed(2)+' - '+f.n+(f.noKey?' (No Key)':''));showJackpotPopup(false,total,f.e+' '+f.n+(f.noKey?' • No Key':''));}jpKeys={};jpBuildKeys();saveDB();updateUI();document.getElementById('jpHist').innerHTML=jpHist.slice(0,5).map(h=>'<div style="padding:3px;border-bottom:1px solid rgba(255,255,255,.15)">'+h+'</div>').join('');jpSpinning=false;document.getElementById('jpSpinBtn').disabled=false;jpIdleStart();},700);}},85);}
+function jpSpin(){unlockSound();if(jpSpinning)return;if(!currentUser)return alert('Login first');let cfg=jpCfg();if(!cfg.enabled)return alert('🚫 Jackpot OFF');let today=new Date().toDateString();if(cfg.winDay!==today){cfg.winDay=today;cfg.wonToday=0;}if(cfg.wonToday>=cfg.maxWin)return alert('Daily limit reached');let units=Object.values(jpKeys).reduce((a,b)=>a+b,0),total=units*0.10;if(units===0)return alert('Tap any KEY first!');let u=jpUser();jpSpinning=true;jpIdleStop();document.getElementById('jpSpinBtn').disabled=true;playTone(880,.4,0,'square',.45);let totalItems=JP_FR.length;let keyed=JP_FR.map((f,i)=>({f,i})).filter(x=>!x.f.noKey);let noKeyIndices=JP_FR.map((f,i)=>({f,i})).filter(x=>x.f.noKey).map(x=>x.i);let winner;let willWin=false;const allKeysSelected=keyed.every(({i})=>(jpKeys[i]||0)>0);const loaded=keyed.map(({i})=>i).filter(i=>(jpKeys[i]||0)>0);if(allKeysSelected&&loaded.length===keyed.length){willWin=true;winner=loaded[Math.floor(Math.random()*loaded.length)];}else if(cfg.mode==='force'&&cfg.force>=0&&cfg.force<totalItems){winner=cfg.force;willWin=!JP_FR[winner].noKey&&((jpKeys[winner]||0)>0);}else{willWin=Math.random()*100<cfg.winChance;if(willWin&&loaded.length){winner=loaded[Math.floor(Math.random()*loaded.length)];}else if(willWin){willWin=false;winner=noKeyIndices.length?noKeyIndices[Math.floor(Math.random()*noKeyIndices.length)]:Math.floor(Math.random()*totalItems);}else{let unl=keyed.map(({i})=>i).filter(i=>!jpKeys[i]).concat(noKeyIndices);winner=unl.length?unl[Math.floor(Math.random()*unl.length)]:Math.floor(Math.random()*totalItems);}}let steps=35+Math.floor(Math.random()*12);steps+=((winner-(steps%totalItems)+totalItems)%totalItems);let pos=0;let iv=setInterval(()=>{document.querySelectorAll('.jpFruit').forEach(k=>k.classList.remove('glowing'));let el=document.getElementById('jpbox-'+(pos%totalItems));if(el)el.classList.add('glowing');spinTick(pos%totalItems);pos++;if(pos>=steps){clearInterval(iv);document.querySelectorAll('.jpFruit').forEach(k=>k.classList.remove('glowing'));let wEl=document.getElementById('jpbox-'+winner);if(wEl)wEl.classList.add('glowing');setTimeout(()=>{if(wEl)wEl.classList.remove('glowing');let f=JP_FR[winner],qty=jpKeys[winner]||0;if(!f.noKey&&qty>0&&willWin){let winAmt=jpCalc(qty,f.p);if(cfg.wonToday+winAmt>cfg.maxWin)winAmt=Math.max(0.10,cfg.maxWin-cfg.wonToday);u.won=(u.won||0)+winAmt;cfg.wonToday+=winAmt;jpPot=Math.max(1000,jpPot-winAmt);cfg.pot=jpPot;document.getElementById('jpLast').innerText='Last Win: GH₵'+winAmt.toFixed(2);jpHist.unshift('✅ Won GH₵'+winAmt.toFixed(2)+' on '+f.n);logActivity('🎰 WIN: '+currentUser+' GH₵'+winAmt.toFixed(2),'info');sendTelegramAlert('🎰 JACKPOT WIN!\n'+currentUser+' won GH₵'+winAmt.toFixed(2));showJackpotPopup(true,winAmt,f.e+' '+f.n);}else{jpHist.unshift('❌ Lost GH₵'+total.toFixed(2)+' - '+f.n+(f.noKey?' (No Key)':''));showJackpotPopup(false,total,f.e+' '+f.n+(f.noKey?' • No Key':''));}jpKeys={};jpBuildKeys();saveDB();updateUI();document.getElementById('jpHist').innerHTML=jpHist.slice(0,5).map(h=>'<div style="padding:3px;border-bottom:1px solid rgba(255,255,255,.15)">'+h+'</div>').join('');jpSpinning=false;document.getElementById('jpSpinBtn').disabled=false;jpIdleStart();},700);}},85);}
 document.getElementById('proofFile')?.addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;document.getElementById('proofStatus').innerText='✅ Proof selected: '+f.name;let r=new FileReader();r.onload=function(ev){let pv=document.getElementById('proofPreview');pv.src=ev.target.result;pv.style.display='block';};r.readAsDataURL(f);});
 jpBuildCircle();jpBuildKeys();jpIdleStart();
 checkRefInvite();
 try{let s=JSON.parse(localStorage.getItem('falconSession')||'null');if(s&&DB.users&&DB.users[s.name])loginUser(s.name,s.pin,true);}catch(e){}
 loadCloud();updateLiveFeed();refreshOnlineCounter();
 </script></body></html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
