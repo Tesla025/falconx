@@ -208,7 +208,106 @@ header{padding:12px 14px;display:flex;justify-content:space-between;align-items:
 .jackLed .cnt{font-size:9px;font-weight:900;color:#fff;background:#dc2626;border-radius:6px;padding:1px 3px;display:inline-block;min-width:16px}
 .jackLed .off .cnt{background:#27272a;color:#a1a1aa}
 .jackKeys{display:block;background:rgba(255,255,255,.11);border:2px solid #fbbf24;border-radius:16px;padding:10px 7px;margin-top:8px}
-.jackGrid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px;margin-top:6px;width:100%}
+./* JACKPOT KEYS - COMPACT HORIZONTAL LAYOUT */
+.jackGrid{
+    display:grid!important;
+    grid-template-columns:repeat(10,minmax(0,1fr))!important;
+    gap:3px!important;
+    margin-top:8px;
+    width:100%;
+    overflow:visible!important;
+}
+
+.jpKey{
+    display:flex!important;
+    flex-direction:column;
+    align-items:center;
+    justify-content:space-between;
+    min-width:0!important;
+    min-height:55px!important;
+    padding:4px 1px!important;
+    background:#fff;
+    border:1px solid #111827;
+    border-radius:7px;
+    text-align:center;
+    color:#111;
+}
+
+.jpKey.hasBet{
+    border-color:#f59e0b;
+    background:#fef3c7;
+}
+
+.jpKey .keyBadge{
+    font-size:6px!important;
+    font-weight:900;
+    padding:2px 2px!important;
+    border-radius:4px;
+    background:#111827;
+    color:#fbbf24;
+    white-space:nowrap;
+}
+
+.jpKey .keyName{
+    font-size:7px!important;
+    font-weight:800;
+    color:#111;
+    margin-top:2px;
+    line-height:1;
+    white-space:nowrap;
+}
+
+.jpKey button.jpTapBtn{
+    display:flex!important;
+    align-items:center;
+    justify-content:center;
+    width:25px!important;
+    height:25px!important;
+    min-height:25px!important;
+    padding:0!important;
+    margin-top:3px;
+    border-radius:6px;
+    background:#111827;
+    border:1px solid #f59e0b;
+    font-size:14px!important;
+    position:relative;
+}
+
+.jpKey .qb{
+    position:absolute;
+    top:-6px;
+    right:-6px;
+    background:#dc2626;
+    color:#fff;
+    font-size:7px;
+    font-weight:900;
+    padding:1px 3px;
+    border-radius:10px;
+    min-width:12px;
+    border:1px solid #fff;
+}
+
+/* Small screens */
+@media(max-width:380px){
+    .jackGrid{
+        gap:2px!important;
+    }
+
+    .jpKey{
+        min-height:50px!important;
+    }
+
+    .jpKey .keyName{
+        font-size:6px!important;
+    }
+
+    .jpKey button.jpTapBtn{
+        width:22px!important;
+        height:22px!important;
+        min-height:22px!important;
+        font-size:12px!important;
+    }
+}
 .jpKey{display:flex!important;flex-direction:column;align-items:center;justify-content:space-between;background:#fff;border:2px solid #111827;border-radius:11px;padding:5px 2px;text-align:center;min-height:70px;color:#111;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .jpKey.hasBet{border-color:#f59e0b;background:#fef3c7;box-shadow:0 0 10px rgba(245,158,11,.45)}
 .jpKey .keyBadge{font-size:8px;font-weight:900;background:#111827;color:#fbbf24;display:inline-block;padding:1px 6px;border-radius:6px;letter-spacing:.3px}
