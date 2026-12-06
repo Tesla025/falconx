@@ -36,8 +36,171 @@ header{padding:12px 14px;display:flex;justify-content:space-between;align-items:
 .jpFruit{position:absolute;width:44px;height:44px;background:#fff;border:2px solid #d1d5db;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;color:#111;box-shadow:0 2px 6px rgba(0,0,0,.45);transition:transform .12s ease,border-color .12s ease,background .12s ease}
 .jpFruit small{font-size:7px;font-weight:800;line-height:1.1}
 .jpFruit.glowing{border-color:#f59e0b!important;background:#fde68a!important;transform:scale(1.2)!important;z-index:5}
-.jpFruit.idleGlow{border-color:#22c55e!important;background:#dcfce7!important;transform:scale(1.1);z-index:4}
-.jackSpin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:82px;height:82px;border-radius:50%;background:radial-gradient(circle,#fbbf24,#dc2626);border:3px solid #fff;color:#fff;font-weight:900;font-size:12px;z-index:6;box-shadow:0 0 16px rgba(220,38,38,.7)}
+.jpFruit.idleGlow{border-color:#22c55e!important;background:#dcfce7!important;transform:scale(1.1);z-index:function jpSpin(){
+    unlockSound();
+
+    if(jpSpinning)return;
+    if(!currentUser)return alert('Login first');
+
+    let cfg=jpCfg();
+
+    if(!cfg.enabled)return alert('🚫 Jackpot OFF');
+
+    let today=new Date().toDateString();
+
+    if(cfg.winDay!==today){
+        cfg.winDay=today;
+        cfg.wonToday=0;
+    }
+
+    if(cfg.wonToday>=cfg.maxWin)return alert('Daily limit reached');
+
+    let units=Object.values(jpKeys).reduce((a,b)=>a+b,0);
+    let total=units*0.10;
+
+    if(units===0)return alert('Tap any KEY first!');
+
+    let u=jpUser();
+
+    jpSpinning=true;
+    jpIdleStop();
+
+    document.getElementById('jpSpinBtn').disabled=true;
+
+    playTone(880,.4,0,'square',.45);
+
+    let totalItems=JP_FR.length;
+
+    let keyed=JP_FR.map((f,i)=>({f,i})).filter(x=>!x.f.noKey);
+
+    let noKeyIndices=JP_FR.map((f,i)=>({f,i}))
+        .filter(x=>x.f.noKey)
+        .map(x=>x.i);
+
+    let winner;
+    let willWin=false;
+
+    const allKeysSelected=keyed.every(({i})=>(jpKeys[i]||0)>0);
+
+    const loaded=keyed.map(({i})=>i)
+        .filter(i=>(jpKeys[i]||0)>0);
+
+    // FIX: Selecting all 10 keys guarantees a win.
+    // Admin force mode cannot override this rule.
+    if(allKeysSelected && loaded.length===keyed.length){
+        willWin=true;
+        winner=loaded[Math.floor(Math.random()*loaded.length)];
+    }
+    else if(cfg.mode==='force' && cfg.force>=0 && cfg.force<totalItems){
+        winner=cfg.force;
+        willWin=!JP_FR[winner].noKey && ((jpKeys[winner]||0)>0);
+    }
+    else{
+        willWin=Math.random()*100<cfg.winChance;
+
+        if(willWin && loaded.length){
+            winner=loaded[Math.floor(Math.random()*loaded.length)];
+        }
+        else if(willWin){
+            willWin=false;
+            winner=noKeyIndices.length
+                ?noKeyIndices[Math.floor(Math.random()*noKeyIndices.length)]
+                :Math.floor(Math.random()*totalItems);
+        }
+        else{
+            let unl=keyed.map(({i})=>i)
+                .filter(i=>!jpKeys[i])
+                .concat(noKeyIndices);
+
+            winner=unl.length
+                ?unl[Math.floor(Math.random()*unl.length)]
+                :Math.floor(Math.random()*totalItems);
+        }
+    }
+
+    let steps=35+Math.floor(Math.random()*12);
+
+    steps+=((winner-(steps%totalItems)+totalItems)%totalItems);
+
+    let pos=0;
+
+    let iv=setInterval(()=>{
+        document.querySelectorAll('.jpFruit').forEach(k=>k.classList.remove('glowing'));
+
+        let el=document.getElementById('jpbox-'+(pos%totalItems));
+
+        if(el)el.classList.add('glowing');
+
+        spinTick(pos%totalItems);
+
+        pos++;
+
+        if(pos>=steps){
+            clearInterval(iv);
+
+            document.querySelectorAll('.jpFruit').forEach(k=>k.classList.remove('glowing'));
+
+            let wEl=document.getElementById('jpbox-'+winner);
+
+            if(wEl)wEl.classList.add('glowing');
+
+            setTimeout(()=>{
+                if(wEl)wEl.classList.remove('glowing');
+
+                let f=JP_FR[winner];
+                let qty=jpKeys[winner]||0;
+
+                if(!f.noKey && qty>0 && willWin){
+                    let winAmt=jpCalc(qty,f.p);
+
+                    if(cfg.wonToday+winAmt>cfg.maxWin){
+                        winAmt=Math.max(0.10,cfg.maxWin-cfg.wonToday);
+                    }
+
+                    u.won=(u.won||0)+winAmt;
+                    cfg.wonToday+=winAmt;
+
+                    jpPot=Math.max(1000,jpPot-winAmt);
+                    cfg.pot=jpPot;
+
+                    document.getElementById('jpLast').innerText='Last Win: GH₵'+winAmt.toFixed(2);
+
+                    jpHist.unshift('✅ Won GH₵'+winAmt.toFixed(2)+' on '+f.n);
+
+                    logActivity('🎰 WIN: '+currentUser+' GH₵'+winAmt.toFixed(2),'info');
+
+                    sendTelegramAlert('🎰 JACKPOT WIN!\n'+currentUser+' won GH₵'+winAmt.toFixed(2));
+
+                    showJackpotPopup(true,winAmt,f.e+' '+f.n);
+                }
+                else{
+                    jpHist.unshift('❌ Lost GH₵'+total.toFixed(2)+' - '+f.n+(f.noKey?' (No Key)':''));
+
+                    showJackpotPopup(false,total,f.e+' '+f.n+(f.noKey?' • No Key':''));
+                }
+
+                jpKeys={};
+
+                jpBuildKeys();
+
+                saveDB();
+
+                updateUI();
+
+                document.getElementById('jpHist').innerHTML=jpHist.slice(0,5)
+                    .map(h=>'<div style="padding:3px;border-bottom:1px solid rgba(255,255,255,.15)">'+h+'</div>')
+                    .join('');
+
+                jpSpinning=false;
+
+                document.getElementById('jpSpinBtn').disabled=false;
+
+                jpIdleStart();
+
+            },700);
+        }
+    },85);
+}
 .jackLed{background:#111;border:2px solid #374151;border-radius:10px;padding:5px 3px;margin:6px 0;display:grid;grid-template-columns:repeat(10,1fr);gap:2px}
 .jackLed>div{text-align:center;cursor:pointer;padding:2px 0;border-radius:6px}
 .jackLed .dot{width:8px;height:8px;border-radius:3px;background:#374151;margin:2px auto}
