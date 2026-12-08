@@ -119,4 +119,27 @@ function jpIdleStart(){jpIdleStop();jpIdleT=setInterval(()=>{if(jpSpinning)retur
 function jpSpin(){unlockSound();if(jpSpinning)return;if(!currentUser)return alert('Login first');let cfg=jpCfg();if(!cfg.enabled)return alert('🚫 Jackpot OFF');let today=new Date().toDateString();if(cfg.winDay!==today){cfg.winDay=today;cfg.wonToday=0}if(cfg.wonToday>=cfg.maxWin)return alert('Daily limit reached');let units=Object.values(jpKeys).reduce((a,b)=>a+b,0),total=Math.round(units*(cfg.betPerKey||.10)*100)/100;if(units===0)return alert('Tap any KEY first! Skull get NO key!');let u=jpUser();jpSpinning=true;jpIdleStop();document.getElementById('jpSpinBtn').disabled=true;playTone(880,.4,0,'square',.45);let loaded=Object.keys(jpKeys).map(Number);let unl=JP_FR.map((_,i)=>i).filter(i=>!jpKeys[i]);let trapOn=cfg.trapEnabled!==false;let trapChance=parseFloat(cfg.trapChance)||0;let winner,willWin=false;if(cfg.mode==='force'&&cfg.force>=0){if(cfg.force>=10){winner=JP_SKULL_MAP[cfg.force];willWin=false}else{winner=JP_FRUIT_TO_WHEEL[cfg.force];willWin=true}}else if(trapOn&&trapChance>0&&Math.random()*100<trapChance){winner=JP_TRAP_INDEXES[Math.floor(Math.random()*JP_TRAP_INDEXES.length)];willWin=false}else{let allKeys=JP_FR.every((_,i)=>(jpKeys[i]||0)>0);willWin=allKeys||(Math.random()*100<cfg.winChance);if(willWin){let fIdx=loaded[Math.floor(Math.random()*loaded.length)];winner=JP_FRUIT_TO_WHEEL[fIdx]}else{let uIdx=unl.length?unl[Math.floor(Math.random()*unl.length)]:Math.floor(Math.random()*10);winner=JP_FRUIT_TO_WHEEL[uIdx]}}let steps=35+Math.floor(Math.random()*12);steps+=((winner-(steps%13)+13)%13);let pos=0;let iv=setInterval(()=>{document.querySelectorAll('.jpFruit').forEach(k=>k.classList.remove('glowing'));let el=document.getElementById('jpbox-'+(pos%13));if(el)el.classList.add('glowing');spinTick(pos%13);pos++;if(pos>=steps){clearInterval(iv);document.querySelectorAll('.jpFruit').forEach(k=>k.classList.remove('glowing'));let wEl=document.getElementById('jpbox-'+winner);wEl.classList.add('glowing');setTimeout(()=>{wEl.classList.remove('glowing');let fIdx=JP_WHEEL_TO_FRUIT[winner];let f=JP_TRAP_INDEXES.includes(winner)?JP_TRAP:JP_FR[fIdx];let qty=JP_TRAP_INDEXES.includes(winner)?0:(jpKeys[fIdx]||0);if(JP_TRAP_INDEXES.includes(winner)){let mult=parseFloat(cfg.trapLoss)||2;let extra=Math.round(total*(mult-1)*100)/100;let take=Math.min(u.balance,extra);u.balance=Math.round((u.balance-take)*100)/100;jpPot+=take;jpHist.unshift('Skull hit - Lost GH₵'+(total+take).toFixed(2));logActivity('💀 Jackpot TRAP: '+currentUser+' lost on Skull GH₵'+(total+take).toFixed(2),'jackpot');tg('💀 TRAP '+currentUser+' lost on Skull GH₵'+(total+take).toFixed(2));showJackpotPopup(false,(total+take),'Skull hit! NO KEY!')}else if(qty>0&&willWin){let winAmt=jpCalc(qty,f.p);if(cfg.wonToday+winAmt>cfg.maxWin)winAmt=Math.max(.10,cfg.maxWin-cfg.wonToday);u.won=(u.won||0)+winAmt;cfg.wonToday+=winAmt;document.getElementById('jpLast').innerText='Last: GH₵'+winAmt.toFixed(2);jpHist.unshift('Won GH₵'+winAmt.toFixed(2)+' on '+f.n);logActivity('🎰 Jackpot WIN: '+currentUser+' won GH₵'+winAmt.toFixed(2)+' on '+f.n,'jackpot');tg('🎰 WIN '+currentUser+' GH₵'+winAmt.toFixed(2));showJackpotPopup(true,winAmt,f.e+' '+f.n)}else{jpHist.unshift('Lost GH₵'+total.toFixed(2)+' - '+f.n);logActivity('🎰 Jackpot LOST: '+currentUser+' lost GH₵'+total.toFixed(2)+' on '+f.n,'jackpot');showJackpotPopup(false,total,f.e+' '+f.n)}jpKeys={};jpBuildKeys();saveDB();updateUI();document.getElementById('jpHist').innerHTML=jpHist.slice(0,5).map(h=>'<div style="padding:3px;border-bottom:1px solid rgba(255,255,255,.15)">'+h+'</div>').join('');jpSpinning=false;document.getElementById('jpSpinBtn').disabled=false;jpIdleStart()},700)}},85)}
 document.getElementById('proofFile')?.addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;document.getElementById('proofStatus').innerText='✅ Proof: '+f.name});
 checkRefInvite();try{let s=JSON.parse(localStorage.getItem('falconSession')||'null');if(s&&DB.users&&DB.users[s.name])loginUser(s.name,s.pin,true)}catch(e){}updateLiveFeed();loadCloud();
+</script><style>
+body{background:#ffffff!important;color:#111!important}
+header{background:#ffffff!important;border-bottom:1px solid #ddd!important}
+header div{color:#111!important}
+.card{background:#ffffff!important;border:1px solid #ddd!important;box-shadow:0 2px 8px rgba(0,0,0,.06)!important;color:#111!important}
+input,select{background:#fff!important;color:#111!important;border:1px solid #ccc!important}
+.btn2{background:#f1f1f1!important;border:1px solid #ddd!important;color:#111!important}
+.bundle{background:#fff!important;border:1px solid #ddd!important}
+.menuSheet{background:#fff!important;color:#111!important}
+.menuItem{background:#f8f8f8!important;border:1px solid #ddd!important}
+#aliveToast,.aliveBar,.ticker{display:none!important}
+</style>
+<script>
+(function(){
+try{
+var d=document.getElementById('aliveToast');if(d)d.remove();
+document.querySelectorAll('.aliveBar,.ticker').forEach(function(e){e.remove()});
+var w=document.getElementById('liveListMain');if(w&&w.parentElement)w.parentElement.remove();
+window.updateLiveFeed=function(){};
+window.showAlive=function(){};
+window.updateOnline=function(){};
+}catch(e){}
+})();
 </script></body></html>
