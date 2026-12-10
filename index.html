@@ -240,5 +240,54 @@ let _oldBuildAdmin=window.buildAdmin; window.buildAdmin=function(){ try{ if(_old
 let _oldSwitch=window.switchAdminTab; window.switchAdminTab=function(t){ try{ if(_oldSwitch) _oldSwitch(t); }catch(e){} if(t==='customers'){ try{ if(typeof loadCloud==='function') loadCloud(true); }catch(e){} setTimeout(window.renderAdminReferrals,500); } };
 setInterval(function(){ try{ let am=document.getElementById('adminMain'); if(am && !am.classList.contains('hidden')) window.renderAdminReferrals(); }catch(e){} },2000);
 },800);
-</script></body></html>
+</script><!-- ===== FIX: CUSTOMER TASKS WHITE ===== -->
+<script>
+setTimeout(function(){
+window.renderTasksPage = function(){
+  try{
+    if(typeof ensureDB==='function') ensureDB();
+    if(!Array.isArray(DB.tasks)) DB.tasks=[];
+    if(!Array.isArray(DB.taskCompletions)) DB.taskCompletions=[];
+    let box=document.getElementById('tasksList');
+    if(!box) return;
+    let approved=DB.tasks.filter(t=>t.status==='APPROVED');
+    let mine=(DB.taskCompletions||[]).filter(c=> (c.user||'').toLowerCase().replace(/[^a-z0-9]/g,'')===(currentUser||'').toLowerCase().replace(/[^a-z0-9]/g,''));
+    let myTasks=DB.tasks.filter(t=> (t.creator||'').toLowerCase().replace(/[^a-z0-9]/g,'')===(currentUser||'').toLowerCase().replace(/[^a-z0-9]/g,''));
+
+    // WHITE CARD STYLE
+    let whiteCard='background:#fff;color:#000;border:1px solid #ddd;border-radius:12px;padding:12px;margin:8px 0';
+    let whiteText='color:#000';
+    let greyText='color:#555';
+
+    if(!approved.length) box.innerHTML='<p style="color:#666">No tasks yet. Check later.</p>';
+    else box.innerHTML=approved.map(t=>
+      '<div style="'+whiteCard+'">'
+      +'<b style="'+whiteText+'">📋 '+t.title+'</b> <span style="float:right;color:#00a651;font-weight:800">GH₵'+t.reward+'</span><br>'
+      +'<small style="'+greyText+'">'+(t.desc||'')+'</small><br>'
+      +'<small style="'+greyText+'">By: '+t.creator+' • Done: '+(t.done||0)+'/'+(t.max||100)+' • '+(t.needUser?'Username: Optional':'Username: Not needed')+'</small><br>'
+      +'<button type="button" class="btn" style="margin-top:8px;background:#00c853" onclick="doTask(\''+t.id+'\')">✅ Do Task - Earn GH₵'+t.reward+'</button>'
+      +'</div>'
+    ).join('');
+
+    let m=document.getElementById('myTaskCompletions');
+    if(m) m.innerHTML=mine.length?mine.map(c=>'<div style="background:#fff;color:#000;padding:8px;border-bottom:1px solid #eee">'+c.title+' • GH₵'+c.reward+' • <b>'+c.status+'</b> • '+(c.username?'User: '+c.username+' • ':'')+(c.proofImg?'<br><img src="'+c.proofImg+'" style="width:100px;border-radius:8px;margin-top:4px;border:1px solid #ddd">':'')+'</div>').join(''):'<p style="color:#666">No submissions yet</p>';
+
+    let mt=document.getElementById('myPostedTasks');
+    if(mt) mt.innerHTML=myTasks.length?myTasks.map(t=>'<div style="background:#fff;color:#000;padding:8px;border-bottom:1px solid #eee">'+t.title+' • GH₵'+t.reward+' • <b>'+t.status+'</b></div>').join(''):'<p style="color:#666">You never post task yet</p>';
+
+    // Also force the whole Tasks page cards to white
+    let page=document.getElementById('page-tasks');
+    if(page){
+      page.querySelectorAll('.card').forEach(c=>{ c.style.background='#fff'; c.style.color='#000'; });
+      page.querySelectorAll('.card b, .card h2, .card h3').forEach(e=>{ e.style.color='#000'; });
+      page.querySelectorAll('.card p').forEach(e=>{ e.style.color='#333'; });
+    }
+  }catch(e){ console.log(e); }
+};
+console.log('✅ WHITE TASKS PATCH LOADED');
+// Refresh now if tasks page dey open
+try{ if(!document.getElementById('page-tasks').classList.contains('hidden')) window.renderTasksPage(); }catch(e){}
+},1000);
+</script>
+<!-- ===== END WHITE FIX ===== --></body></html>
 <!-- ===== END V8 ===== -->
