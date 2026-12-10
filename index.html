@@ -142,205 +142,103 @@ window.showAlive=function(){};
 window.updateOnline=function(){};
 }catch(e){}
 })();
-</script><!-- ===== FALCON X V7 - TASKS + REFERRAL + DELETE ===== -->
+</script><!-- ===== FALCON X V8 - WHITE ADMIN + SCREENSHOT PROOF + OPTIONAL USERNAME ===== -->
 <script>
 setTimeout(function(){
-console.log('✅ V7 TASKS LOADED');
+console.log('✅ V8 LOADED');
 function normRef(s){ try{s=decodeURIComponent(s||'')}catch(e){} return (s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
 window.normRef=normRef;
 window.getPendingRef=function(){ try{ let u=new URL(location.href); let r=u.searchParams.get('ref')||localStorage.getItem('falconPendingRef')||''; if(r){ try{r=decodeURIComponent(r)}catch(e){} localStorage.setItem('falconPendingRef',r);} return r||''; }catch(e){ return localStorage.getItem('falconPendingRef')||''; } };
 function ensureTasks(){ ensureDB(); if(!Array.isArray(DB.tasks)) DB.tasks=[]; if(!Array.isArray(DB.taskCompletions)) DB.taskCompletions=[]; }
 
-// ===== REFERRAL (from before) =====
-window.creditReferrer=function(newName,ref){
-  if(!ref) return null; try{ ensureDB(); }catch(e){}
-  let want=normRef(ref); if(!want) return null;
-  let rn=Object.keys(DB.users||{}).find(n=>normRef(n)===want);
-  if(!rn||normRef(rn)===normRef(newName)) return null;
-  if((DB.referrals||[]).find(x=>normRef(x.referrer)===normRef(rn)&&normRef(x.invited)===normRef(newName))) return null;
-  let ru=fixUser(rn); ru.balance=Math.round((ru.balance+1)*100)/100; ru.refEarned=(ru.refEarned||0)+1; ru.refCount=(ru.refCount||0)+1;
-  if(!Array.isArray(DB.referrals)) DB.referrals=[];
-  DB.referrals.unshift({referrer:rn,invited:newName,reward:1,time:new Date().toLocaleString()});
-  try{ if(DB.users[newName]) DB.users[newName].referredBy=rn; }catch(e){}
-  try{ logActivity('🎁 REFERRAL: '+rn+' invited '+newName+' +GH₵1.00','referral'); }catch(e){}
-  try{ saveDB(); }catch(e){} return rn;
-};
+// ===== REFERRAL =====
+window.creditReferrer=function(newName,ref){ if(!ref) return null; try{ ensureDB(); }catch(e){} let want=normRef(ref); if(!want) return null; let rn=Object.keys(DB.users||{}).find(n=>normRef(n)===want); if(!rn||normRef(rn)===normRef(newName)) return null; if((DB.referrals||[]).find(x=>normRef(x.referrer)===normRef(rn)&&normRef(x.invited)===normRef(newName))) return null; let ru=fixUser(rn); ru.balance=Math.round((ru.balance+1)*100)/100; ru.refEarned=(ru.refEarned||0)+1; ru.refCount=(ru.refCount||0)+1; if(!Array.isArray(DB.referrals)) DB.referrals=[]; DB.referrals.unshift({referrer:rn,invited:newName,reward:1,time:new Date().toLocaleString()}); try{ if(DB.users[newName]) DB.users[newName].referredBy=rn; }catch(e){} try{ logActivity('🎁 REFERRAL: '+rn+' invited '+newName+' +GH₵1.00','referral'); }catch(e){} try{ saveDB(); }catch(e){} return rn; };
 let _oldCreate=window.createAccount;
 window.createAccount=function(){ try{ let nEl=document.getElementById('newName'); let refEl=document.getElementById('refCodeInput'); let refNow=(refEl&&refEl.value?refEl.value.trim():'')||window.getPendingRef(); if(refNow) localStorage.setItem('falconPendingRef',refNow); let r=_oldCreate.apply(this,arguments); setTimeout(function(){ try{ let n=nEl?nEl.value.trim():''; if(n){ ensureDB(); if(refNow&&DB.users[n]){ let rn=Object.keys(DB.users||{}).find(x=>normRef(x)===normRef(refNow)); if(rn) DB.users[n].referredBy=rn; } try{saveDB();}catch(e){} window.creditReferrer(n,refNow); try{saveDB();}catch(e){} } }catch(e){} },300); return r; }catch(e){ return _oldCreate.apply(this,arguments); } };
 
-// ===== DELETE CUSTOMER =====
+// ===== DELETE =====
 window.isCustomerActive=function(name){ try{ let u=(DB.users||{})[name]; if(!u) return false; return (u.orders||[]).length>0||(u.deposits||[]).length>0||(u.wd||[]).length>0||(u.balance||0)>0||(DB.deposits||[]).some(d=>normRef(d.user)===normRef(name))||(DB.orders||[]).some(o=>normRef(o.user)===normRef(name)); }catch(e){ return false; } };
-window.deleteCustomer=function(name){
-  try{ ensureDB(); let u=DB.users[name]; if(!u) return alert('No found: '+name);
-    let active=window.isCustomerActive(name);
-    if(!confirm('🗑️ DELETE '+name+'?\nBal: GH₵'+(u.balance||0).toFixed(2)+'\nStatus: '+(active?'⚠️ ACTIVE':'✅ INACTIVE')+'\n\nDelete PERMANENTLY?')) return;
-    if(active && !confirm('⚠️ ACTIVE CUSTOMER! Are you SURE?')) return;
-    delete DB.users[name];
-    if(Array.isArray(DB.referrals)) DB.referrals=DB.referrals.filter(x=>normRef(x.invited)!==normRef(name));
-    if(Array.isArray(DB.orders)) DB.orders=DB.orders.filter(o=>normRef(o.user)!==normRef(name));
-    if(Array.isArray(DB.deposits)) DB.deposits=DB.deposits.filter(d=>normRef(d.user)!==normRef(name));
-    if(Array.isArray(DB.wd)) DB.wd=DB.wd.filter(w=>normRef(w.user)!==normRef(name));
-    try{ logActivity('🗑️ Admin deleted: '+name,'delete'); }catch(e){}
-    try{ saveDB(); }catch(e){} alert('✅ '+name+' deleted!'); window.renderAdminReferrals();
-  }catch(e){ alert('Delete error: '+e.message); }
-};
+window.deleteCustomer=function(name){ try{ ensureDB(); let u=DB.users[name]; if(!u) return alert('No found: '+name); let active=window.isCustomerActive(name); if(!confirm('🗑️ DELETE '+name+'?\nBal: GH₵'+(u.balance||0).toFixed(2)+'\nStatus: '+(active?'⚠️ ACTIVE':'✅ INACTIVE')+'\n\nDelete PERMANENTLY?')) return; if(active && !confirm('⚠️ ACTIVE! Are you SURE?')) return; delete DB.users[name]; if(Array.isArray(DB.referrals)) DB.referrals=DB.referrals.filter(x=>normRef(x.invited)!==normRef(name)); if(Array.isArray(DB.orders)) DB.orders=DB.orders.filter(o=>normRef(o.user)!==normRef(name)); if(Array.isArray(DB.deposits)) DB.deposits=DB.deposits.filter(d=>normRef(d.user)!==normRef(name)); if(Array.isArray(DB.wd)) DB.wd=DB.wd.filter(w=>normRef(w.user)!==normRef(name)); try{ logActivity('🗑️ Admin deleted: '+name,'delete'); }catch(e){} try{ saveDB(); }catch(e){} alert('✅ '+name+' deleted!'); window.renderAdminReferrals(); }catch(e){ alert('Delete error: '+e.message); } };
 
-// ===== TASKS SYSTEM =====
-window.adminCreateTask=function(){
-  try{
-    ensureTasks();
-    let title=(document.getElementById('adminTaskTitle')||{}).value||''; title=title.trim();
-    let desc=(document.getElementById('adminTaskDesc')||{}).value||''; desc=desc.trim();
-    let reward=parseFloat((document.getElementById('adminTaskReward')||{}).value||0);
-    let maxC=parseInt((document.getElementById('adminTaskMax')||{}).value||0)||100;
-    if(!title) return alert('Enter task title');
-    if(!reward||reward<=0) return alert('Enter reward GH₵');
-    DB.tasks.unshift({id:'T'+Date.now(), title:title, desc:desc, reward:reward, max:maxC, done:0, creator:'ADMIN', status:'APPROVED', time:new Date().toLocaleString()});
-    try{ logActivity('📋 New Task: '+title+' GH₵'+reward,'task'); }catch(e){}
-    try{ saveDB(); }catch(e){}
-    alert('✅ Task posted! Customers fit see am now.');
-    ['adminTaskTitle','adminTaskDesc','adminTaskReward','adminTaskMax'].forEach(id=>{ let e=document.getElementById(id); if(e) e.value=''; });
-    window.renderAdminReferrals(); window.renderTasksPage();
-  }catch(e){ alert(e.message); }
-};
+// ===== TASKS =====
+window.adminCreateTask=function(){ try{ ensureTasks(); let title=(document.getElementById('adminTaskTitle')||{}).value||''; title=title.trim(); let desc=(document.getElementById('adminTaskDesc')||{}).value||''; desc=desc.trim(); let reward=parseFloat((document.getElementById('adminTaskReward')||{}).value||0); let maxC=parseInt((document.getElementById('adminTaskMax')||{}).value||0)||100; let needUser=document.getElementById('adminTaskNeedUser')?document.getElementById('adminTaskNeedUser').checked:false; if(!title) return alert('Enter task title'); if(!reward||reward<=0) return alert('Enter reward GH₵'); DB.tasks.unshift({id:'T'+Date.now(),title:title,desc:desc,reward:reward,max:maxC,done:0,creator:'ADMIN',status:'APPROVED',needUser:needUser,time:new Date().toLocaleString()}); try{ logActivity('📋 New Task: '+title+' GH₵'+reward,'task'); }catch(e){} try{ saveDB(); }catch(e){} alert('✅ Task posted!'); ['adminTaskTitle','adminTaskDesc','adminTaskReward','adminTaskMax'].forEach(id=>{ let e=document.getElementById(id); if(e) e.value=''; }); window.renderAdminReferrals(); window.renderTasksPage(); }catch(e){ alert(e.message); } };
+window.customerSubmitTask=function(){ try{ ensureTasks(); if(!currentUser) return alert('Login first'); let title=(document.getElementById('myTaskTitle')||{}).value||''; title=title.trim(); let desc=(document.getElementById('myTaskDesc')||{}).value||''; desc=desc.trim(); let reward=parseFloat((document.getElementById('myTaskReward')||{}).value||0); let needUser=document.getElementById('myTaskNeedUser')?document.getElementById('myTaskNeedUser').checked:false; if(!title) return alert('Enter task title'); if(!reward||reward<=0) return alert('Enter reward'); DB.tasks.unshift({id:'T'+Date.now(),title:title,desc:desc,reward:reward,max:100,done:0,creator:currentUser,status:'PENDING',needUser:needUser,time:new Date().toLocaleString()}); try{ logActivity('📋 Task submitted: '+title+' by '+currentUser,'task'); }catch(e){} try{ saveDB(); }catch(e){} alert('✅ Task sent to Admin for approval!'); ['myTaskTitle','myTaskDesc','myTaskReward'].forEach(id=>{ let e=document.getElementById(id); if(e) e.value=''; }); window.renderTasksPage(); }catch(e){ alert(e.message); } };
+window.approveTask=function(id){ try{ ensureTasks(); let t=DB.tasks.find(x=>x.id===id); if(!t) return; t.status='APPROVED'; try{ saveDB(); }catch(e){} alert('✅ Task approved!'); window.renderAdminReferrals(); window.renderTasksPage(); }catch(e){ alert(e.message); } };
+window.rejectTask=function(id){ try{ ensureTasks(); if(!confirm('Reject this task?')) return; DB.tasks=DB.tasks.filter(x=>x.id!==id); try{ saveDB(); }catch(e){} window.renderAdminReferrals(); window.renderTasksPage(); }catch(e){} };
 
-window.customerSubmitTask=function(){
-  try{
-    ensureTasks();
-    if(!currentUser) return alert('Login first');
-    let title=(document.getElementById('myTaskTitle')||{}).value||''; title=title.trim();
-    let desc=(document.getElementById('myTaskDesc')||{}).value||''; desc=desc.trim();
-    let reward=parseFloat((document.getElementById('myTaskReward')||{}).value||0);
-    if(!title) return alert('Enter task title');
-    if(!reward||reward<=0) return alert('Enter reward you go pay (GH₵)');
-    // Customer must have balance to pay reward? Check - if no, warn but still allow pending
-    DB.tasks.unshift({id:'T'+Date.now(), title:title, desc:desc, reward:reward, max:100, done:0, creator:currentUser, status:'PENDING', time:new Date().toLocaleString()});
-    try{ logActivity('📋 Task submitted for approval: '+title+' by '+currentUser,'task'); }catch(e){}
-    try{ saveDB(); }catch(e){}
-    alert('✅ Task sent to Admin for approval!\nE go show for customers after Admin approve am.');
-    ['myTaskTitle','myTaskDesc','myTaskReward'].forEach(id=>{ let e=document.getElementById(id); if(e) e.value=''; });
-    window.renderTasksPage();
-  }catch(e){ alert(e.message); }
-};
-
-window.approveTask=function(id){
-  try{ ensureTasks(); let t=DB.tasks.find(x=>x.id===id); if(!t) return; t.status='APPROVED'; try{ logActivity('✅ Task approved: '+t.title,'task'); }catch(e){} try{ sendNotifToUser(t.creator,'✅ Your task "'+t.title+'" don approve!'); }catch(e){} try{ saveDB(); }catch(e){} alert('✅ Task approved!'); window.renderAdminReferrals(); window.renderTasksPage(); }catch(e){ alert(e.message); }
-};
-window.rejectTask=function(id){
-  try{ ensureTasks(); if(!confirm('Reject this task?')) return; DB.tasks=DB.tasks.filter(x=>x.id!==id); try{ saveDB(); }catch(e){} window.renderAdminReferrals(); window.renderTasksPage(); }catch(e){}
-};
-
+// ===== DO TASK - WITH SCREENSHOT UPLOAD + OPTIONAL USERNAME =====
 window.doTask=function(id){
   try{
     ensureTasks(); if(!currentUser) return alert('Login first');
     let t=DB.tasks.find(x=>x.id===id); if(!t) return;
     if(t.creator===currentUser) return alert('You no fit do your own task');
     if((DB.taskCompletions||[]).some(c=>c.taskId===id && normRef(c.user)===normRef(currentUser) && c.status!=='REJECTED')) return alert('You don already submit this task');
-    if(t.done>=t.max) return alert('This task don full');
-    let proof=prompt('📋 TASK: '+t.title+'\n\n'+t.desc+'\n\nReward: GH₵'+t.reward+'\n\nAfter you do am, paste proof here (link / username / screenshot description):');
-    if(!proof) return;
-    DB.taskCompletions.unshift({id:'C'+Date.now(), taskId:id, title:t.title, reward:t.reward, creator:t.creator, user:currentUser, proof:proof, status:'PENDING', time:new Date().toLocaleString()});
-    try{ logActivity('📋 '+currentUser+' submitted task: '+t.title,'task'); }catch(e){}
-    try{ saveDB(); }catch(e){}
-    alert('✅ Proof submitted! Admin go check am and pay you GH₵'+t.reward+' if e correct.');
-    window.renderTasksPage();
+    if(t.done>=t.max) return alert('Task don full');
+    // Remove old modal
+    let old=document.getElementById('taskProofModal'); if(old) old.remove();
+    let modal=document.createElement('div'); modal.id='taskProofModal';
+    modal.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px';
+    modal.innerHTML='<div style="background:#fff;color:#000;border-radius:16px;padding:16px;width:100%;max-width:420px;max-height:90vh;overflow:auto">'
+      +'<h3 style="color:#000;margin:0">📋 '+t.title+'</h3><p style="color:#333;font-size:13px">'+t.desc+'</p><p><b>Reward: GH₵'+t.reward+'</b></p>'
+      +'<label style="font-size:13px;color:#000"><b>Username <span style="color:#888">(Optional)</span></b><br><small style="color:#666">If task need username, put am here. If not, leave blank.</small></label>'
+      +'<input id="taskProofUsername" placeholder="Your username for this task (optional)" style="width:100%;padding:10px;border-radius:10px;margin:6px 0;background:#fff;color:#000;border:1px solid #ccc">'
+      +'<label style="font-size:13px;color:#000"><b>📸 Upload Screenshot <span style="color:red">*</span></b></label>'
+      +'<input id="taskProofImage" type="file" accept="image/*" style="width:100%;padding:10px;border-radius:10px;margin:6px 0;background:#f5f5f5;color:#000;border:1px solid #ccc">'
+      +'<img id="taskProofPreview" style="width:100%;border-radius:10px;display:none;margin:6px 0">'
+      +'<label style="font-size:13px;color:#000"><b>Note (Optional)</b></label><textarea id="taskProofNote" placeholder="Any extra info..." style="width:100%;padding:10px;border-radius:10px;margin:6px 0;background:#fff;color:#000;border:1px solid #ccc"></textarea>'
+      +'<button type="button" id="taskProofSubmit" class="btn" style="width:100%;background:#00c853">✅ Submit Proof</button>'
+      +'<button type="button" onclick="document.getElementById(\'taskProofModal\').remove()" class="btn2" style="width:100%;margin-top:6px;background:#eee;color:#000">Cancel</button></div>';
+    document.body.appendChild(modal);
+    let fileInput=document.getElementById('taskProofImage');
+    let preview=document.getElementById('taskProofPreview');
+    let imgData='';
+    fileInput.onchange=function(){ let f=fileInput.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ imgData=e.target.result; preview.src=imgData; preview.style.display='block'; }; r.readAsDataURL(f); };
+    document.getElementById('taskProofSubmit').onclick=function(){
+      if(!imgData) return alert('📸 Please upload screenshot first!');
+      let username=(document.getElementById('taskProofUsername').value||'').trim(); // OPTIONAL - fit blank
+      let note=(document.getElementById('taskProofNote').value||'').trim();
+      DB.taskCompletions.unshift({id:'C'+Date.now(), taskId:id, title:t.title, reward:t.reward, creator:t.creator, user:currentUser, username:username, proof:note, proofImg:imgData, status:'PENDING', time:new Date().toLocaleString()});
+      try{ logActivity('📋 '+currentUser+' submitted task: '+t.title,'task'); }catch(e){}
+      try{ saveDB(); }catch(e){}
+      modal.remove();
+      alert('✅ Screenshot submitted! Admin go check am and pay you GH₵'+t.reward);
+      window.renderTasksPage();
+    };
   }catch(e){ alert(e.message); }
 };
-
-window.approveCompletion=function(cid){
-  try{
-    ensureTasks(); let c=DB.taskCompletions.find(x=>x.id===cid); if(!c||c.status!=='PENDING') return;
-    let t=DB.tasks.find(x=>x.id===c.taskId);
-    c.status='APPROVED';
-    if(t) t.done=(t.done||0)+1;
-    // Pay worker
-    let u=fixUser(c.user); u.balance=Math.round((u.balance+c.reward)*100)/100;
-    // If task creator be customer (not ADMIN), deduct from creator if e get balance - else admin pays
-    if(c.creator && c.creator!=='ADMIN' && DB.users[c.creator]){
-      let cu=fixUser(c.creator);
-      if(cu.balance>=c.reward) cu.balance=Math.round((cu.balance-c.reward)*100)/100;
-    }
-    try{ logActivity('✅ Task paid: '+c.user+' +GH₵'+c.reward+' for '+c.title,'task'); }catch(e){}
-    try{ sendNotifToUser(c.user,'✅ Task approved! GH₵'+c.reward+' don enter wallet for "'+c.title+'"'); }catch(e){}
-    try{ saveDB(); }catch(e){} alert('✅ Paid GH₵'+c.reward+' to '+c.user); window.renderAdminReferrals(); window.renderTasksPage();
-  }catch(e){ alert(e.message); }
-};
-window.rejectCompletion=function(cid){
-  try{ ensureTasks(); if(!confirm('Reject this completion? Worker no go get paid.')) return; let c=DB.taskCompletions.find(x=>x.id===cid); if(c) c.status='REJECTED'; try{ saveDB(); }catch(e){} window.renderAdminReferrals(); window.renderTasksPage(); }catch(e){}
-};
+window.approveCompletion=function(cid){ try{ ensureTasks(); let c=DB.taskCompletions.find(x=>x.id===cid); if(!c||c.status!=='PENDING') return; let t=DB.tasks.find(x=>x.id===c.taskId); c.status='APPROVED'; if(t) t.done=(t.done||0)+1; let u=fixUser(c.user); u.balance=Math.round((u.balance+c.reward)*100)/100; if(c.creator && c.creator!=='ADMIN' && DB.users[c.creator]){ let cu=fixUser(c.creator); if(cu.balance>=c.reward) cu.balance=Math.round((cu.balance-c.reward)*100)/100; } try{ sendNotifToUser(c.user,'✅ Task approved! GH₵'+c.reward+' don enter wallet'); }catch(e){} try{ saveDB(); }catch(e){} alert('✅ Paid GH₵'+c.reward+' to '+c.user); window.renderAdminReferrals(); window.renderTasksPage(); }catch(e){ alert(e.message); } };
+window.rejectCompletion=function(cid){ try{ ensureTasks(); if(!confirm('Reject this completion?')) return; let c=DB.taskCompletions.find(x=>x.id===cid); if(c) c.status='REJECTED'; try{ saveDB(); }catch(e){} window.renderAdminReferrals(); window.renderTasksPage(); }catch(e){} };
 
 // ===== CUSTOMER TASKS PAGE =====
-window.renderTasksPage=function(){
-  try{
-    ensureTasks();
-    let box=document.getElementById('tasksList');
-    if(!box) return;
-    let approved=DB.tasks.filter(t=>t.status==='APPROVED');
-    let mine=(DB.taskCompletions||[]).filter(c=>normRef(c.user)===normRef(currentUser));
-    let myTasks=DB.tasks.filter(t=>normRef(t.creator)===normRef(currentUser));
-    let html='';
-    if(!approved.length) html+='<p style="color:#aaa">No tasks yet. Check later.</p>';
-    else html+=approved.map(t=>'<div style="padding:12px;border:1px solid rgba(255,255,255,.15);border-radius:12px;margin:8px 0;background:#111"><b>📋 '+t.title+'</b> <span style="float:right;color:#00ff9d">GH₵'+t.reward+'</span><br><small>'+t.desc+'</small><br><small>By: '+t.creator+' • Done: '+(t.done||0)+'/'+(t.max||100)+'</small><br><button type="button" class="btn" style="margin-top:8px" onclick="doTask(\''+t.id+'\')">✅ Do Task - Earn GH₵'+t.reward+'</button></div>').join('');
-    box.innerHTML=html;
-    let m=document.getElementById('myTaskCompletions');
-    if(m) m.innerHTML=mine.length?mine.map(c=>'<div style="padding:8px;border-bottom:1px solid rgba(255,255,255,.15)">'+c.title+' • GH₵'+c.reward+' • <b>'+c.status+'</b> • '+c.time+'</div>').join(''):'No submissions yet';
-    let mt=document.getElementById('myPostedTasks');
-    if(mt) mt.innerHTML=myTasks.length?myTasks.map(t=>'<div style="padding:8px;border-bottom:1px solid rgba(255,255,255,.15)">'+t.title+' • GH₵'+t.reward+' • <b>'+t.status+'</b></div>').join(''):'You never post task yet';
-  }catch(e){}
-};
+window.renderTasksPage=function(){ try{ ensureTasks(); let box=document.getElementById('tasksList'); if(!box) return; let approved=DB.tasks.filter(t=>t.status==='APPROVED'); let mine=(DB.taskCompletions||[]).filter(c=>normRef(c.user)===normRef(currentUser)); let myTasks=DB.tasks.filter(t=>normRef(t.creator)===normRef(currentUser)); box.innerHTML=!approved.length?'<p style="color:#aaa">No tasks yet.</p>':approved.map(t=>'<div style="padding:12px;border:1px solid rgba(255,255,255,.15);border-radius:12px;margin:8px 0;background:#111"><b>📋 '+t.title+'</b> <span style="float:right;color:#00ff9d">GH₵'+t.reward+'</span><br><small>'+t.desc+'</small><br><small>By: '+t.creator+' • Done: '+(t.done||0)+'/'+(t.max||100)+' • '+(t.needUser?'Username required (optional field)':'Username: Not needed')+'</small><br><button type="button" class="btn" style="margin-top:8px" onclick="doTask(\''+t.id+'\')">✅ Do Task - Earn GH₵'+t.reward+'</button></div>').join(''); let m=document.getElementById('myTaskCompletions'); if(m) m.innerHTML=mine.length?mine.map(c=>'<div style="padding:8px;border-bottom:1px solid rgba(255,255,255,.15)">'+c.title+' • GH₵'+c.reward+' • <b>'+c.status+'</b> • '+(c.username?'User: '+c.username+' • ':'')+(c.proofImg?'<br><img src="'+c.proofImg+'" style="width:100px;border-radius:8px;margin-top:4px">':'')+'</div>').join(''):'No submissions yet'; let mt=document.getElementById('myPostedTasks'); if(mt) mt.innerHTML=myTasks.length?myTasks.map(t=>'<div style="padding:8px;border-bottom:1px solid rgba(255,255,255,.15)">'+t.title+' • GH₵'+t.reward+' • <b>'+t.status+'</b></div>').join(''):'You never post task yet'; }catch(e){} };
 
-// ===== ADMIN VIEW (Referral + Customers + Tasks) =====
+// ===== ADMIN VIEW - WHITE BACKGROUND =====
 window.renderAdminReferrals=function(){
   try{
     ensureTasks(); ensureDB();
     let list=(DB.referrals||[]); let total=list.reduce((a,x)=>a+(x.reward||0),0);
-    let pendingTasks=DB.tasks.filter(t=>t.status==='PENDING');
-    let pendingComp=(DB.taskCompletions||[]).filter(c=>c.status==='PENDING');
+    let pendingTasks=DB.tasks.filter(t=>t.status==='PENDING'); let pendingComp=(DB.taskCompletions||[]).filter(c=>c.status==='PENDING');
     let names=Object.keys(DB.users||{});
     list.forEach(x=>{ if(x.invited && !names.find(n=>normRef(n)===normRef(x.invited))) names.push(x.invited+' (via referral)'); });
-    let custHtml=names.length?names.map(n=>{
-      let clean=n.replace(' (via referral)',''); let u=DB.users[clean]||{};
-      let rb=u.referredBy||(list.find(x=>normRef(x.invited)===normRef(clean))?list.find(x=>normRef(x.invited)===normRef(clean)).referrer:'-');
-      let active=window.isCustomerActive(clean);
-      let badge=active?'<span style="background:#00c853;color:#fff;padding:2px 8px;border-radius:20px;font-size:11px">● ACTIVE</span>':'<span style="background:#666;color:#fff;padding:2px 8px;border-radius:20px;font-size:11px">○ INACTIVE</span>';
-      return '<div style="padding:10px;border-bottom:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;align-items:center;gap:8px"><div>👤 <b>'+clean+'</b> '+badge+'<br><small>Bal: GH₵'+((u.balance||0).toFixed?(u.balance||0).toFixed(2):0)+' • Referred By: <b style="color:#a78bfa">'+rb+'</b></small></div><button type="button" onclick="deleteCustomer(\''+clean.replace(/'/g,"\\'")+'\')" style="background:#ef4444;border:none;color:#fff;padding:8px 12px;border-radius:10px;font-weight:800">🗑️ Delete</button></div>';
-    }).join(''):'<p style="color:#aaa">No customers yet.</p>';
-    let taskHtml='<div style="background:#111;border:2px solid #f59e0b;border-radius:14px;padding:12px;margin:10px 0"><h3>📋 Post New Task (Admin)</h3><input id="adminTaskTitle" placeholder="Task Title e.g. Follow our TikTok" style="width:100%;padding:10px;border-radius:10px;margin:4px 0;background:#222;color:#fff;border:1px solid #444"><textarea id="adminTaskDesc" placeholder="What customer must do? Steps..." style="width:100%;padding:10px;border-radius:10px;margin:4px 0;background:#222;color:#fff;border:1px solid #444"></textarea><div style="display:flex;gap:6px"><input id="adminTaskReward" type="number" placeholder="Reward GH₵" style="flex:1;padding:10px;border-radius:10px;background:#222;color:#fff;border:1px solid #444"><input id="adminTaskMax" type="number" placeholder="Max people (100)" style="flex:1;padding:10px;border-radius:10px;background:#222;color:#fff;border:1px solid #444"></div><button type="button" class="btn" style="margin-top:8px" onclick="adminCreateTask()">📋 Post Task</button>'
-      +'<h4 style="margin-top:14px">⏳ Tasks Waiting Approval ('+pendingTasks.length+')</h4>'+(pendingTasks.length?pendingTasks.map(t=>'<div style="padding:8px;border-bottom:1px solid rgba(255,255,255,.15)">📋 <b>'+t.title+'</b> by <b>'+t.creator+'</b> • GH₵'+t.reward+'<br><small>'+t.desc+'</small><br><button type="button" onclick="approveTask(\''+t.id+'\')" style="background:#00c853;border:none;color:#fff;padding:7px 12px;border-radius:8px;font-weight:800;margin:4px 4px 0 0">✅ Approve</button><button type="button" onclick="rejectTask(\''+t.id+'\')" style="background:#ef4444;border:none;color:#fff;padding:7px 12px;border-radius:8px;font-weight:800">❌ Reject</button></div>').join(''):'<p style="color:#aaa">No pending tasks</p>')
-      +'<h4 style="margin-top:14px">💰 Completions Waiting Payment ('+pendingComp.length+')</h4>'+(pendingComp.length?pendingComp.map(c=>'<div style="padding:8px;border-bottom:1px solid rgba(255,255,255,.15)">✅ <b>'+c.user+'</b> did <b>'+c.title+'</b> • Pay GH₵'+c.reward+'<br><small>Proof: '+c.proof+'</small><br><button type="button" onclick="approveCompletion(\''+c.id+'\')" style="background:#00c853;border:none;color:#fff;padding:7px 12px;border-radius:8px;font-weight:800;margin:4px 4px 0 0">✅ Approve & Pay</button><button type="button" onclick="rejectCompletion(\''+c.id+'\')" style="background:#ef4444;border:none;color:#fff;padding:7px 12px;border-radius:8px;font-weight:800">❌ Reject</button></div>').join(''):'<p style="color:#aaa">No pending completions</p>')
-      +'<h4 style="margin-top:14px">📋 All Approved Tasks</h4>'+DB.tasks.filter(t=>t.status==='APPROVED').map(t=>'<div style="padding:6px;border-bottom:1px solid rgba(255,255,255,.1)">'+t.title+' • GH₵'+t.reward+' • Done '+(t.done||0)+'/'+(t.max||100)+' • By '+t.creator+'</div>').join('')+'</div>';
-    let html='<div id="adminReferralsBox" style="border:2px solid #7c3aed;border-radius:14px;padding:12px;margin:10px 0;background:#111"><h3>🎁 Referrals</h3><p>Total: <b>'+list.length+'</b> • Paid: GH₵'+total.toFixed(2)+'</p>'+taskHtml+'<h3 style="margin-top:12px">👥 All Customers ('+names.length+')</h3>'+custHtml+'</div>';
-    let target=document.getElementById('adminTab-customers')||document.getElementById('adminMain');
-    if(!target) return; let old=document.getElementById('adminReferralsBox'); if(old) old.outerHTML=html; else target.insertAdjacentHTML('afterbegin',html);
+    // WHITE STYLES
+    let whiteBox='background:#fff;color:#000;border-radius:14px;padding:12px;margin:10px 0;border:2px solid #ddd';
+    let whiteRow='padding:10px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;color:#000';
+    let custHtml=names.length?names.map(n=>{ let clean=n.replace(' (via referral)',''); let u=DB.users[clean]||{}; let rb=u.referredBy||(list.find(x=>normRef(x.invited)===normRef(clean))?list.find(x=>normRef(x.invited)===normRef(clean)).referrer:'-'); let active=window.isCustomerActive(clean); let badge=active?'<span style="background:#00c853;color:#fff;padding:2px 8px;border-radius:20px;font-size:11px">● ACTIVE</span>':'<span style="background:#999;color:#fff;padding:2px 8px;border-radius:20px;font-size:11px">○ INACTIVE</span>'; return '<div style="'+whiteRow+'"><div>👤 <b style="color:#000">'+clean+'</b> '+badge+'<br><small style="color:#333">Bal: GH₵'+((u.balance||0).toFixed?(u.balance||0).toFixed(2):0)+' • Referred By: <b style="color:#7c3aed">'+rb+'</b></small></div><button type="button" onclick="deleteCustomer(\''+clean.replace(/'/g,"\\'")+'\')" style="background:#ef4444;border:none;color:#fff;padding:8px 12px;border-radius:10px;font-weight:800">🗑️ Delete</button></div>'; }).join(''):'<p style="color:#666">No customers yet.</p>';
+    let taskHtml='<div style="'+whiteBox+'"><h3 style="color:#000">📋 Post New Task (Admin)</h3><input id="adminTaskTitle" placeholder="Task Title" style="width:100%;padding:10px;border-radius:10px;margin:4px 0;background:#fff;color:#000;border:1px solid #ccc"><textarea id="adminTaskDesc" placeholder="What customer must do?" style="width:100%;padding:10px;border-radius:10px;margin:4px 0;background:#fff;color:#000;border:1px solid #ccc"></textarea><div style="display:flex;gap:6px"><input id="adminTaskReward" type="number" placeholder="Reward GH₵" style="flex:1;padding:10px;border-radius:10px;background:#fff;color:#000;border:1px solid #ccc"><input id="adminTaskMax" type="number" placeholder="Max people (100)" style="flex:1;padding:10px;border-radius:10px;background:#fff;color:#000;border:1px solid #ccc"></div><label style="color:#000;font-size:13px"><input type="checkbox" id="adminTaskNeedUser"> Username required? (field go show, but user fit leave blank - optional)</label><br><button type="button" class="btn" style="margin-top:8px" onclick="adminCreateTask()">📋 Post Task</button>'
+      +'<h4 style="color:#000;margin-top:14px">⏳ Tasks Waiting Approval ('+pendingTasks.length+')</h4>'+(pendingTasks.length?pendingTasks.map(t=>'<div style="padding:8px;border-bottom:1px solid #eee;color:#000">📋 <b>'+t.title+'</b> by <b>'+t.creator+'</b> • GH₵'+t.reward+'<br><small>'+t.desc+'</small><br><button type="button" onclick="approveTask(\''+t.id+'\')" style="background:#00c853;border:none;color:#fff;padding:7px 12px;border-radius:8px;font-weight:800;margin:4px 4px 0 0">✅ Approve</button><button type="button" onclick="rejectTask(\''+t.id+'\')" style="background:#ef4444;border:none;color:#fff;padding:7px 12px;border-radius:8px;font-weight:800">❌ Reject</button></div>').join(''):'<p style="color:#666">No pending tasks</p>')
+      +'<h4 style="color:#000;margin-top:14px">💰 Completions Waiting Payment ('+pendingComp.length+')</h4>'+(pendingComp.length?pendingComp.map(c=>'<div style="padding:8px;border-bottom:1px solid #eee;color:#000">✅ <b>'+c.user+'</b> did <b>'+c.title+'</b> • Pay GH₵'+c.reward+'<br><small>Username: '+(c.username||'Not provided - optional')+' • Note: '+(c.proof||'-')+'</small><br>'+(c.proofImg?'<img src="'+c.proofImg+'" style="width:100%;max-width:300px;border-radius:10px;margin:6px 0;border:1px solid #ddd" onclick="window.open(this.src)">':'<p style="color:#999">No screenshot</p>')+'<br><button type="button" onclick="approveCompletion(\''+c.id+'\')" style="background:#00c853;border:none;color:#fff;padding:7px 12px;border-radius:8px;font-weight:800;margin:4px 4px 0 0">✅ Approve & Pay</button><button type="button" onclick="rejectCompletion(\''+c.id+'\')" style="background:#ef4444;border:none;color:#fff;padding:7px 12px;border-radius:8px;font-weight:800">❌ Reject</button></div>').join(''):'<p style="color:#666">No pending completions</p>')
+      +'<h4 style="color:#000;margin-top:14px">📋 All Approved Tasks</h4>'+DB.tasks.filter(t=>t.status==='APPROVED').map(t=>'<div style="padding:6px;border-bottom:1px solid #eee;color:#000">'+t.title+' • GH₵'+t.reward+' • Done '+(t.done||0)+'/'+(t.max||100)+' • By '+t.creator+'</div>').join('')+'</div>';
+    let html='<div id="adminReferralsBox" style="background:#fff;color:#000;border-radius:14px;padding:12px;margin:10px 0;border:2px solid #ddd"><h3 style="color:#000">🎁 Referrals</h3><p style="color:#000">Total: <b>'+list.length+'</b> • Paid: GH₵'+total.toFixed(2)+'</p><div style="background:#fff;color:#000">'+list.map(x=>'<div style="padding:8px;border-bottom:1px solid #eee;color:#000;background:#fff">🎁 <b>'+x.referrer+'</b> invited <b>'+x.invited+'</b> • +GH₵'+(x.reward||1).toFixed(2)+' • '+(x.time||'')+'</div>').join('')+'</div>'+taskHtml+'<h3 style="color:#000;margin-top:12px">👥 All Customers ('+names.length+')</h3><div style="background:#fff;border-radius:12px;overflow:hidden;border:1px solid #ddd">'+custHtml+'</div></div>';
+    let target=document.getElementById('adminTab-customers')||document.getElementById('adminMain'); if(!target) return; let old=document.getElementById('adminReferralsBox'); if(old) old.outerHTML=html; else target.insertAdjacentHTML('afterbegin',html);
   }catch(e){ console.log(e); }
 };
 
-// ===== CREATE TASKS PAGE FOR CUSTOMERS =====
-(function createTasksPage(){
-  if(document.getElementById('page-tasks')) return;
-  let main=document.getElementById('main'); if(!main) return;
-  let div=document.createElement('div'); div.id='page-tasks'; div.className='hidden';
-  div.innerHTML='<button type="button" class="btn2" onclick="showPage(\'home\')">← Back</button><h2>📋 Earn - Tasks</h2><div class="card"><b>📋 Available Tasks</b><div id="tasksList">Loading...</div></div><div class="card"><b>📤 Post Your Own Task</b><p style="font-size:12px;color:#aaa">Post task for others to do. Admin go approve first. Reward go comot from your balance when someone complete am.</p><input id="myTaskTitle" placeholder="Task Title" style="width:100%;padding:10px;border-radius:10px;margin:4px 0;background:#222;color:#fff;border:1px solid #444"><textarea id="myTaskDesc" placeholder="What must they do? Steps + link..." style="width:100%;padding:10px;border-radius:10px;margin:4px 0;background:#222;color:#fff;border:1px solid #444"></textarea><input id="myTaskReward" type="number" placeholder="Reward GH₵ you go pay" style="width:100%;padding:10px;border-radius:10px;margin:4px 0;background:#222;color:#fff;border:1px solid #444"><button type="button" class="btn" onclick="customerSubmitTask()">📤 Submit Task for Approval</button><div id="myPostedTasks" style="margin-top:10px"></div></div><div class="card"><b>✅ My Submissions</b><div id="myTaskCompletions"></div></div>';
-  main.appendChild(div);
-  // Add Tasks button to Home + Menu if possible
-  setInterval(function(){
-    if(!document.getElementById('tasksHomeBtn')){
-      let home=document.getElementById('page-home'); if(home){ let b=document.createElement('button'); b.id='tasksHomeBtn'; b.type='button'; b.className='btn'; b.style.background='#f59e0b'; b.style.marginTop='8px'; b.innerHTML='📋 Earn - Do Tasks'; b.onclick=function(){ showPage('tasks'); window.renderTasksPage(); }; home.insertBefore(b, home.firstChild); }
-    }
-    // Make showPage know tasks
-    let oldShow=window.showPage;
-    if(oldShow && !window._tasksPatched){ window._tasksPatched=true; window.showPage=function(p){ if(p==='tasks'){ ['home','net','deposit','withdraw','jackpot','referral','tasks'].forEach(x=>{ let e=document.getElementById('page-'+x); if(e) e.classList.add('hidden'); }); let el=document.getElementById('page-tasks'); if(el) el.classList.remove('hidden'); window.renderTasksPage(); try{ closeMenu(); }catch(e){} return; } return oldShow(p); }; }
-  },1000);
-})();
+// ===== CREATE TASKS PAGE =====
+(function createTasksPage(){ if(document.getElementById('page-tasks')) return; let main=document.getElementById('main'); if(!main) return; let div=document.createElement('div'); div.id='page-tasks'; div.className='hidden'; div.innerHTML='<button type="button" class="btn2" onclick="showPage(\'home\')">← Back</button><h2>📋 Earn - Tasks</h2><div class="card"><b>📋 Available Tasks</b><div id="tasksList">Loading...</div></div><div class="card"><b>📤 Post Your Own Task</b><p style="font-size:12px;color:#aaa">Admin go approve first.</p><input id="myTaskTitle" placeholder="Task Title" style="width:100%;padding:10px;border-radius:10px;margin:4px 0;background:#222;color:#fff;border:1px solid #444"><textarea id="myTaskDesc" placeholder="What must they do?" style="width:100%;padding:10px;border-radius:10px;margin:4px 0;background:#222;color:#fff;border:1px solid #444"></textarea><input id="myTaskReward" type="number" placeholder="Reward GH₵" style="width:100%;padding:10px;border-radius:10px;margin:4px 0;background:#222;color:#fff;border:1px solid #444"><label style="font-size:13px"><input type="checkbox" id="myTaskNeedUser"> Username required? (optional field)</label><br><button type="button" class="btn" onclick="customerSubmitTask()">📤 Submit Task for Approval</button><div id="myPostedTasks" style="margin-top:10px"></div></div><div class="card"><b>✅ My Submissions</b><div id="myTaskCompletions"></div></div>'; main.appendChild(div); setInterval(function(){ if(!document.getElementById('tasksHomeBtn')){ let home=document.getElementById('page-home'); if(home){ let b=document.createElement('button'); b.id='tasksHomeBtn'; b.type='button'; b.className='btn'; b.style.background='#f59e0b'; b.style.marginTop='8px'; b.innerHTML='📋 Earn - Do Tasks'; b.onclick=function(){ showPage('tasks'); window.renderTasksPage(); }; home.insertBefore(b,home.firstChild); } } let oldShow=window.showPage; if(oldShow && !window._tasksPatched){ window._tasksPatched=true; window.showPage=function(p){ if(p==='tasks'){ ['home','net','deposit','withdraw','jackpot','referral','tasks'].forEach(x=>{ let e=document.getElementById('page-'+x); if(e) e.classList.add('hidden'); }); let el=document.getElementById('page-tasks'); if(el) el.classList.remove('hidden'); window.renderTasksPage(); try{ closeMenu(); }catch(e){} return; } return oldShow(p); }; } },1000); })();
 
-let _oldBuildAdmin=window.buildAdmin;
-window.buildAdmin=function(){ try{ if(_oldBuildAdmin) _oldBuildAdmin(); }catch(e){} setTimeout(window.renderAdminReferrals,100); };
-let _oldSwitch=window.switchAdminTab;
-window.switchAdminTab=function(t){ try{ if(_oldSwitch) _oldSwitch(t); }catch(e){} if(t==='customers'){ try{ if(typeof loadCloud==='function') loadCloud(true); }catch(e){} setTimeout(window.renderAdminReferrals,500); } };
+let _oldBuildAdmin=window.buildAdmin; window.buildAdmin=function(){ try{ if(_oldBuildAdmin) _oldBuildAdmin(); }catch(e){} setTimeout(window.renderAdminReferrals,100); };
+let _oldSwitch=window.switchAdminTab; window.switchAdminTab=function(t){ try{ if(_oldSwitch) _oldSwitch(t); }catch(e){} if(t==='customers'){ try{ if(typeof loadCloud==='function') loadCloud(true); }catch(e){} setTimeout(window.renderAdminReferrals,500); } };
 setInterval(function(){ try{ let am=document.getElementById('adminMain'); if(am && !am.classList.contains('hidden')) window.renderAdminReferrals(); }catch(e){} },2000);
-
 },800);
 </script></body></html>
-<!-- ===== END V7 ===== -->
-
-
+<!-- ===== END V8 ===== -->
