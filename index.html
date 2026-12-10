@@ -142,31 +142,21 @@ window.showAlive=function(){};
 window.updateOnline=function(){};
 }catch(e){}
 })();
-</script><!-- ===== REFERRAL FIX V3 - PASTE AS LAST THING BEFORE </body> ===== -->
+</script><!-- ===== REFERRAL INSTANT V4 ===== -->
 <script>
 setTimeout(function(){
-console.log('✅ V3 LOADED');
-
+console.log('✅ V4 INSTANT LOADED');
 function normRef(s){ try{s=decodeURIComponent(s||'')}catch(e){} return (s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
 window.normRef = normRef;
-
 window.getPendingRef = function(){ try{ let u=new URL(location.href); let r=u.searchParams.get('ref')||localStorage.getItem('falconPendingRef')||''; if(r){ try{r=decodeURIComponent(r)}catch(e){} localStorage.setItem('falconPendingRef',r);} return r||''; }catch(e){ return localStorage.getItem('falconPendingRef')||''; } };
-window.getRefCode = function(n){ return encodeURIComponent((n||'').replace(/\s+/g,'')); };
 
+// INSTANT CREDIT - no wait, no pending
 window.creditReferrer = function(newName,ref){
   if(!ref) return null;
   try{ ensureDB(); }catch(e){}
   let want=normRef(ref); if(!want) return null;
   let rn=Object.keys(DB.users||{}).find(n=>normRef(n)===want);
-  if(!rn){
-    if(!Array.isArray(DB.pendingReferrals)) DB.pendingReferrals=[];
-    if(!DB.pendingReferrals.find(x=>normRef(x.invited)===normRef(newName))){
-      DB.pendingReferrals.unshift({referrerRaw:ref, invited:newName, time:new Date().toLocaleString()});
-      try{ saveDB(); }catch(e){}
-    }
-    return null;
-  }
-  if(normRef(rn)===normRef(newName)) return null;
+  if(!rn || normRef(rn)===normRef(newName)) return null;
   if((DB.referrals||[]).find(x=>normRef(x.referrer)===normRef(rn) && normRef(x.invited)===normRef(newName))) return null;
   let ru=fixUser(rn);
   ru.balance=Math.round((ru.balance+1)*100)/100;
@@ -176,61 +166,61 @@ window.creditReferrer = function(newName,ref){
   try{ if(DB.users[newName]) DB.users[newName].referredBy=rn; }catch(e){}
   try{ logActivity('🎁 REFERRAL: '+rn+' invited '+newName+' +GH₵1.00','referral'); }catch(e){}
   try{ sendNotifToUser(rn,'🎁 Referral! '+newName+' joined! GH₵1.00 don enter!'); }catch(e){}
+  // INSTANT SAVE + INSTANT CLOUD PUSH
   try{ saveDB(); }catch(e){}
+  try{ if(typeof syncToCloud==='function') syncToCloud(); }catch(e){}
+  try{ if(typeof pushToCloud==='function') pushToCloud(); }catch(e){}
+  try{ if(typeof saveToCloud==='function') saveToCloud(); }catch(e){}
+  // If referrer dey online on same browser, update him UI now
+  try{ if(currentUser && normRef(currentUser)===normRef(rn)){ updateUI(); updateReferralUI(); } }catch(e){}
+  // If admin dey open, update admin now
+  try{ let am=document.getElementById('adminMain'); if(am && !am.classList.contains('hidden')){ if(typeof buildAdmin==='function') buildAdmin(); if(window.renderAdminReferrals) window.renderAdminReferrals(); } }catch(e){}
   return rn;
 };
 
-// Retry pending every 5s
-setInterval(function(){
-  try{ ensureDB(); if(!DB.pendingReferrals||!DB.pendingReferrals.length) return;
-    let still=[];
-    DB.pendingReferrals.forEach(p=>{ let got=window.creditReferrer(p.invited,p.referrerRaw); if(!got) still.push(p); });
-    DB.pendingReferrals=still; saveDB();
-  }catch(e){}
-},5000);
+// OVERRIDE createAccount to credit INSTANTLY before anything else
+let _oldCreate = window.createAccount;
+window.createAccount = function(){
+  try{
+    let nEl=document.getElementById('newName'); let refEl=document.getElementById('refCodeInput');
+    let refNow=(refEl&&refEl.value?refEl.value.trim():'')||window.getPendingRef();
+    // Save ref so e no lost if user reload
+    if(refNow) localStorage.setItem('falconPendingRef',refNow);
+    // Run original create
+    let r=_oldCreate.apply(this,arguments);
+    // After 300ms, force credit again if first one miss (cloud delay)
+    setTimeout(function(){
+      try{
+        let n=(nEl?nEl.value:'').trim();
+        if(n && refNow){ let got=window.creditReferrer(n,refNow); if(got) console.log('INSTANT REFERRAL PAID to',got); }
+      }catch(e){}
+    },300);
+    return r;
+  }catch(e){ return _oldCreate.apply(this,arguments); }
+};
 
-// --- ADMIN: Put referrals INSIDE Customers tab (e no fit disappear) ---
+// ADMIN - instant view
 window.renderAdminReferrals = function(){
   try{
     ensureDB();
-    let list=(DB.referrals||[]); let pend=(DB.pendingReferrals||[]);
-    let total=list.reduce((a,x)=>a+(x.reward||0),0);
-    let html='<div id="adminReferralsBox" style="border:2px solid #7c3aed;border-radius:14px;padding:12px;margin:10px 0;background:#111"><h3>🎁 Referrals - Admin View</h3><p>Total: <b>'+list.length+'</b> • Paid: <b>GH₵'+total.toFixed(2)+'</b> • Pending: <b>'+pend.length+'</b></p>';
-    if(pend.length) html+='<p style="color:#facc15">⏳ Pending: '+pend.map(x=>x.referrerRaw+' → '+x.invited).join('<br>')+'</p>';
-    if(!list.length && !pend.length) html+='<p style="color:#aaa">No referrals yet. Test with referral link.</p>';
+    let list=(DB.referrals||[]); let total=list.reduce((a,x)=>a+(x.reward||0),0);
+    let html='<div id="adminReferralsBox" style="border:2px solid #7c3aed;border-radius:14px;padding:12px;margin:10px 0;background:#111"><h3>🎁 Referrals - Admin View</h3><p>Total: <b>'+list.length+'</b> • Paid: <b>GH₵'+total.toFixed(2)+'</b></p>';
+    if(!list.length) html+='<p style="color:#aaa">No referrals yet.</p>';
     else html+=list.map(x=>'<div style="padding:8px;border-bottom:1px solid rgba(255,255,255,.15)">🎁 <b>'+x.referrer+'</b> invited <b>'+x.invited+'</b> • +GH₵'+(x.reward||1).toFixed(2)+' • '+(x.time||'')+'</div>').join('');
     html+='</div>';
-    // Try 3 places - Customers tab first, then AdminMain, then Monitor
-    let target = document.getElementById('adminTab-customers') || document.getElementById('adminMain');
+    let target=document.getElementById('adminTab-customers')||document.getElementById('adminMain');
     if(!target) return;
-    let old = document.getElementById('adminReferralsBox');
-    if(old) old.outerHTML = html;
-    else target.insertAdjacentHTML('afterbegin', html);
-  }catch(e){ console.log('adminRef err',e); }
+    let old=document.getElementById('adminReferralsBox');
+    if(old) old.outerHTML=html; else target.insertAdjacentHTML('afterbegin',html);
+  }catch(e){}
 };
+let _oldBuildAdmin=window.buildAdmin;
+window.buildAdmin=function(){ try{ if(_oldBuildAdmin) _oldBuildAdmin(); }catch(e){} setTimeout(window.renderAdminReferrals,100); };
+// Check for pending every 1s (not 5s) - backup only
+setInterval(function(){ try{ let am=document.getElementById('adminMain'); if(am && !am.classList.contains('hidden')) window.renderAdminReferrals(); }catch(e){} },1000);
 
-// Hook into buildAdmin so e show every time admin open
-let _oldBuildAdmin = window.buildAdmin;
-window.buildAdmin = function(){ try{ if(_oldBuildAdmin) _oldBuildAdmin(); }catch(e){} setTimeout(window.renderAdminReferrals,300); };
-setInterval(function(){ try{ let am=document.getElementById('adminMain'); if(am && !am.classList.contains('hidden')) window.renderAdminReferrals(); }catch(e){} },2000);
+},800);
+</script>
+<!-- ===== END V4 ===== --></body></html>
 
-// Fix Referral page UI
-window.updateReferralUI = function(){
-  if(!currentUser) return;
-  let my=(DB.referrals||[]).filter(x=>normRef(x.referrer)===normRef(currentUser));
-  let earn=my.reduce((a,x)=>a+(x.reward||0),0);
-  let lt=document.getElementById('refLinkText'); if(lt) lt.innerText=getLink(currentUser);
-  ['refEarnTop','refEarnBig'].forEach(id=>{ let e=document.getElementById(id); if(e) e.innerText=earn.toFixed(2); });
-  let cb=document.getElementById('refCountBig'); if(cb) cb.innerText=my.length;
-  let ct=document.getElementById('refCountTop'); if(ct) ct.innerText=my.length;
-  let l=document.getElementById('refList');
-  if(l) l.innerHTML=my.length?my.map(x=>'<div style="padding:6px;border-bottom:1px solid rgba(255,255,255,.15)">🎁 <b>'+x.invited+'</b> • +GH₵1.00</div>').join(''):'No invites yet';
-};
 
-// Auto-fill ref input on load
-try{ let r=window.getPendingRef(); if(r){ let inp=document.getElementById('refCodeInput'); if(inp) inp.value=r; } }catch(e){}
-
-},1000);
-</script></body></html>
-
-<!-- ===== END V3 ===== -->
