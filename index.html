@@ -142,4 +142,58 @@ window.showAlive=function(){};
 window.updateOnline=function(){};
 }catch(e){}
 })();
-</script></body></html>
+</script><!-- ===== FALCON X - ALL IN ONE FIX: Referral + Admin View (NO MOOLRE) ===== -->
+<script>
+function normRef(s){ try{s=decodeURIComponent(s||'')}catch(e){} return (s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
+function getPendingRef(){ try{ let u=new URL(location.href); let r=u.searchParams.get('ref')||localStorage.getItem('falconPendingRef')||''; if(r){ try{r=decodeURIComponent(r)}catch(e){} localStorage.setItem('falconPendingRef',r);} return r||''; }catch(e){ return localStorage.getItem('falconPendingRef')||''; } }
+function getRefCode(n){ return encodeURIComponent((n||'').replace(/\s+/g,'')); }
+
+function creditReferrer(newName,ref){
+  if(!ref) return null;
+  try{ ensureDB(); }catch(e){}
+  let want=normRef(ref); if(!want) return null;
+  let rn=Object.keys(DB.users||{}).find(n=>normRef(n)===want);
+  if(!rn || normRef(rn)===normRef(newName)) return null;
+  if((DB.referrals||[]).find(x=>normRef(x.referrer)===normRef(rn) && normRef(x.invited)===normRef(newName))) return null;
+  let ru=fixUser(rn);
+  ru.balance=Math.round((ru.balance+1)*100)/100;
+  ru.refEarned=(ru.refEarned||0)+1; ru.refCount=(ru.refCount||0)+1;
+  if(!Array.isArray(DB.referrals)) DB.referrals=[];
+  DB.referrals.unshift({referrer:rn, invited:newName, reward:1, time:new Date().toLocaleString()});
+  try{ logActivity('🎁 REFERRAL: '+rn+' invited '+newName+' +GH₵1.00','referral'); }catch(e){}
+  try{ sendNotifToUser(rn,'🎁 Referral! '+newName+' joined! GH₵1.00 don enter!'); }catch(e){}
+  try{ tg('🎁 REFERRAL '+rn+' invited '+newName); }catch(e){}
+  try{ saveDB(); }catch(e){}
+  return rn;
+}
+
+function updateReferralUI(){
+  if(!currentUser) return;
+  let my=(DB.referrals||[]).filter(x=>normRef(x.referrer)===normRef(currentUser));
+  let earn=my.reduce((a,x)=>a+(x.reward||0),0);
+  let lt=document.getElementById('refLinkText'); if(lt) lt.innerText=getLink(currentUser);
+  ['refEarnTop','refEarnBig'].forEach(id=>{ let e=document.getElementById(id); if(e) e.innerText=earn.toFixed(2); });
+  let cb=document.getElementById('refCountBig'); if(cb) cb.innerText=my.length;
+  let ct=document.getElementById('refCountTop'); if(ct) ct.innerText=my.length;
+  let l=document.getElementById('refList');
+  if(l) l.innerHTML=my.length?my.map(x=>'<div style="padding:6px;border-bottom:1px solid rgba(255,255,255,.15)">🎁 <b>'+x.invited+'</b> • +GH₵1.00 • '+(x.time||'')+'</div>').join(''):'No invites yet';
+}
+
+function renderAdminReferrals(){
+  try{
+    ensureDB();
+    let list=(DB.referrals||[]);
+    let total=list.reduce((a,x)=>a+(x.reward||0),0);
+    let html='<div class="card" style="border:2px solid #7c3aed"><h3>🎁 Referrals - Admin View</h3><p>Total: <b>'+list.length+'</b> invites • Paid out: <b>GH₵'+total.toFixed(2)+'</b></p>';
+    if(!list.length) html+='<p style="color:#aaa">No referrals yet. When someone registers via a referral link, e go show here.</p>';
+    else html+=list.map(x=>'<div style="padding:8px;border-bottom:1px solid rgba(255,255,255,.15)">🎁 <b>'+x.referrer+'</b> invited <b>'+x.invited+'</b> • +GH₵'+(x.reward||1).toFixed(2)+' • <small>'+(x.time||'')+'</small><br><small>ReferredBy: '+(DB.users&&DB.users[x.invited]&&DB.users[x.invited].referredBy?DB.users[x.invited].referredBy:'-')+'</small></div>').join('');
+    html+='</div>';
+    let el=document.getElementById('adminReferralsBox');
+    if(el){ el.innerHTML=html; return; }
+    let am=document.getElementById('adminMain');
+    if(am){ let d=document.createElement('div'); d.id='adminReferralsBox'; d.innerHTML=html; am.appendChild(d); }
+  }catch(e){}
+}
+setInterval(function(){ try{ let am=document.getElementById('adminMain'); if(am && !am.classList.contains('hidden')) renderAdminReferrals(); }catch(e){} },2000);
+</script>
+<!-- ===== END FIX ===== --></body></html>
