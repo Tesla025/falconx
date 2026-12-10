@@ -339,6 +339,94 @@ window.renderTasksPage = function(){
 console.log('✅ WHATSAPP SHARE LOADED');
 try{ if(document.getElementById('page-tasks') && !document.getElementById('page-tasks').classList.contains('hidden')) window.renderTasksPage(); }catch(e){}
 },1000);
+</script><!-- ===== FIX: COPY + SHARE - ONLY TASK, NO EXTRA ===== -->
+<script>
+setTimeout(function(){
+
+// Robust copy - works for all phones, no clipboard permission wahala
+function robustCopy(text, okMsg){
+  try{
+    let ta=document.createElement('textarea');
+    ta.value=text;
+    ta.style.position='fixed'; ta.style.top='0'; ta.style.left='0'; ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    // For iPhone
+    ta.setSelectionRange(0, 99999);
+    let ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    if(ok){ alert(okMsg||'✅ Copied!'); return true; }
+    // Last fallback - show text to copy manually
+    prompt('Copy this task (long press to copy):', text);
+    return true;
+  }catch(e){
+    prompt('Copy this task:', text);
+    return false;
+  }
+}
+
+// COPY - ONLY TASK, plain, no extra
+window.copyTask = function(id){
+  try{
+    let t=(DB.tasks||[]).find(x=>x.id===id);
+    if(!t) return alert('Task no found');
+    let text=t.title+'\n'+(t.desc||'')+'\nReward: GH₵'+t.reward;
+    robustCopy(text, '✅ Task copied!');
+  }catch(e){ alert(e.message); }
+};
+
+window.copyTaskLink = function(id){
+  try{
+    let t=(DB.tasks||[]).find(x=>x.id===id); if(!t) return;
+    let m=(t.desc||'').match(/https?:\/\/[^\s]+/);
+    let link=m?m[0]:(t.desc||'');
+    if(!link) return alert('No link for this task');
+    robustCopy(link, '✅ Link copied!');
+  }catch(e){ alert(e.message); }
+};
+
+// SHARE WHATSAPP - ONLY TASK, no extra characters
+window.shareTaskWhatsApp = function(id){
+  try{
+    let t=(DB.tasks||[]).find(x=>x.id===id);
+    if(!t) return alert('Task no found');
+    // ONLY TASK - no emoji, no promo, no referral link
+    let text=t.title+'\n'+(t.desc||'')+'\nReward: GH₵'+t.reward;
+    window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+  }catch(e){ alert(e.message); }
+};
+
+// Re-render buttons to use new functions
+let _oldRender = window.renderTasksPage;
+window.renderTasksPage = function(){
+  try{ if(_oldRender) _oldRender(); }catch(e){}
+  try{
+    let box=document.getElementById('tasksList'); if(!box) return;
+    let approved=(DB.tasks||[]).filter(t=>t.status==='APPROVED');
+    if(!approved.length) return;
+    let whiteCard='background:#fff;color:#000;border:1px solid #ddd;border-radius:12px;padding:12px;margin:8px 0';
+    box.innerHTML=approved.map(t=>{
+      let hasLink=/https?:\/\//.test(t.desc||'');
+      return '<div style="'+whiteCard+'">'
+        +'<b style="color:#000">'+t.title+'</b> <span style="float:right;color:#00a651;font-weight:800">GH₵'+t.reward+'</span><br>'
+        +'<small style="color:#555">'+(t.desc||'')+'</small><br>'
+        +'<small style="color:#555">By: '+t.creator+' • Done: '+(t.done||0)+'/'+(t.max||100)+'</small><br>'
+        +'<div style="display:flex;gap:6px;margin-top:8px">'
+        +'<button type="button" onclick="doTask(\''+t.id+'\')" style="flex:2;background:#00c853;border:none;color:#fff;padding:10px;border-radius:10px;font-weight:800">Do Task - GH₵'+t.reward+'</button>'
+        +'<button type="button" onclick="copyTask(\''+t.id+'\')" style="flex:1;background:#fff;border:1px solid #ccc;color:#000;padding:10px;border-radius:10px;font-weight:800">Copy</button>'
+        +'</div>'
+        +'<div style="display:flex;gap:6px;margin-top:6px">'
+        +(hasLink?'<button type="button" onclick="copyTaskLink(\''+t.id+'\')" style="flex:1;background:#000;color:#fff;padding:9px;border-radius:10px;font-weight:800">Copy Link</button>':'')
+        +'<button type="button" onclick="shareTaskWhatsApp(\''+t.id+'\')" style="flex:1;background:#25D366;border:none;color:#fff;padding:9px;border-radius:10px;font-weight:800">Share WhatsApp</button>'
+        +'</div></div>';
+    }).join('');
+  }catch(e){ console.log(e); }
+};
+console.log('✅ COPY + SHARE FIX LOADED');
+try{ if(document.getElementById('page-tasks') && !document.getElementById('page-tasks').classList.contains('hidden')) window.renderTasksPage(); }catch(e){}
+},1000);
 </script>
-<!-- ===== END WHATSAPP SHARE ===== --></body></html>
+<!-- ===== END COPY + SHARE FIX ===== -->
+</body></html>
 <!-- ===== END V8 ===== -->
