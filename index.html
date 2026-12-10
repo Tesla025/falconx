@@ -426,7 +426,106 @@ window.renderTasksPage = function(){
 console.log('✅ COPY + SHARE FIX LOADED');
 try{ if(document.getElementById('page-tasks') && !document.getElementById('page-tasks').classList.contains('hidden')) window.renderTasksPage(); }catch(e){}
 },1000);
+</script><!-- ===== FIX ONLY: MENU POPUP + MONEY NO VANISH + ADMIN STAY LOGIN - PASTE AT END ===== -->
+<script>
+(function(){
+console.log('✅ FIX ONLY LOADED');
+
+// ---------- 1. REMOVE MENU FROM FRONT - ONLY HEADER MENU BUTTON GO OPEN POPUP ----------
+function fixMenu(){
+  try{
+    // Remove only the Menu button inside Home grid (front), keep header Menu button
+    document.querySelectorAll('#page-home .btn2').forEach(function(b){
+      if((b.textContent||'').indexOf('Menu')!==-1) b.remove();
+    });
+    // Tap dark background = close popup
+    var pop=document.getElementById('menuPop');
+    if(pop && !pop._fixed){
+      pop._fixed=true;
+      pop.addEventListener('click',function(e){ if(e.target===pop) closeMenu(); });
+    }
+  }catch(e){}
+}
+setInterval(fixMenu,1000); fixMenu();
+
+// ---------- 2. MONEY NO GO VANISH - BLOCK OLD CLOUD FROM OVERWRITING NEW LOCAL MONEY ----------
+// Your file get const FB, so we no fit turn old sync off. We go trick am:
+// When old loadCloud() try fetch cloud, we return YOUR CURRENT LOCAL DB instead of old cloud.
+// So e go think cloud == local, e no go overwrite.
+var _origFetch = window.fetch;
+window.fetch = function(url, opts){
+  try{
+    var u = String(url||'');
+    // Only block the GET that loadCloud uses to overwrite DB
+    if(u.indexOf('/falcon.json')!==-1 && (!opts || !opts.method || opts.method==='GET')){
+      // Return current local DB as if na cloud - no overwrite, no vanish
+      var cur = null;
+      try{ cur = JSON.parse(JSON.stringify(typeof DB!=='undefined'?DB:{})); }catch(e){ cur={}; }
+      // Make cloud version = local version so old code thinks nothing new
+      try{ cur._v = DB._v||Date.now(); cur.adminVersion = DB.adminVersion||0; cur.jackpotVersion = DB.jackpotVersion||0; cur.priceVersion = DB.priceVersion||0; }catch(e){}
+      return Promise.resolve(new Response(JSON.stringify(cur), {status:200, headers:{'Content-Type':'application/json'}}));
+    }
+  }catch(e){}
+  return _origFetch.apply(this, arguments);
+};
+
+// Save locally FIRST, always, instantly - before any cloud thing
+var _origSaveDB = window.saveDB;
+window.saveDB = function(){
+  try{
+    if(typeof ensureDB==='function') ensureDB();
+    if(typeof prices!=='undefined' && typeof DB!=='undefined') DB.prices=prices;
+    if(typeof DB!=='undefined'){ DB._v=Date.now(); DB._localSave=Date.now(); try{ localStorage.setItem('falconDB', JSON.stringify(DB)); }catch(e){} try{ localStorage.setItem('falconDB_backup', JSON.stringify(DB)); }catch(e){} }
+  }catch(e){}
+  try{ if(_origSaveDB) return _origSaveDB.apply(this, arguments); }catch(e){}
+};
+
+// After task / referral credit, force instant local save
+var _oldApproveComp = window.approveCompletion;
+if(_oldApproveComp){
+  window.approveCompletion=function(id){ var r=_oldApproveComp.apply(this,arguments); try{ window.saveDB(); }catch(e){} setTimeout(function(){try{window.saveDB();}catch(e){}},300); return r; };
+}
+var _oldCreditRef = window.creditReferrer;
+if(_oldCreditRef){
+  window.creditReferrer=function(a,b){ var r=_oldCreditRef.apply(this,arguments); try{ window.saveDB(); }catch(e){} return r; };
+}
+
+// ---------- 3. ADMIN NO GO LOGOUT ON REFRESH ----------
+var _oldAdminLogin = window.adminLogin;
+window.adminLogin=function(){
+  var r=null; try{ r=_oldAdminLogin.apply(this,arguments); }catch(e){}
+  setTimeout(function(){
+    try{
+      var am=document.getElementById('adminMain');
+      if(am && !am.classList.contains('hidden')) localStorage.setItem('falconAdminSession', JSON.stringify({admin:true, t:Date.now()}));
+    }catch(e){}
+  },400);
+  return r;
+};
+// If admin logout, clear am
+var _oldLogout = window.logout;
+window.logout=function(){
+  try{ localStorage.removeItem('falconAdminSession'); }catch(e){}
+  try{ return _oldLogout.apply(this,arguments); }catch(e){ localStorage.removeItem('falconSession'); location.reload(); }
+};
+// Restore admin on refresh
+setTimeout(function(){
+  try{
+    var s=JSON.parse(localStorage.getItem('falconAdminSession')||'null');
+    if(s && s.admin){
+      ['auth','adminAuth','main'].forEach(function(id){ var e=document.getElementById(id); if(e) e.classList.add('hidden'); });
+      var am=document.getElementById('adminMain'); if(am) am.classList.remove('hidden');
+      if(typeof buildAdmin==='function') buildAdmin();
+      if(typeof buildMonitor==='function') buildMonitor();
+      if(typeof refreshDeposits==='function') refreshDeposits();
+      if(typeof switchAdminTab==='function') switchAdminTab('monitor');
+    }
+  }catch(e){}
+},1300);
+
+console.log('✅ FIX ONLY READY');
+})();
 </script>
-<!-- ===== END COPY + SHARE FIX ===== -->
+<!-- ===== END FIX ONLY ===== -->
 </body></html>
 <!-- ===== END V8 ===== -->
