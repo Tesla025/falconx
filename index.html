@@ -289,5 +289,56 @@ console.log('✅ WHITE TASKS PATCH LOADED');
 try{ if(!document.getElementById('page-tasks').classList.contains('hidden')) window.renderTasksPage(); }catch(e){}
 },1000);
 </script>
-<!-- ===== END WHITE FIX ===== --></body></html>
+<!-- ===== END WHITE FIX ===== --><!-- ===== FIX: SHARE TASK TO WHATSAPP ===== -->
+<script>
+setTimeout(function(){
+
+window.shareTaskWhatsApp = function(id){
+  try{
+    let t=(DB.tasks||[]).find(x=>x.id===id);
+    if(!t) return alert('Task no found');
+    let text='🦅 Falcon X - EARN MONEY! 💰\n\n📋 TASK: '+t.title+'\n\n'+(t.desc||'')+'\n\n💰 Reward: GH₵'+t.reward+'\n👤 Posted by: '+t.creator+'\n\nDo am, screenshot, submit for Falcon X Tasks page and get paid!\n\nJoin Falcon X and earn: '+(typeof getLink==='function'?getLink(currentUser||''):'');
+    window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+  }catch(e){ alert(e.message); }
+};
+
+window.shareTaskWhatsAppOnly = function(id){
+  try{
+    let t=(DB.tasks||[]).find(x=>x.id===id); if(!t) return;
+    let text='📋 TASK: '+t.title+'\n\n'+(t.desc||'')+'\n\nReward: GH₵'+t.reward;
+    window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+  }catch(e){}
+};
+
+// Re-render tasks with WhatsApp button
+let _oldRender2 = window.renderTasksPage;
+window.renderTasksPage = function(){
+  try{ if(_oldRender2) _oldRender2(); }catch(e){}
+  try{
+    let box=document.getElementById('tasksList'); if(!box) return;
+    let approved=(DB.tasks||[]).filter(t=>t.status==='APPROVED');
+    if(!approved.length) return;
+    let whiteCard='background:#fff;color:#000;border:1px solid #ddd;border-radius:12px;padding:12px;margin:8px 0';
+    box.innerHTML=approved.map(t=>{
+      let hasLink=/https?:\/\//.test(t.desc||'');
+      return '<div style="'+whiteCard+'">'
+        +'<b style="color:#000">📋 '+t.title+'</b> <span style="float:right;color:#00a651;font-weight:800">GH₵'+t.reward+'</span><br>'
+        +'<small style="color:#555">'+(t.desc||'')+'</small><br>'
+        +'<small style="color:#555">By: '+t.creator+' • Done: '+(t.done||0)+'/'+(t.max||100)+'</small><br>'
+        +'<div style="display:flex;gap:6px;margin-top:8px">'
+        +'<button type="button" onclick="doTask(\''+t.id+'\')" style="flex:2;background:#00c853;border:none;color:#fff;padding:10px;border-radius:10px;font-weight:800">✅ Do Task - GH₵'+t.reward+'</button>'
+        +'<button type="button" onclick="copyTask(\''+t.id+'\')" style="flex:1;background:#fff;border:1px solid #ccc;color:#000;padding:10px;border-radius:10px;font-weight:800">📋 Copy</button>'
+        +'</div>'
+        +'<div style="display:flex;gap:6px;margin-top:6px">'
+        +(hasLink?'<button type="button" onclick="copyTaskLink(\''+t.id+'\')" style="flex:1;background:#000;color:#fff;padding:9px;border-radius:10px;font-weight:800">🔗 Copy Link</button>':'')
+        +'<button type="button" onclick="shareTaskWhatsApp(\''+t.id+'\')" style="flex:1;background:#25D366;border:none;color:#fff;padding:9px;border-radius:10px;font-weight:800">💬 Share WhatsApp</button>'
+        +'</div></div>';
+    }).join('');
+  }catch(e){ console.log(e); }
+};
+console.log('✅ WHATSAPP SHARE LOADED');
+try{ if(document.getElementById('page-tasks') && !document.getElementById('page-tasks').classList.contains('hidden')) window.renderTasksPage(); }catch(e){}
+},1000);
+</script>
+<!-- ===== END WHATSAPP SHARE ===== --></body></html>
 <!-- ===== END V8 ===== -->
